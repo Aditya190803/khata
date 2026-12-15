@@ -1,0 +1,7397 @@
+{
+ "company": "Saffron Street Media LLP",
+ "synced_at": "2026-12-15T18:42:00",
+ "period": {
+  "from": "2026-01-05",
+  "to": "2026-12-15"
+ },
+ "ledgers": [
+  {
+   "name": "Kesar Naturals Pvt Ltd",
+   "group": "Sundry Debtors",
+   "closing_balance": -987660
+  },
+  {
+   "name": "Bluefin Fintech Pvt Ltd",
+   "group": "Sundry Debtors",
+   "closing_balance": -2776540
+  },
+  {
+   "name": "Doodh Daily Foods LLP",
+   "group": "Sundry Debtors",
+   "closing_balance": -1794980
+  },
+  {
+   "name": "Monsoon Footwear Co",
+   "group": "Sundry Debtors",
+   "closing_balance": -1338120
+  },
+  {
+   "name": "Tiffin Theory Hospitality",
+   "group": "Sundry Debtors",
+   "closing_balance": -790520
+  },
+  {
+   "name": "Pixelpine Games Studio",
+   "group": "Sundry Debtors",
+   "closing_balance": -1669700
+  },
+  {
+   "name": "Haldi House Skincare",
+   "group": "Sundry Debtors",
+   "closing_balance": -344560
+  },
+  {
+   "name": "UrbanRide EV Mobility",
+   "group": "Sundry Debtors",
+   "closing_balance": -2529920
+  },
+  {
+   "name": "Meera Wanders",
+   "group": "Influencers",
+   "closing_balance": 451000
+  },
+  {
+   "name": "Kabir Codes",
+   "group": "Influencers",
+   "closing_balance": 348000
+  },
+  {
+   "name": "The Chai Critic",
+   "group": "Influencers",
+   "closing_balance": 19500
+  },
+  {
+   "name": "Zoya Fits",
+   "group": "Influencers",
+   "closing_balance": 0
+  },
+  {
+   "name": "Arjun On Wheels",
+   "group": "Influencers",
+   "closing_balance": 91500
+  },
+  {
+   "name": "Nimmi Bakes",
+   "group": "Influencers",
+   "closing_balance": 52500
+  },
+  {
+   "name": "Pixel Pandit",
+   "group": "Influencers",
+   "closing_balance": 41000
+  },
+  {
+   "name": "Sana Styles",
+   "group": "Influencers",
+   "closing_balance": 0
+  },
+  {
+   "name": "Ishaan Explains",
+   "group": "Influencers",
+   "closing_balance": 0
+  },
+  {
+   "name": "Tara Talks Money",
+   "group": "Influencers",
+   "closing_balance": 60500
+  },
+  {
+   "name": "Vikram Vlogs",
+   "group": "Influencers",
+   "closing_balance": 0
+  },
+  {
+   "name": "Lola Loves Food",
+   "group": "Influencers",
+   "closing_balance": 1095500
+  },
+  {
+   "name": "Studio Lightbox Rentals",
+   "group": "Sundry Creditors",
+   "closing_balance": 0
+  },
+  {
+   "name": "CloudNine Hosting",
+   "group": "Sundry Creditors",
+   "closing_balance": 0
+  },
+  {
+   "name": "Current Account",
+   "group": "Bank Accounts",
+   "closing_balance": -4800660
+  },
+  {
+   "name": "Advertising Services",
+   "group": "Sales Accounts",
+   "closing_balance": 0
+  },
+  {
+   "name": "Output IGST 18%",
+   "group": "Duties & Taxes",
+   "closing_balance": 0
+  },
+  {
+   "name": "Influencer Fees",
+   "group": "Purchase Accounts",
+   "closing_balance": 0
+  },
+  {
+   "name": "Salaries",
+   "group": "Indirect Expenses",
+   "closing_balance": 0
+  },
+  {
+   "name": "GST Payable",
+   "group": "Duties & Taxes",
+   "closing_balance": 0
+  }
+ ],
+ "vouchers": [
+  {
+   "guid": "ssm-000669",
+   "alter_id": "1670",
+   "date": "2026-01-01",
+   "type": "Payment",
+   "number": "SAL/1",
+   "party": "Salaries",
+   "amount": 1500000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000647",
+   "alter_id": "1648",
+   "date": "2026-01-03",
+   "type": "Purchase",
+   "number": "V/1/97",
+   "party": "CloudNine Hosting",
+   "amount": 27000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000625",
+   "alter_id": "1626",
+   "date": "2026-01-04",
+   "type": "Purchase",
+   "number": "V/1/59",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000115",
+   "alter_id": "1116",
+   "date": "2026-01-08",
+   "type": "Sales",
+   "number": "SSM/25-26/0417",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 585280,
+   "narration": "Summer launch, Bluefin"
+  },
+  {
+   "guid": "ssm-000445",
+   "alter_id": "1446",
+   "date": "2026-01-10",
+   "type": "Sales",
+   "number": "SSM/25-26/0430",
+   "party": "Pixelpine Games Studio",
+   "amount": 1436060,
+   "narration": "App install push, Pixelpine"
+  },
+  {
+   "guid": "ssm-000119",
+   "alter_id": "1120",
+   "date": "2026-01-14",
+   "type": "Purchase",
+   "number": "INF/25-26/0041",
+   "party": "Kabir Codes",
+   "amount": 75000,
+   "narration": "Summer launch for Bluefin"
+  },
+  {
+   "guid": "ssm-000121",
+   "alter_id": "1122",
+   "date": "2026-01-14",
+   "type": "Purchase",
+   "number": "INF/25-26/0042",
+   "party": "Tara Talks Money",
+   "amount": 68500,
+   "narration": "Summer launch for Bluefin"
+  },
+  {
+   "guid": "ssm-000001",
+   "alter_id": "1002",
+   "date": "2026-01-14",
+   "type": "Sales",
+   "number": "SSM/25-26/0412",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 547520,
+   "narration": "Festive gifting, Kesar"
+  },
+  {
+   "guid": "ssm-000492",
+   "alter_id": "1493",
+   "date": "2026-01-17",
+   "type": "Sales",
+   "number": "SSM/25-26/0432",
+   "party": "Haldi House Skincare",
+   "amount": 254880,
+   "narration": "Creator meetup, Haldi"
+  },
+  {
+   "guid": "ssm-000005",
+   "alter_id": "1006",
+   "date": "2026-01-18",
+   "type": "Purchase",
+   "number": "INF/25-26/0002",
+   "party": "Zoya Fits",
+   "amount": 65000,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000117",
+   "alter_id": "1118",
+   "date": "2026-01-18",
+   "type": "Purchase",
+   "number": "INF/25-26/0040",
+   "party": "Zoya Fits",
+   "amount": 67500,
+   "narration": "Summer launch for Bluefin"
+  },
+  {
+   "guid": "ssm-000352",
+   "alter_id": "1353",
+   "date": "2026-01-18",
+   "type": "Sales",
+   "number": "SSM/25-26/0427",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 173460,
+   "narration": "IPL tie-in, Tiffin"
+  },
+  {
+   "guid": "ssm-000670",
+   "alter_id": "1671",
+   "date": "2026-01-20",
+   "type": "Payment",
+   "number": "GST/1",
+   "party": "GST Payable",
+   "amount": 626000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000354",
+   "alter_id": "1355",
+   "date": "2026-01-20",
+   "type": "Purchase",
+   "number": "INF/25-26/0117",
+   "party": "Pixel Pandit",
+   "amount": 42000,
+   "narration": "IPL tie-in for Tiffin"
+  },
+  {
+   "guid": "ssm-000007",
+   "alter_id": "1008",
+   "date": "2026-01-21",
+   "type": "Purchase",
+   "number": "INF/25-26/0003",
+   "party": "Sana Styles",
+   "amount": 58000,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000447",
+   "alter_id": "1448",
+   "date": "2026-01-21",
+   "type": "Purchase",
+   "number": "INF/25-26/0151",
+   "party": "Meera Wanders",
+   "amount": 789500,
+   "narration": "App install push for Pixelpine"
+  },
+  {
+   "guid": "ssm-000276",
+   "alter_id": "1277",
+   "date": "2026-01-21",
+   "type": "Sales",
+   "number": "SSM/25-26/0424",
+   "party": "Monsoon Footwear Co",
+   "amount": 573480,
+   "narration": "Back to college, Monsoon"
+  },
+  {
+   "guid": "ssm-000577",
+   "alter_id": "1578",
+   "date": "2026-01-21",
+   "type": "Sales",
+   "number": "SSM/25-26/0436",
+   "party": "UrbanRide EV Mobility",
+   "amount": 772900,
+   "narration": "Monsoon drop, UrbanRide"
+  },
+  {
+   "guid": "ssm-000003",
+   "alter_id": "1004",
+   "date": "2026-01-22",
+   "type": "Purchase",
+   "number": "INF/25-26/0001",
+   "party": "Nimmi Bakes",
+   "amount": 77500,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000281",
+   "alter_id": "1282",
+   "date": "2026-01-23",
+   "type": "Purchase",
+   "number": "INF/25-26/0094",
+   "party": "Nimmi Bakes",
+   "amount": 121000,
+   "narration": "Back to college for Monsoon"
+  },
+  {
+   "guid": "ssm-000648",
+   "alter_id": "1649",
+   "date": "2026-01-23",
+   "type": "Payment",
+   "number": "PMT/135",
+   "party": "CloudNine Hosting",
+   "amount": 27000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000192",
+   "alter_id": "1193",
+   "date": "2026-01-23",
+   "type": "Sales",
+   "number": "SSM/25-26/0420",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 250160,
+   "narration": "Diwali reels, Doodh"
+  },
+  {
+   "guid": "ssm-000494",
+   "alter_id": "1495",
+   "date": "2026-01-24",
+   "type": "Purchase",
+   "number": "INF/25-26/0167",
+   "party": "Lola Loves Food",
+   "amount": 135500,
+   "narration": "Creator meetup for Haldi"
+  },
+  {
+   "guid": "ssm-000626",
+   "alter_id": "1627",
+   "date": "2026-01-24",
+   "type": "Payment",
+   "number": "PMT/771",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000197",
+   "alter_id": "1198",
+   "date": "2026-01-25",
+   "type": "Purchase",
+   "number": "INF/25-26/0068",
+   "party": "Meera Wanders",
+   "amount": 59500,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000279",
+   "alter_id": "1280",
+   "date": "2026-01-25",
+   "type": "Purchase",
+   "number": "INF/25-26/0093",
+   "party": "Vikram Vlogs",
+   "amount": 144000,
+   "narration": "Back to college for Monsoon"
+  },
+  {
+   "guid": "ssm-000581",
+   "alter_id": "1582",
+   "date": "2026-01-26",
+   "type": "Purchase",
+   "number": "INF/25-26/0199",
+   "party": "Zoya Fits",
+   "amount": 147000,
+   "narration": "Monsoon drop for UrbanRide"
+  },
+  {
+   "guid": "ssm-000356",
+   "alter_id": "1357",
+   "date": "2026-01-27",
+   "type": "Purchase",
+   "number": "INF/25-26/0118",
+   "party": "The Chai Critic",
+   "amount": 38000,
+   "narration": "IPL tie-in for Tiffin"
+  },
+  {
+   "guid": "ssm-000579",
+   "alter_id": "1580",
+   "date": "2026-02-01",
+   "type": "Purchase",
+   "number": "INF/25-26/0198",
+   "party": "Tara Talks Money",
+   "amount": 124000,
+   "narration": "Monsoon drop for UrbanRide"
+  },
+  {
+   "guid": "ssm-000671",
+   "alter_id": "1672",
+   "date": "2026-02-01",
+   "type": "Payment",
+   "number": "SAL/2",
+   "party": "Salaries",
+   "amount": 1540000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000496",
+   "alter_id": "1497",
+   "date": "2026-02-01",
+   "type": "Sales",
+   "number": "SSM/25-26/0433",
+   "party": "Haldi House Skincare",
+   "amount": 424800,
+   "narration": "Year-end sale, Haldi"
+  },
+  {
+   "guid": "ssm-000195",
+   "alter_id": "1196",
+   "date": "2026-02-02",
+   "type": "Purchase",
+   "number": "INF/25-26/0067",
+   "party": "Sana Styles",
+   "amount": 59000,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000006",
+   "alter_id": "1007",
+   "date": "2026-02-02",
+   "type": "Payment",
+   "number": "PMT/25-26/664",
+   "party": "Zoya Fits",
+   "amount": 65000,
+   "narration": "Against INF/25-26/0002, UPI"
+  },
+  {
+   "guid": "ssm-000502",
+   "alter_id": "1503",
+   "date": "2026-02-03",
+   "type": "Purchase",
+   "number": "INF/25-26/0170",
+   "party": "Lola Loves Food",
+   "amount": 54500,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000500",
+   "alter_id": "1501",
+   "date": "2026-02-04",
+   "type": "Purchase",
+   "number": "INF/25-26/0169",
+   "party": "Meera Wanders",
+   "amount": 58500,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000649",
+   "alter_id": "1650",
+   "date": "2026-02-04",
+   "type": "Purchase",
+   "number": "V/2/14",
+   "party": "CloudNine Hosting",
+   "amount": 18500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000498",
+   "alter_id": "1499",
+   "date": "2026-02-05",
+   "type": "Purchase",
+   "number": "INF/25-26/0168",
+   "party": "Pixel Pandit",
+   "amount": 67500,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000009",
+   "alter_id": "1010",
+   "date": "2026-02-06",
+   "type": "Sales",
+   "number": "SSM/25-26/0413",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 698560,
+   "narration": "YouTube integration, Kesar"
+  },
+  {
+   "guid": "ssm-000355",
+   "alter_id": "1356",
+   "date": "2026-02-07",
+   "type": "Payment",
+   "number": "PMT/25-26/476",
+   "party": "Pixel Pandit",
+   "amount": 42000,
+   "narration": "Against INF/25-26/0117, UPI"
+  },
+  {
+   "guid": "ssm-000002",
+   "alter_id": "1003",
+   "date": "2026-02-09",
+   "type": "Receipt",
+   "number": "RCT/25-26/492",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 547520,
+   "narration": "Against SSM/25-26/0412, NEFT"
+  },
+  {
+   "guid": "ssm-000627",
+   "alter_id": "1628",
+   "date": "2026-02-10",
+   "type": "Purchase",
+   "number": "V/2/99",
+   "party": "Studio Lightbox Rentals",
+   "amount": 56000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000280",
+   "alter_id": "1281",
+   "date": "2026-02-11",
+   "type": "Payment",
+   "number": "PMT/25-26/366",
+   "party": "Vikram Vlogs",
+   "amount": 144000,
+   "narration": "Against INF/25-26/0093, UPI"
+  },
+  {
+   "guid": "ssm-000004",
+   "alter_id": "1005",
+   "date": "2026-02-11",
+   "type": "Payment",
+   "number": "PMT/25-26/736",
+   "party": "Nimmi Bakes",
+   "amount": 77500,
+   "narration": "Against INF/25-26/0001, UPI"
+  },
+  {
+   "guid": "ssm-000199",
+   "alter_id": "1200",
+   "date": "2026-02-12",
+   "type": "Sales",
+   "number": "SSM/25-26/0421",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 357540,
+   "narration": "Diwali reels, Doodh"
+  },
+  {
+   "guid": "ssm-000008",
+   "alter_id": "1009",
+   "date": "2026-02-14",
+   "type": "Payment",
+   "number": "PMT/25-26/688",
+   "party": "Sana Styles",
+   "amount": 58000,
+   "narration": "Against INF/25-26/0003, UPI"
+  },
+  {
+   "guid": "ssm-000358",
+   "alter_id": "1359",
+   "date": "2026-02-14",
+   "type": "Sales",
+   "number": "SSM/25-26/0428",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 106200,
+   "narration": "Instagram Live series, Tiffin"
+  },
+  {
+   "guid": "ssm-000283",
+   "alter_id": "1284",
+   "date": "2026-02-15",
+   "type": "Sales",
+   "number": "SSM/25-26/0425",
+   "party": "Monsoon Footwear Co",
+   "amount": 956980,
+   "narration": "Creator meetup, Monsoon"
+  },
+  {
+   "guid": "ssm-000012",
+   "alter_id": "1013",
+   "date": "2026-02-16",
+   "type": "Purchase",
+   "number": "INF/25-26/0004",
+   "party": "Tara Talks Money",
+   "amount": 340500,
+   "narration": "YouTube integration for Kesar"
+  },
+  {
+   "guid": "ssm-000362",
+   "alter_id": "1363",
+   "date": "2026-02-17",
+   "type": "Purchase",
+   "number": "INF/25-26/0120",
+   "party": "Kabir Codes",
+   "amount": 21500,
+   "narration": "Instagram Live series for Tiffin"
+  },
+  {
+   "guid": "ssm-000123",
+   "alter_id": "1124",
+   "date": "2026-02-17",
+   "type": "Sales",
+   "number": "SSM/25-26/0418",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 894440,
+   "narration": "Creator meetup, Bluefin"
+  },
+  {
+   "guid": "ssm-000127",
+   "alter_id": "1128",
+   "date": "2026-02-19",
+   "type": "Purchase",
+   "number": "INF/25-26/0044",
+   "party": "Vikram Vlogs",
+   "amount": 129500,
+   "narration": "Creator meetup for Bluefin"
+  },
+  {
+   "guid": "ssm-000201",
+   "alter_id": "1202",
+   "date": "2026-02-19",
+   "type": "Purchase",
+   "number": "INF/25-26/0069",
+   "party": "Kabir Codes",
+   "amount": 64000,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000672",
+   "alter_id": "1673",
+   "date": "2026-02-20",
+   "type": "Payment",
+   "number": "GST/2",
+   "party": "GST Payable",
+   "amount": 665000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000125",
+   "alter_id": "1126",
+   "date": "2026-02-20",
+   "type": "Purchase",
+   "number": "INF/25-26/0043",
+   "party": "Sana Styles",
+   "amount": 184000,
+   "narration": "Creator meetup for Bluefin"
+  },
+  {
+   "guid": "ssm-000203",
+   "alter_id": "1204",
+   "date": "2026-02-21",
+   "type": "Purchase",
+   "number": "INF/25-26/0070",
+   "party": "Vikram Vlogs",
+   "amount": 71000,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000449",
+   "alter_id": "1450",
+   "date": "2026-02-22",
+   "type": "Sales",
+   "number": "SSM/25-26/0431",
+   "party": "Pixelpine Games Studio",
+   "amount": 1102120,
+   "narration": "Product seeding, Pixelpine"
+  },
+  {
+   "guid": "ssm-000360",
+   "alter_id": "1361",
+   "date": "2026-02-23",
+   "type": "Purchase",
+   "number": "INF/25-26/0119",
+   "party": "The Chai Critic",
+   "amount": 23500,
+   "narration": "Instagram Live series for Tiffin"
+  },
+  {
+   "guid": "ssm-000650",
+   "alter_id": "1651",
+   "date": "2026-02-24",
+   "type": "Payment",
+   "number": "PMT/629",
+   "party": "CloudNine Hosting",
+   "amount": 18500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000504",
+   "alter_id": "1505",
+   "date": "2026-02-25",
+   "type": "Sales",
+   "number": "SSM/25-26/0434",
+   "party": "Haldi House Skincare",
+   "amount": 560500,
+   "narration": "Instagram Live series, Haldi"
+  },
+  {
+   "guid": "ssm-000286",
+   "alter_id": "1287",
+   "date": "2026-02-26",
+   "type": "Purchase",
+   "number": "INF/25-26/0095",
+   "party": "Zoya Fits",
+   "amount": 362500,
+   "narration": "Creator meetup for Monsoon"
+  },
+  {
+   "guid": "ssm-000493",
+   "alter_id": "1494",
+   "date": "2026-02-26",
+   "type": "Receipt",
+   "number": "RCT/25-26/204",
+   "party": "Haldi House Skincare",
+   "amount": 254880,
+   "narration": "Against SSM/25-26/0432, NEFT"
+  },
+  {
+   "guid": "ssm-000583",
+   "alter_id": "1584",
+   "date": "2026-02-26",
+   "type": "Sales",
+   "number": "SSM/25-26/0437",
+   "party": "UrbanRide EV Mobility",
+   "amount": 1183540,
+   "narration": "YouTube integration, UrbanRide"
+  },
+  {
+   "guid": "ssm-000014",
+   "alter_id": "1015",
+   "date": "2026-02-27",
+   "type": "Sales",
+   "number": "SSM/25-26/0414",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 410640,
+   "narration": "Product seeding, Kesar"
+  },
+  {
+   "guid": "ssm-000129",
+   "alter_id": "1130",
+   "date": "2026-03-01",
+   "type": "Purchase",
+   "number": "INF/25-26/0045",
+   "party": "Pixel Pandit",
+   "amount": 150000,
+   "narration": "Creator meetup for Bluefin"
+  },
+  {
+   "guid": "ssm-000673",
+   "alter_id": "1674",
+   "date": "2026-03-01",
+   "type": "Payment",
+   "number": "SAL/3",
+   "party": "Salaries",
+   "amount": 1834000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000586",
+   "alter_id": "1587",
+   "date": "2026-03-02",
+   "type": "Purchase",
+   "number": "INF/25-26/0200",
+   "party": "Meera Wanders",
+   "amount": 279500,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000495",
+   "alter_id": "1496",
+   "date": "2026-03-02",
+   "type": "Payment",
+   "number": "PMT/25-26/424",
+   "party": "Lola Loves Food",
+   "amount": 135500,
+   "narration": "Against INF/25-26/0167, UPI"
+  },
+  {
+   "guid": "ssm-000628",
+   "alter_id": "1629",
+   "date": "2026-03-02",
+   "type": "Payment",
+   "number": "PMT/696",
+   "party": "Studio Lightbox Rentals",
+   "amount": 56000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000588",
+   "alter_id": "1589",
+   "date": "2026-03-03",
+   "type": "Purchase",
+   "number": "INF/25-26/0201",
+   "party": "Tara Talks Money",
+   "amount": 246500,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000116",
+   "alter_id": "1117",
+   "date": "2026-03-03",
+   "type": "Receipt",
+   "number": "RCT/25-26/902",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 585280,
+   "narration": "Against SSM/25-26/0417, NEFT"
+  },
+  {
+   "guid": "ssm-000629",
+   "alter_id": "1630",
+   "date": "2026-03-03",
+   "type": "Purchase",
+   "number": "V/3/57",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000120",
+   "alter_id": "1121",
+   "date": "2026-03-04",
+   "type": "Payment",
+   "number": "PMT/25-26/408",
+   "party": "Kabir Codes",
+   "amount": 75000,
+   "narration": "Against INF/25-26/0041, UPI"
+  },
+  {
+   "guid": "ssm-000193",
+   "alter_id": "1194",
+   "date": "2026-03-04",
+   "type": "Receipt",
+   "number": "RCT/25-26/733",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 112000,
+   "narration": "Against SSM/25-26/0420, NEFT"
+  },
+  {
+   "guid": "ssm-000364",
+   "alter_id": "1365",
+   "date": "2026-03-04",
+   "type": "Sales",
+   "number": "SSM/25-26/0429",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 250160,
+   "narration": "Product seeding, Tiffin"
+  },
+  {
+   "guid": "ssm-000452",
+   "alter_id": "1453",
+   "date": "2026-03-06",
+   "type": "Purchase",
+   "number": "INF/25-26/0152",
+   "party": "Meera Wanders",
+   "amount": 462000,
+   "narration": "Product seeding for Pixelpine"
+  },
+  {
+   "guid": "ssm-000506",
+   "alter_id": "1507",
+   "date": "2026-03-06",
+   "type": "Purchase",
+   "number": "INF/25-26/0171",
+   "party": "Meera Wanders",
+   "amount": 114500,
+   "narration": "Instagram Live series for Haldi"
+  },
+  {
+   "guid": "ssm-000508",
+   "alter_id": "1509",
+   "date": "2026-03-06",
+   "type": "Purchase",
+   "number": "INF/25-26/0172",
+   "party": "Kabir Codes",
+   "amount": 140000,
+   "narration": "Instagram Live series for Haldi"
+  },
+  {
+   "guid": "ssm-000010",
+   "alter_id": "1011",
+   "date": "2026-03-06",
+   "type": "Receipt",
+   "number": "RCT/25-26/827",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 307000,
+   "narration": "Against SSM/25-26/0413, NEFT"
+  },
+  {
+   "guid": "ssm-000651",
+   "alter_id": "1652",
+   "date": "2026-03-06",
+   "type": "Purchase",
+   "number": "V/3/28",
+   "party": "CloudNine Hosting",
+   "amount": 60000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000580",
+   "alter_id": "1581",
+   "date": "2026-03-08",
+   "type": "Payment",
+   "number": "PMT/25-26/120",
+   "party": "Tara Talks Money",
+   "amount": 124000,
+   "narration": "Against INF/25-26/0198, UPI"
+  },
+  {
+   "guid": "ssm-000196",
+   "alter_id": "1197",
+   "date": "2026-03-08",
+   "type": "Payment",
+   "number": "PMT/25-26/312",
+   "party": "Sana Styles",
+   "amount": 59000,
+   "narration": "Against INF/25-26/0067, UPI"
+  },
+  {
+   "guid": "ssm-000369",
+   "alter_id": "1370",
+   "date": "2026-03-09",
+   "type": "Purchase",
+   "number": "INF/25-26/0122",
+   "party": "Sana Styles",
+   "amount": 45500,
+   "narration": "Product seeding for Tiffin"
+  },
+  {
+   "guid": "ssm-000118",
+   "alter_id": "1119",
+   "date": "2026-03-09",
+   "type": "Payment",
+   "number": "PMT/25-26/109",
+   "party": "Zoya Fits",
+   "amount": 67500,
+   "narration": "Against INF/25-26/0040, UPI"
+  },
+  {
+   "guid": "ssm-000198",
+   "alter_id": "1199",
+   "date": "2026-03-09",
+   "type": "Payment",
+   "number": "PMT/25-26/689",
+   "party": "Meera Wanders",
+   "amount": 59500,
+   "narration": "Against INF/25-26/0068, UPI"
+  },
+  {
+   "guid": "ssm-000122",
+   "alter_id": "1123",
+   "date": "2026-03-09",
+   "type": "Payment",
+   "number": "PMT/25-26/777",
+   "party": "Tara Talks Money",
+   "amount": 68500,
+   "narration": "Against INF/25-26/0042, UPI"
+  },
+  {
+   "guid": "ssm-000205",
+   "alter_id": "1206",
+   "date": "2026-03-09",
+   "type": "Sales",
+   "number": "SSM/25-26/0422",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 253700,
+   "narration": "Creator meetup, Doodh"
+  },
+  {
+   "guid": "ssm-000016",
+   "alter_id": "1017",
+   "date": "2026-03-11",
+   "type": "Purchase",
+   "number": "INF/25-26/0005",
+   "party": "Nimmi Bakes",
+   "amount": 154000,
+   "narration": "Product seeding for Kesar"
+  },
+  {
+   "guid": "ssm-000013",
+   "alter_id": "1014",
+   "date": "2026-03-11",
+   "type": "Payment",
+   "number": "PMT/25-26/467",
+   "party": "Tara Talks Money",
+   "amount": 340500,
+   "narration": "Against INF/25-26/0004, UPI"
+  },
+  {
+   "guid": "ssm-000126",
+   "alter_id": "1127",
+   "date": "2026-03-11",
+   "type": "Payment",
+   "number": "PMT/25-26/829",
+   "party": "Sana Styles",
+   "amount": 184000,
+   "narration": "Against INF/25-26/0043, UPI"
+  },
+  {
+   "guid": "ssm-000018",
+   "alter_id": "1019",
+   "date": "2026-03-11",
+   "type": "Sales",
+   "number": "SSM/25-26/0415",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 370520,
+   "narration": "Product seeding, Kesar"
+  },
+  {
+   "guid": "ssm-000207",
+   "alter_id": "1208",
+   "date": "2026-03-12",
+   "type": "Purchase",
+   "number": "INF/25-26/0071",
+   "party": "Pixel Pandit",
+   "amount": 76000,
+   "narration": "Creator meetup for Doodh"
+  },
+  {
+   "guid": "ssm-000288",
+   "alter_id": "1289",
+   "date": "2026-03-12",
+   "type": "Sales",
+   "number": "SSM/25-26/0426",
+   "party": "Monsoon Footwear Co",
+   "amount": 807120,
+   "narration": "Year-end sale, Monsoon"
+  },
+  {
+   "guid": "ssm-000367",
+   "alter_id": "1368",
+   "date": "2026-03-15",
+   "type": "Purchase",
+   "number": "INF/25-26/0121",
+   "party": "The Chai Critic",
+   "amount": 46000,
+   "narration": "Product seeding for Tiffin"
+  },
+  {
+   "guid": "ssm-000371",
+   "alter_id": "1372",
+   "date": "2026-03-15",
+   "type": "Purchase",
+   "number": "INF/25-26/0123",
+   "party": "Vikram Vlogs",
+   "amount": 37500,
+   "narration": "Product seeding for Tiffin"
+  },
+  {
+   "guid": "ssm-000209",
+   "alter_id": "1210",
+   "date": "2026-03-16",
+   "type": "Purchase",
+   "number": "INF/25-26/0072",
+   "party": "Meera Wanders",
+   "amount": 64000,
+   "narration": "Creator meetup for Doodh"
+  },
+  {
+   "guid": "ssm-000446",
+   "alter_id": "1447",
+   "date": "2026-03-16",
+   "type": "Receipt",
+   "number": "RCT/25-26/301",
+   "party": "Pixelpine Games Studio",
+   "amount": 1436060,
+   "narration": "Against SSM/25-26/0430, NEFT"
+  },
+  {
+   "guid": "ssm-000024",
+   "alter_id": "1025",
+   "date": "2026-03-17",
+   "type": "Purchase",
+   "number": "INF/25-26/0008",
+   "party": "Nimmi Bakes",
+   "amount": 50000,
+   "narration": "Product seeding for Kesar"
+  },
+  {
+   "guid": "ssm-000277",
+   "alter_id": "1278",
+   "date": "2026-03-17",
+   "type": "Receipt",
+   "number": "RCT/25-26/184",
+   "party": "Monsoon Footwear Co",
+   "amount": 263000,
+   "narration": "Against SSM/25-26/0424, NEFT"
+  },
+  {
+   "guid": "ssm-000131",
+   "alter_id": "1132",
+   "date": "2026-03-17",
+   "type": "Sales",
+   "number": "SSM/25-26/0419",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 847240,
+   "narration": "Back to college, Bluefin"
+  },
+  {
+   "guid": "ssm-000022",
+   "alter_id": "1023",
+   "date": "2026-03-19",
+   "type": "Purchase",
+   "number": "INF/25-26/0007",
+   "party": "Meera Wanders",
+   "amount": 65000,
+   "narration": "Product seeding for Kesar"
+  },
+  {
+   "guid": "ssm-000135",
+   "alter_id": "1136",
+   "date": "2026-03-19",
+   "type": "Purchase",
+   "number": "INF/25-26/0047",
+   "party": "Kabir Codes",
+   "amount": 196000,
+   "narration": "Back to college for Bluefin"
+  },
+  {
+   "guid": "ssm-000294",
+   "alter_id": "1295",
+   "date": "2026-03-19",
+   "type": "Purchase",
+   "number": "INF/25-26/0098",
+   "party": "Ishaan Explains",
+   "amount": 155500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000674",
+   "alter_id": "1675",
+   "date": "2026-03-20",
+   "type": "Payment",
+   "number": "GST/3",
+   "party": "GST Payable",
+   "amount": 543000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000290",
+   "alter_id": "1291",
+   "date": "2026-03-21",
+   "type": "Purchase",
+   "number": "INF/25-26/0096",
+   "party": "Kabir Codes",
+   "amount": 148500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000292",
+   "alter_id": "1293",
+   "date": "2026-03-21",
+   "type": "Purchase",
+   "number": "INF/25-26/0097",
+   "party": "Meera Wanders",
+   "amount": 130500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000448",
+   "alter_id": "1449",
+   "date": "2026-03-21",
+   "type": "Payment",
+   "number": "PMT/25-26/476",
+   "party": "Meera Wanders",
+   "amount": 789500,
+   "narration": "Against INF/25-26/0151, UPI"
+  },
+  {
+   "guid": "ssm-000130",
+   "alter_id": "1131",
+   "date": "2026-03-21",
+   "type": "Payment",
+   "number": "PMT/25-26/673",
+   "party": "Pixel Pandit",
+   "amount": 150000,
+   "narration": "Against INF/25-26/0045, UPI"
+  },
+  {
+   "guid": "ssm-000361",
+   "alter_id": "1362",
+   "date": "2026-03-21",
+   "type": "Payment",
+   "number": "PMT/25-26/885",
+   "party": "The Chai Critic",
+   "amount": 23500,
+   "narration": "Against INF/25-26/0119, UPI"
+  },
+  {
+   "guid": "ssm-000497",
+   "alter_id": "1498",
+   "date": "2026-03-21",
+   "type": "Receipt",
+   "number": "RCT/25-26/508",
+   "party": "Haldi House Skincare",
+   "amount": 424800,
+   "narration": "Against SSM/25-26/0433, NEFT"
+  },
+  {
+   "guid": "ssm-000510",
+   "alter_id": "1511",
+   "date": "2026-03-21",
+   "type": "Sales",
+   "number": "SSM/25-26/0435",
+   "party": "Haldi House Skincare",
+   "amount": 416540,
+   "narration": "App install push, Haldi"
+  },
+  {
+   "guid": "ssm-000020",
+   "alter_id": "1021",
+   "date": "2026-03-22",
+   "type": "Purchase",
+   "number": "INF/25-26/0006",
+   "party": "Lola Loves Food",
+   "amount": 56000,
+   "narration": "Product seeding for Kesar"
+  },
+  {
+   "guid": "ssm-000501",
+   "alter_id": "1502",
+   "date": "2026-03-22",
+   "type": "Payment",
+   "number": "PMT/25-26/525",
+   "party": "Meera Wanders",
+   "amount": 58500,
+   "narration": "Against INF/25-26/0169, UPI"
+  },
+  {
+   "guid": "ssm-000211",
+   "alter_id": "1212",
+   "date": "2026-03-22",
+   "type": "Sales",
+   "number": "SSM/25-26/0423",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 271400,
+   "narration": "Brand film cut-downs, Doodh"
+  },
+  {
+   "guid": "ssm-000133",
+   "alter_id": "1134",
+   "date": "2026-03-23",
+   "type": "Purchase",
+   "number": "INF/25-26/0046",
+   "party": "Ishaan Explains",
+   "amount": 192500,
+   "narration": "Back to college for Bluefin"
+  },
+  {
+   "guid": "ssm-000630",
+   "alter_id": "1631",
+   "date": "2026-03-23",
+   "type": "Payment",
+   "number": "PMT/137",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000282",
+   "alter_id": "1283",
+   "date": "2026-03-23",
+   "type": "Payment",
+   "number": "PMT/25-26/563",
+   "party": "Nimmi Bakes",
+   "amount": 121000,
+   "narration": "Against INF/25-26/0094, UPI"
+  },
+  {
+   "guid": "ssm-000503",
+   "alter_id": "1504",
+   "date": "2026-03-23",
+   "type": "Payment",
+   "number": "PMT/25-26/788",
+   "party": "Lola Loves Food",
+   "amount": 54500,
+   "narration": "Against INF/25-26/0170, UPI"
+  },
+  {
+   "guid": "ssm-000578",
+   "alter_id": "1579",
+   "date": "2026-03-24",
+   "type": "Receipt",
+   "number": "RCT/25-26/772",
+   "party": "UrbanRide EV Mobility",
+   "amount": 772900,
+   "narration": "Against SSM/25-26/0436, NEFT"
+  },
+  {
+   "guid": "ssm-000514",
+   "alter_id": "1515",
+   "date": "2026-03-25",
+   "type": "Purchase",
+   "number": "INF/25-26/0174",
+   "party": "Pixel Pandit",
+   "amount": 71500,
+   "narration": "App install push for Haldi"
+  },
+  {
+   "guid": "ssm-000582",
+   "alter_id": "1583",
+   "date": "2026-03-25",
+   "type": "Payment",
+   "number": "PMT/25-26/879",
+   "party": "Zoya Fits",
+   "amount": 147000,
+   "narration": "Against INF/25-26/0199, UPI"
+  },
+  {
+   "guid": "ssm-000499",
+   "alter_id": "1500",
+   "date": "2026-03-26",
+   "type": "Payment",
+   "number": "PMT/25-26/884",
+   "party": "Pixel Pandit",
+   "amount": 67500,
+   "narration": "Against INF/25-26/0168, UPI"
+  },
+  {
+   "guid": "ssm-000652",
+   "alter_id": "1653",
+   "date": "2026-03-26",
+   "type": "Payment",
+   "number": "PMT/608",
+   "party": "CloudNine Hosting",
+   "amount": 60000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000516",
+   "alter_id": "1517",
+   "date": "2026-03-29",
+   "type": "Purchase",
+   "number": "INF/25-26/0175",
+   "party": "Arjun On Wheels",
+   "amount": 65000,
+   "narration": "App install push for Haldi"
+  },
+  {
+   "guid": "ssm-000194",
+   "alter_id": "1195",
+   "date": "2026-03-29",
+   "type": "Receipt",
+   "number": "RCT/25-26/284",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 138160,
+   "narration": "Against SSM/25-26/0420, NEFT"
+  },
+  {
+   "guid": "ssm-000026",
+   "alter_id": "1027",
+   "date": "2026-03-30",
+   "type": "Sales",
+   "number": "SSM/25-26/0416",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 264320,
+   "narration": "Republic Day offer, Kesar"
+  },
+  {
+   "guid": "ssm-000213",
+   "alter_id": "1214",
+   "date": "2026-03-31",
+   "type": "Purchase",
+   "number": "INF/25-26/0073",
+   "party": "Ishaan Explains",
+   "amount": 141500,
+   "narration": "Brand film cut-downs for Doodh"
+  },
+  {
+   "guid": "ssm-000372",
+   "alter_id": "1373",
+   "date": "2026-03-31",
+   "type": "Payment",
+   "number": "PMT/25-26/800",
+   "party": "Vikram Vlogs",
+   "amount": 37500,
+   "narration": "Against INF/25-26/0123, UPI"
+  },
+  {
+   "guid": "ssm-000512",
+   "alter_id": "1513",
+   "date": "2026-04-01",
+   "type": "Purchase",
+   "number": "INF/25-26/0173",
+   "party": "Kabir Codes",
+   "amount": 61500,
+   "narration": "App install push for Haldi"
+  },
+  {
+   "guid": "ssm-000015",
+   "alter_id": "1016",
+   "date": "2026-04-01",
+   "type": "Receipt",
+   "number": "RCT/25-26/131",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 410640,
+   "narration": "Against SSM/25-26/0414, NEFT"
+  },
+  {
+   "guid": "ssm-000675",
+   "alter_id": "1676",
+   "date": "2026-04-01",
+   "type": "Payment",
+   "number": "SAL/4",
+   "party": "Salaries",
+   "amount": 1529000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000028",
+   "alter_id": "1029",
+   "date": "2026-04-03",
+   "type": "Purchase",
+   "number": "INF/25-26/0009",
+   "party": "Sana Styles",
+   "amount": 75500,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000373",
+   "alter_id": "1374",
+   "date": "2026-04-03",
+   "type": "Sales",
+   "number": "SSM/26-27/0049",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 165200,
+   "narration": "Instagram Live series, Tiffin"
+  },
+  {
+   "guid": "ssm-000505",
+   "alter_id": "1506",
+   "date": "2026-04-04",
+   "type": "Receipt",
+   "number": "RCT/25-26/719",
+   "party": "Haldi House Skincare",
+   "amount": 560500,
+   "narration": "Against SSM/25-26/0434, NEFT"
+  },
+  {
+   "guid": "ssm-000030",
+   "alter_id": "1031",
+   "date": "2026-04-05",
+   "type": "Purchase",
+   "number": "INF/25-26/0010",
+   "party": "Vikram Vlogs",
+   "amount": 78000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000507",
+   "alter_id": "1508",
+   "date": "2026-04-05",
+   "type": "Payment",
+   "number": "PMT/25-26/443",
+   "party": "Meera Wanders",
+   "amount": 114500,
+   "narration": "Against INF/25-26/0171, UPI"
+  },
+  {
+   "guid": "ssm-000589",
+   "alter_id": "1590",
+   "date": "2026-04-05",
+   "type": "Payment",
+   "number": "PMT/25-26/717",
+   "party": "Tara Talks Money",
+   "amount": 246500,
+   "narration": "Against INF/25-26/0201, UPI"
+  },
+  {
+   "guid": "ssm-000011",
+   "alter_id": "1012",
+   "date": "2026-04-05",
+   "type": "Receipt",
+   "number": "RCT/25-26/652",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 391560,
+   "narration": "Against SSM/25-26/0413, NEFT"
+  },
+  {
+   "guid": "ssm-000215",
+   "alter_id": "1216",
+   "date": "2026-04-05",
+   "type": "Sales",
+   "number": "SSM/26-27/0025",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 207680,
+   "narration": "Diwali reels, Doodh"
+  },
+  {
+   "guid": "ssm-000653",
+   "alter_id": "1654",
+   "date": "2026-04-07",
+   "type": "Purchase",
+   "number": "V/4/34",
+   "party": "CloudNine Hosting",
+   "amount": 33000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000375",
+   "alter_id": "1376",
+   "date": "2026-04-08",
+   "type": "Purchase",
+   "number": "INF/26-27/0124",
+   "party": "Zoya Fits",
+   "amount": 70000,
+   "narration": "Instagram Live series for Tiffin"
+  },
+  {
+   "guid": "ssm-000509",
+   "alter_id": "1510",
+   "date": "2026-04-08",
+   "type": "Payment",
+   "number": "PMT/25-26/949",
+   "party": "Kabir Codes",
+   "amount": 140000,
+   "narration": "Against INF/25-26/0172, UPI"
+  },
+  {
+   "guid": "ssm-000284",
+   "alter_id": "1285",
+   "date": "2026-04-08",
+   "type": "Receipt",
+   "number": "RCT/25-26/183",
+   "party": "Monsoon Footwear Co",
+   "amount": 398000,
+   "narration": "Against SSM/25-26/0425, NEFT"
+  },
+  {
+   "guid": "ssm-000590",
+   "alter_id": "1591",
+   "date": "2026-04-08",
+   "type": "Sales",
+   "number": "SSM/26-27/0077",
+   "party": "UrbanRide EV Mobility",
+   "amount": 789420,
+   "narration": "Summer launch, UrbanRide"
+  },
+  {
+   "guid": "ssm-000295",
+   "alter_id": "1296",
+   "date": "2026-04-09",
+   "type": "Payment",
+   "number": "PMT/25-26/575",
+   "party": "Ishaan Explains",
+   "amount": 155500,
+   "narration": "Against INF/25-26/0098, UPI"
+  },
+  {
+   "guid": "ssm-000631",
+   "alter_id": "1632",
+   "date": "2026-04-09",
+   "type": "Purchase",
+   "number": "V/4/34",
+   "party": "Studio Lightbox Rentals",
+   "amount": 58000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000219",
+   "alter_id": "1220",
+   "date": "2026-04-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0075",
+   "party": "Sana Styles",
+   "amount": 44000,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000592",
+   "alter_id": "1593",
+   "date": "2026-04-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0202",
+   "party": "Meera Wanders",
+   "amount": 311000,
+   "narration": "Summer launch for UrbanRide"
+  },
+  {
+   "guid": "ssm-000287",
+   "alter_id": "1288",
+   "date": "2026-04-10",
+   "type": "Payment",
+   "number": "PMT/25-26/749",
+   "party": "Zoya Fits",
+   "amount": 362500,
+   "narration": "Against INF/25-26/0095, UPI"
+  },
+  {
+   "guid": "ssm-000124",
+   "alter_id": "1125",
+   "date": "2026-04-10",
+   "type": "Receipt",
+   "number": "RCT/25-26/274",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 894440,
+   "narration": "Against SSM/25-26/0418, NEFT"
+  },
+  {
+   "guid": "ssm-000454",
+   "alter_id": "1455",
+   "date": "2026-04-10",
+   "type": "Sales",
+   "number": "SSM/26-27/0061",
+   "party": "Pixelpine Games Studio",
+   "amount": 837800,
+   "narration": "YouTube integration, Pixelpine"
+  },
+  {
+   "guid": "ssm-000217",
+   "alter_id": "1218",
+   "date": "2026-04-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0074",
+   "party": "Ishaan Explains",
+   "amount": 39500,
+   "narration": "Diwali reels for Doodh"
+  },
+  {
+   "guid": "ssm-000032",
+   "alter_id": "1033",
+   "date": "2026-04-12",
+   "type": "Sales",
+   "number": "SSM/26-27/0001",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 633660,
+   "narration": "Brand film cut-downs, Kesar"
+  },
+  {
+   "guid": "ssm-000515",
+   "alter_id": "1516",
+   "date": "2026-04-13",
+   "type": "Payment",
+   "number": "PMT/25-26/718",
+   "party": "Pixel Pandit",
+   "amount": 71500,
+   "narration": "Against INF/25-26/0174, UPI"
+  },
+  {
+   "guid": "ssm-000128",
+   "alter_id": "1129",
+   "date": "2026-04-13",
+   "type": "Payment",
+   "number": "PMT/25-26/825",
+   "party": "Vikram Vlogs",
+   "amount": 129500,
+   "narration": "Against INF/25-26/0044, UPI"
+  },
+  {
+   "guid": "ssm-000137",
+   "alter_id": "1138",
+   "date": "2026-04-13",
+   "type": "Sales",
+   "number": "SSM/26-27/0016",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 654900,
+   "narration": "Holi collab, Bluefin"
+  },
+  {
+   "guid": "ssm-000034",
+   "alter_id": "1035",
+   "date": "2026-04-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0011",
+   "party": "Kabir Codes",
+   "amount": 150500,
+   "narration": "Brand film cut-downs for Kesar"
+  },
+  {
+   "guid": "ssm-000019",
+   "alter_id": "1020",
+   "date": "2026-04-15",
+   "type": "Receipt",
+   "number": "RCT/25-26/697",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 370520,
+   "narration": "Against SSM/25-26/0415, NEFT"
+  },
+  {
+   "guid": "ssm-000141",
+   "alter_id": "1142",
+   "date": "2026-04-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0049",
+   "party": "Sana Styles",
+   "amount": 116000,
+   "narration": "Holi collab for Bluefin"
+  },
+  {
+   "guid": "ssm-000458",
+   "alter_id": "1459",
+   "date": "2026-04-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0154",
+   "party": "Pixel Pandit",
+   "amount": 192000,
+   "narration": "YouTube integration for Pixelpine"
+  },
+  {
+   "guid": "ssm-000134",
+   "alter_id": "1135",
+   "date": "2026-04-16",
+   "type": "Payment",
+   "number": "PMT/25-26/992",
+   "party": "Ishaan Explains",
+   "amount": 192500,
+   "narration": "Against INF/25-26/0046, UPI"
+  },
+  {
+   "guid": "ssm-000278",
+   "alter_id": "1279",
+   "date": "2026-04-16",
+   "type": "Receipt",
+   "number": "RCT/25-26/596",
+   "party": "Monsoon Footwear Co",
+   "amount": 310480,
+   "narration": "Against SSM/25-26/0424, NEFT"
+  },
+  {
+   "guid": "ssm-000353",
+   "alter_id": "1354",
+   "date": "2026-04-16",
+   "type": "Receipt",
+   "number": "RCT/25-26/902",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 173460,
+   "narration": "Against SSM/25-26/0427, NEFT"
+  },
+  {
+   "guid": "ssm-000296",
+   "alter_id": "1297",
+   "date": "2026-04-16",
+   "type": "Sales",
+   "number": "SSM/26-27/0039",
+   "party": "Monsoon Footwear Co",
+   "amount": 925120,
+   "narration": "Republic Day offer, Monsoon"
+  },
+  {
+   "guid": "ssm-000023",
+   "alter_id": "1024",
+   "date": "2026-04-17",
+   "type": "Payment",
+   "number": "PMT/25-26/303",
+   "party": "Meera Wanders",
+   "amount": 65000,
+   "narration": "Against INF/25-26/0007, UPI"
+  },
+  {
+   "guid": "ssm-000357",
+   "alter_id": "1358",
+   "date": "2026-04-17",
+   "type": "Payment",
+   "number": "PMT/25-26/336",
+   "party": "The Chai Critic",
+   "amount": 38000,
+   "narration": "Against INF/25-26/0118, UPI"
+  },
+  {
+   "guid": "ssm-000143",
+   "alter_id": "1144",
+   "date": "2026-04-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0050",
+   "party": "Vikram Vlogs",
+   "amount": 83500,
+   "narration": "Holi collab for Bluefin"
+  },
+  {
+   "guid": "ssm-000036",
+   "alter_id": "1037",
+   "date": "2026-04-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0012",
+   "party": "Meera Wanders",
+   "amount": 131500,
+   "narration": "Brand film cut-downs for Kesar"
+  },
+  {
+   "guid": "ssm-000456",
+   "alter_id": "1457",
+   "date": "2026-04-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0153",
+   "party": "Nimmi Bakes",
+   "amount": 170000,
+   "narration": "YouTube integration for Pixelpine"
+  },
+  {
+   "guid": "ssm-000200",
+   "alter_id": "1201",
+   "date": "2026-04-19",
+   "type": "Receipt",
+   "number": "RCT/25-26/699",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 357540,
+   "narration": "Against SSM/25-26/0421, NEFT"
+  },
+  {
+   "guid": "ssm-000377",
+   "alter_id": "1378",
+   "date": "2026-04-19",
+   "type": "Sales",
+   "number": "SSM/26-27/0050",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 247800,
+   "narration": "Creator meetup, Tiffin"
+  },
+  {
+   "guid": "ssm-000518",
+   "alter_id": "1519",
+   "date": "2026-04-19",
+   "type": "Sales",
+   "number": "SSM/26-27/0067",
+   "party": "Haldi House Skincare",
+   "amount": 540440,
+   "narration": "IPL tie-in, Haldi"
+  },
+  {
+   "guid": "ssm-000676",
+   "alter_id": "1677",
+   "date": "2026-04-20",
+   "type": "Payment",
+   "number": "GST/4",
+   "party": "GST Payable",
+   "amount": 653000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000017",
+   "alter_id": "1018",
+   "date": "2026-04-20",
+   "type": "Payment",
+   "number": "PMT/25-26/772",
+   "party": "Nimmi Bakes",
+   "amount": 154000,
+   "narration": "Against INF/25-26/0005, UPI"
+  },
+  {
+   "guid": "ssm-000298",
+   "alter_id": "1299",
+   "date": "2026-04-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0099",
+   "party": "Lola Loves Food",
+   "amount": 483500,
+   "narration": "Republic Day offer for Monsoon"
+  },
+  {
+   "guid": "ssm-000021",
+   "alter_id": "1022",
+   "date": "2026-04-21",
+   "type": "Payment",
+   "number": "PMT/25-26/379",
+   "party": "Lola Loves Food",
+   "amount": 56000,
+   "narration": "Against INF/25-26/0006, UPI"
+  },
+  {
+   "guid": "ssm-000025",
+   "alter_id": "1026",
+   "date": "2026-04-21",
+   "type": "Payment",
+   "number": "PMT/25-26/820",
+   "party": "Nimmi Bakes",
+   "amount": 50000,
+   "narration": "Against INF/25-26/0008, UPI"
+  },
+  {
+   "guid": "ssm-000291",
+   "alter_id": "1292",
+   "date": "2026-04-21",
+   "type": "Payment",
+   "number": "PMT/25-26/828",
+   "party": "Kabir Codes",
+   "amount": 148500,
+   "narration": "Against INF/25-26/0096, UPI"
+  },
+  {
+   "guid": "ssm-000381",
+   "alter_id": "1382",
+   "date": "2026-04-22",
+   "type": "Purchase",
+   "number": "INF/26-27/0126",
+   "party": "Ishaan Explains",
+   "amount": 33500,
+   "narration": "Creator meetup for Tiffin"
+  },
+  {
+   "guid": "ssm-000202",
+   "alter_id": "1203",
+   "date": "2026-04-22",
+   "type": "Payment",
+   "number": "PMT/25-26/533",
+   "party": "Kabir Codes",
+   "amount": 64000,
+   "narration": "Against INF/25-26/0069, UPI"
+  },
+  {
+   "guid": "ssm-000285",
+   "alter_id": "1286",
+   "date": "2026-04-22",
+   "type": "Receipt",
+   "number": "RCT/25-26/270",
+   "party": "Monsoon Footwear Co",
+   "amount": 558980,
+   "narration": "Against SSM/25-26/0425, NEFT"
+  },
+  {
+   "guid": "ssm-000359",
+   "alter_id": "1360",
+   "date": "2026-04-22",
+   "type": "Receipt",
+   "number": "RCT/25-26/718",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 106200,
+   "narration": "Against SSM/25-26/0428, NEFT"
+  },
+  {
+   "guid": "ssm-000511",
+   "alter_id": "1512",
+   "date": "2026-04-22",
+   "type": "Receipt",
+   "number": "RCT/25-26/978",
+   "party": "Haldi House Skincare",
+   "amount": 416540,
+   "narration": "Against SSM/25-26/0435, NEFT"
+  },
+  {
+   "guid": "ssm-000204",
+   "alter_id": "1205",
+   "date": "2026-04-23",
+   "type": "Payment",
+   "number": "PMT/25-26/568",
+   "party": "Vikram Vlogs",
+   "amount": 71000,
+   "narration": "Against INF/25-26/0070, UPI"
+  },
+  {
+   "guid": "ssm-000517",
+   "alter_id": "1518",
+   "date": "2026-04-23",
+   "type": "Payment",
+   "number": "PMT/25-26/849",
+   "party": "Arjun On Wheels",
+   "amount": 65000,
+   "narration": "Against INF/25-26/0175, UPI"
+  },
+  {
+   "guid": "ssm-000363",
+   "alter_id": "1364",
+   "date": "2026-04-23",
+   "type": "Payment",
+   "number": "PMT/25-26/945",
+   "party": "Kabir Codes",
+   "amount": 21500,
+   "narration": "Against INF/25-26/0120, UPI"
+  },
+  {
+   "guid": "ssm-000139",
+   "alter_id": "1140",
+   "date": "2026-04-24",
+   "type": "Purchase",
+   "number": "INF/26-27/0048",
+   "party": "The Chai Critic",
+   "amount": 123000,
+   "narration": "Holi collab for Bluefin"
+  },
+  {
+   "guid": "ssm-000584",
+   "alter_id": "1585",
+   "date": "2026-04-25",
+   "type": "Receipt",
+   "number": "RCT/25-26/722",
+   "party": "UrbanRide EV Mobility",
+   "amount": 676000,
+   "narration": "Against SSM/25-26/0437, NEFT"
+  },
+  {
+   "guid": "ssm-000513",
+   "alter_id": "1514",
+   "date": "2026-04-26",
+   "type": "Payment",
+   "number": "PMT/25-26/887",
+   "party": "Kabir Codes",
+   "amount": 61500,
+   "narration": "Against INF/25-26/0173, UPI"
+  },
+  {
+   "guid": "ssm-000289",
+   "alter_id": "1290",
+   "date": "2026-04-26",
+   "type": "Receipt",
+   "number": "RCT/25-26/876",
+   "party": "Monsoon Footwear Co",
+   "amount": 807120,
+   "narration": "Against SSM/25-26/0426, NEFT"
+  },
+  {
+   "guid": "ssm-000221",
+   "alter_id": "1222",
+   "date": "2026-04-26",
+   "type": "Sales",
+   "number": "SSM/26-27/0026",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 168740,
+   "narration": "Creator meetup, Doodh"
+  },
+  {
+   "guid": "ssm-000383",
+   "alter_id": "1384",
+   "date": "2026-04-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0127",
+   "party": "Kabir Codes",
+   "amount": 29000,
+   "narration": "Creator meetup for Tiffin"
+  },
+  {
+   "guid": "ssm-000520",
+   "alter_id": "1521",
+   "date": "2026-04-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0176",
+   "party": "Sana Styles",
+   "amount": 236500,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000293",
+   "alter_id": "1294",
+   "date": "2026-04-27",
+   "type": "Payment",
+   "number": "PMT/25-26/837",
+   "party": "Meera Wanders",
+   "amount": 130500,
+   "narration": "Against INF/25-26/0097, UPI"
+  },
+  {
+   "guid": "ssm-000654",
+   "alter_id": "1655",
+   "date": "2026-04-27",
+   "type": "Payment",
+   "number": "PMT/466",
+   "party": "CloudNine Hosting",
+   "amount": 33000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000587",
+   "alter_id": "1588",
+   "date": "2026-04-28",
+   "type": "Payment",
+   "number": "PMT/25-26/271",
+   "party": "Meera Wanders",
+   "amount": 279500,
+   "narration": "Against INF/25-26/0200, UPI"
+  },
+  {
+   "guid": "ssm-000632",
+   "alter_id": "1633",
+   "date": "2026-04-29",
+   "type": "Payment",
+   "number": "PMT/851",
+   "party": "Studio Lightbox Rentals",
+   "amount": 58000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000223",
+   "alter_id": "1224",
+   "date": "2026-05-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0076",
+   "party": "Nimmi Bakes",
+   "amount": 67000,
+   "narration": "Creator meetup for Doodh"
+  },
+  {
+   "guid": "ssm-000379",
+   "alter_id": "1380",
+   "date": "2026-05-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0125",
+   "party": "Sana Styles",
+   "amount": 33000,
+   "narration": "Creator meetup for Tiffin"
+  },
+  {
+   "guid": "ssm-000027",
+   "alter_id": "1028",
+   "date": "2026-05-01",
+   "type": "Receipt",
+   "number": "RCT/25-26/730",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 264320,
+   "narration": "Against SSM/25-26/0416, NEFT"
+  },
+  {
+   "guid": "ssm-000365",
+   "alter_id": "1366",
+   "date": "2026-05-01",
+   "type": "Receipt",
+   "number": "RCT/25-26/799",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 143000,
+   "narration": "Against SSM/25-26/0429, NEFT"
+  },
+  {
+   "guid": "ssm-000677",
+   "alter_id": "1678",
+   "date": "2026-05-01",
+   "type": "Payment",
+   "number": "SAL/5",
+   "party": "Salaries",
+   "amount": 1897000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000038",
+   "alter_id": "1039",
+   "date": "2026-05-01",
+   "type": "Sales",
+   "number": "SSM/26-27/0002",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 447220,
+   "narration": "App install push, Kesar"
+  },
+  {
+   "guid": "ssm-000042",
+   "alter_id": "1043",
+   "date": "2026-05-03",
+   "type": "Purchase",
+   "number": "INF/26-27/0014",
+   "party": "Kabir Codes",
+   "amount": 99000,
+   "narration": "App install push for Kesar"
+  },
+  {
+   "guid": "ssm-000368",
+   "alter_id": "1369",
+   "date": "2026-05-03",
+   "type": "Payment",
+   "number": "PMT/25-26/273",
+   "party": "The Chai Critic",
+   "amount": 46000,
+   "narration": "Against INF/25-26/0121, UPI"
+  },
+  {
+   "guid": "ssm-000029",
+   "alter_id": "1030",
+   "date": "2026-05-03",
+   "type": "Payment",
+   "number": "PMT/25-26/477",
+   "party": "Sana Styles",
+   "amount": 75500,
+   "narration": "Against INF/25-26/0009, UPI"
+  },
+  {
+   "guid": "ssm-000633",
+   "alter_id": "1634",
+   "date": "2026-05-03",
+   "type": "Purchase",
+   "number": "V/5/49",
+   "party": "Studio Lightbox Rentals",
+   "amount": 57000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000300",
+   "alter_id": "1301",
+   "date": "2026-05-04",
+   "type": "Sales",
+   "number": "SSM/26-27/0040",
+   "party": "Monsoon Footwear Co",
+   "amount": 440140,
+   "narration": "Product seeding, Monsoon"
+  },
+  {
+   "guid": "ssm-000370",
+   "alter_id": "1371",
+   "date": "2026-05-05",
+   "type": "Payment",
+   "number": "PMT/25-26/993",
+   "party": "Sana Styles",
+   "amount": 45500,
+   "narration": "Against INF/25-26/0122, UPI"
+  },
+  {
+   "guid": "ssm-000040",
+   "alter_id": "1041",
+   "date": "2026-05-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0013",
+   "party": "Meera Wanders",
+   "amount": 96000,
+   "narration": "App install push for Kesar"
+  },
+  {
+   "guid": "ssm-000304",
+   "alter_id": "1305",
+   "date": "2026-05-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0101",
+   "party": "Zoya Fits",
+   "amount": 74000,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000031",
+   "alter_id": "1032",
+   "date": "2026-05-06",
+   "type": "Payment",
+   "number": "PMT/25-26/370",
+   "party": "Vikram Vlogs",
+   "amount": 78000,
+   "narration": "Against INF/25-26/0010, UPI"
+  },
+  {
+   "guid": "ssm-000142",
+   "alter_id": "1143",
+   "date": "2026-05-07",
+   "type": "Payment",
+   "number": "PMT/26-27/642",
+   "party": "Sana Styles",
+   "amount": 116000,
+   "narration": "Against INF/26-27/0049, UPI"
+  },
+  {
+   "guid": "ssm-000132",
+   "alter_id": "1133",
+   "date": "2026-05-07",
+   "type": "Receipt",
+   "number": "RCT/25-26/434",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 847240,
+   "narration": "Against SSM/25-26/0419, NEFT"
+  },
+  {
+   "guid": "ssm-000385",
+   "alter_id": "1386",
+   "date": "2026-05-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0051",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 165200,
+   "narration": "Year-end sale, Tiffin"
+  },
+  {
+   "guid": "ssm-000450",
+   "alter_id": "1451",
+   "date": "2026-05-08",
+   "type": "Receipt",
+   "number": "RCT/25-26/492",
+   "party": "Pixelpine Games Studio",
+   "amount": 624000,
+   "narration": "Against SSM/25-26/0431, NEFT"
+  },
+  {
+   "guid": "ssm-000453",
+   "alter_id": "1454",
+   "date": "2026-05-10",
+   "type": "Payment",
+   "number": "PMT/25-26/485",
+   "party": "Meera Wanders",
+   "amount": 462000,
+   "narration": "Against INF/25-26/0152, UPI"
+  },
+  {
+   "guid": "ssm-000136",
+   "alter_id": "1137",
+   "date": "2026-05-10",
+   "type": "Payment",
+   "number": "PMT/25-26/825",
+   "party": "Kabir Codes",
+   "amount": 196000,
+   "narration": "Against INF/25-26/0047, UPI"
+  },
+  {
+   "guid": "ssm-000655",
+   "alter_id": "1656",
+   "date": "2026-05-10",
+   "type": "Purchase",
+   "number": "V/5/31",
+   "party": "CloudNine Hosting",
+   "amount": 19500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000302",
+   "alter_id": "1303",
+   "date": "2026-05-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0100",
+   "party": "Meera Wanders",
+   "amount": 69500,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000306",
+   "alter_id": "1307",
+   "date": "2026-05-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0102",
+   "party": "Nimmi Bakes",
+   "amount": 72000,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000521",
+   "alter_id": "1522",
+   "date": "2026-05-12",
+   "type": "Payment",
+   "number": "PMT/26-27/819",
+   "party": "Sana Styles",
+   "amount": 236500,
+   "narration": "Against INF/26-27/0176, UPI"
+  },
+  {
+   "guid": "ssm-000387",
+   "alter_id": "1388",
+   "date": "2026-05-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0128",
+   "party": "Sana Styles",
+   "amount": 43000,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000037",
+   "alter_id": "1038",
+   "date": "2026-05-13",
+   "type": "Payment",
+   "number": "PMT/26-27/589",
+   "party": "Meera Wanders",
+   "amount": 131500,
+   "narration": "Against INF/26-27/0012, UPI"
+  },
+  {
+   "guid": "ssm-000585",
+   "alter_id": "1586",
+   "date": "2026-05-14",
+   "type": "Receipt",
+   "number": "RCT/25-26/257",
+   "party": "UrbanRide EV Mobility",
+   "amount": 507540,
+   "narration": "Against SSM/25-26/0437, NEFT"
+  },
+  {
+   "guid": "ssm-000033",
+   "alter_id": "1034",
+   "date": "2026-05-14",
+   "type": "Receipt",
+   "number": "RCT/26-27/620",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 633660,
+   "narration": "Against SSM/26-27/0001, NEFT"
+  },
+  {
+   "guid": "ssm-000522",
+   "alter_id": "1523",
+   "date": "2026-05-14",
+   "type": "Sales",
+   "number": "SSM/26-27/0068",
+   "party": "Haldi House Skincare",
+   "amount": 469640,
+   "narration": "Holi collab, Haldi"
+  },
+  {
+   "guid": "ssm-000389",
+   "alter_id": "1390",
+   "date": "2026-05-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0129",
+   "party": "Nimmi Bakes",
+   "amount": 37500,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000524",
+   "alter_id": "1525",
+   "date": "2026-05-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0177",
+   "party": "Meera Wanders",
+   "amount": 146000,
+   "narration": "Holi collab for Haldi"
+  },
+  {
+   "guid": "ssm-000145",
+   "alter_id": "1146",
+   "date": "2026-05-16",
+   "type": "Sales",
+   "number": "SSM/26-27/0017",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 1128080,
+   "narration": "Product seeding, Bluefin"
+  },
+  {
+   "guid": "ssm-000035",
+   "alter_id": "1036",
+   "date": "2026-05-17",
+   "type": "Payment",
+   "number": "PMT/26-27/155",
+   "party": "Kabir Codes",
+   "amount": 150500,
+   "narration": "Against INF/26-27/0011, UPI"
+  },
+  {
+   "guid": "ssm-000380",
+   "alter_id": "1381",
+   "date": "2026-05-17",
+   "type": "Payment",
+   "number": "PMT/26-27/352",
+   "party": "Sana Styles",
+   "amount": 33000,
+   "narration": "Against INF/26-27/0125, UPI"
+  },
+  {
+   "guid": "ssm-000366",
+   "alter_id": "1367",
+   "date": "2026-05-17",
+   "type": "Receipt",
+   "number": "RCT/25-26/718",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 107160,
+   "narration": "Against SSM/25-26/0429, NEFT"
+  },
+  {
+   "guid": "ssm-000044",
+   "alter_id": "1045",
+   "date": "2026-05-17",
+   "type": "Sales",
+   "number": "SSM/26-27/0003",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 689120,
+   "narration": "Festive gifting, Kesar"
+  },
+  {
+   "guid": "ssm-000678",
+   "alter_id": "1679",
+   "date": "2026-05-20",
+   "type": "Payment",
+   "number": "GST/5",
+   "party": "GST Payable",
+   "amount": 557000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000148",
+   "alter_id": "1149",
+   "date": "2026-05-22",
+   "type": "Purchase",
+   "number": "INF/26-27/0051",
+   "party": "Pixel Pandit",
+   "amount": 486500,
+   "narration": "Product seeding for Bluefin"
+  },
+  {
+   "guid": "ssm-000225",
+   "alter_id": "1226",
+   "date": "2026-05-22",
+   "type": "Sales",
+   "number": "SSM/26-27/0027",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 421260,
+   "narration": "Instagram Live series, Doodh"
+  },
+  {
+   "guid": "ssm-000046",
+   "alter_id": "1047",
+   "date": "2026-05-23",
+   "type": "Purchase",
+   "number": "INF/26-27/0015",
+   "party": "Arjun On Wheels",
+   "amount": 332500,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000634",
+   "alter_id": "1635",
+   "date": "2026-05-23",
+   "type": "Payment",
+   "number": "PMT/805",
+   "party": "Studio Lightbox Rentals",
+   "amount": 57000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000594",
+   "alter_id": "1595",
+   "date": "2026-05-23",
+   "type": "Sales",
+   "number": "SSM/26-27/0078",
+   "party": "UrbanRide EV Mobility",
+   "amount": 879100,
+   "narration": "YouTube integration, UrbanRide"
+  },
+  {
+   "guid": "ssm-000229",
+   "alter_id": "1230",
+   "date": "2026-05-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0078",
+   "party": "Sana Styles",
+   "amount": 81000,
+   "narration": "Instagram Live series for Doodh"
+  },
+  {
+   "guid": "ssm-000600",
+   "alter_id": "1601",
+   "date": "2026-05-26",
+   "type": "Purchase",
+   "number": "INF/26-27/0205",
+   "party": "Lola Loves Food",
+   "amount": 124000,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000140",
+   "alter_id": "1141",
+   "date": "2026-05-26",
+   "type": "Payment",
+   "number": "PMT/26-27/358",
+   "party": "The Chai Critic",
+   "amount": 123000,
+   "narration": "Against INF/26-27/0048, UPI"
+  },
+  {
+   "guid": "ssm-000598",
+   "alter_id": "1599",
+   "date": "2026-05-28",
+   "type": "Purchase",
+   "number": "INF/26-27/0204",
+   "party": "Kabir Codes",
+   "amount": 132500,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000206",
+   "alter_id": "1207",
+   "date": "2026-05-29",
+   "type": "Receipt",
+   "number": "RCT/25-26/282",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 253700,
+   "narration": "Against SSM/25-26/0422, NEFT"
+  },
+  {
+   "guid": "ssm-000591",
+   "alter_id": "1592",
+   "date": "2026-05-29",
+   "type": "Receipt",
+   "number": "RCT/26-27/322",
+   "party": "UrbanRide EV Mobility",
+   "amount": 789420,
+   "narration": "Against SSM/26-27/0077, NEFT"
+  },
+  {
+   "guid": "ssm-000656",
+   "alter_id": "1657",
+   "date": "2026-05-30",
+   "type": "Payment",
+   "number": "PMT/816",
+   "party": "CloudNine Hosting",
+   "amount": 19500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000526",
+   "alter_id": "1527",
+   "date": "2026-05-30",
+   "type": "Sales",
+   "number": "SSM/26-27/0069",
+   "party": "Haldi House Skincare",
+   "amount": 584100,
+   "narration": "Year-end sale, Haldi"
+  },
+  {
+   "guid": "ssm-000208",
+   "alter_id": "1209",
+   "date": "2026-05-31",
+   "type": "Payment",
+   "number": "PMT/25-26/459",
+   "party": "Pixel Pandit",
+   "amount": 76000,
+   "narration": "Against INF/25-26/0071, UPI"
+  },
+  {
+   "guid": "ssm-000593",
+   "alter_id": "1594",
+   "date": "2026-05-31",
+   "type": "Payment",
+   "number": "PMT/26-27/122",
+   "party": "Meera Wanders",
+   "amount": 311000,
+   "narration": "Against INF/26-27/0202, UPI"
+  },
+  {
+   "guid": "ssm-000048",
+   "alter_id": "1049",
+   "date": "2026-05-31",
+   "type": "Sales",
+   "number": "SSM/26-27/0004",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 469640,
+   "narration": "Diwali reels, Kesar"
+  },
+  {
+   "guid": "ssm-000460",
+   "alter_id": "1461",
+   "date": "2026-05-31",
+   "type": "Sales",
+   "number": "SSM/26-27/0062",
+   "party": "Pixelpine Games Studio",
+   "amount": 1319240,
+   "narration": "Instagram Live series, Pixelpine"
+  },
+  {
+   "guid": "ssm-000227",
+   "alter_id": "1228",
+   "date": "2026-06-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0077",
+   "party": "Pixel Pandit",
+   "amount": 69000,
+   "narration": "Instagram Live series for Doodh"
+  },
+  {
+   "guid": "ssm-000210",
+   "alter_id": "1211",
+   "date": "2026-06-01",
+   "type": "Payment",
+   "number": "PMT/25-26/176",
+   "party": "Meera Wanders",
+   "amount": 64000,
+   "narration": "Against INF/25-26/0072, UPI"
+  },
+  {
+   "guid": "ssm-000039",
+   "alter_id": "1040",
+   "date": "2026-06-01",
+   "type": "Receipt",
+   "number": "RCT/26-27/207",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 447220,
+   "narration": "Against SSM/26-27/0002, NEFT"
+  },
+  {
+   "guid": "ssm-000679",
+   "alter_id": "1680",
+   "date": "2026-06-01",
+   "type": "Payment",
+   "number": "SAL/6",
+   "party": "Salaries",
+   "amount": 1649000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000462",
+   "alter_id": "1463",
+   "date": "2026-06-02",
+   "type": "Purchase",
+   "number": "INF/26-27/0155",
+   "party": "Zoya Fits",
+   "amount": 205500,
+   "narration": "Instagram Live series for Pixelpine"
+  },
+  {
+   "guid": "ssm-000464",
+   "alter_id": "1465",
+   "date": "2026-06-02",
+   "type": "Purchase",
+   "number": "INF/26-27/0156",
+   "party": "Meera Wanders",
+   "amount": 234500,
+   "narration": "Instagram Live series for Pixelpine"
+  },
+  {
+   "guid": "ssm-000388",
+   "alter_id": "1389",
+   "date": "2026-06-02",
+   "type": "Payment",
+   "number": "PMT/26-27/488",
+   "party": "Sana Styles",
+   "amount": 43000,
+   "narration": "Against INF/26-27/0128, UPI"
+  },
+  {
+   "guid": "ssm-000041",
+   "alter_id": "1042",
+   "date": "2026-06-02",
+   "type": "Payment",
+   "number": "PMT/26-27/546",
+   "party": "Meera Wanders",
+   "amount": 96000,
+   "narration": "Against INF/26-27/0013, UPI"
+  },
+  {
+   "guid": "ssm-000308",
+   "alter_id": "1309",
+   "date": "2026-06-02",
+   "type": "Sales",
+   "number": "SSM/26-27/0041",
+   "party": "Monsoon Footwear Co",
+   "amount": 663160,
+   "narration": "Product seeding, Monsoon"
+  },
+  {
+   "guid": "ssm-000451",
+   "alter_id": "1452",
+   "date": "2026-06-03",
+   "type": "Receipt",
+   "number": "RCT/25-26/345",
+   "party": "Pixelpine Games Studio",
+   "amount": 478120,
+   "narration": "Against SSM/25-26/0431, NEFT"
+  },
+  {
+   "guid": "ssm-000466",
+   "alter_id": "1467",
+   "date": "2026-06-04",
+   "type": "Purchase",
+   "number": "INF/26-27/0157",
+   "party": "Kabir Codes",
+   "amount": 244500,
+   "narration": "Instagram Live series for Pixelpine"
+  },
+  {
+   "guid": "ssm-000596",
+   "alter_id": "1597",
+   "date": "2026-06-04",
+   "type": "Purchase",
+   "number": "INF/26-27/0203",
+   "party": "Sana Styles",
+   "amount": 95000,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000310",
+   "alter_id": "1311",
+   "date": "2026-06-05",
+   "type": "Purchase",
+   "number": "INF/26-27/0103",
+   "party": "Zoya Fits",
+   "amount": 90000,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000150",
+   "alter_id": "1151",
+   "date": "2026-06-05",
+   "type": "Sales",
+   "number": "SSM/26-27/0018",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 631300,
+   "narration": "Festive gifting, Bluefin"
+  },
+  {
+   "guid": "ssm-000051",
+   "alter_id": "1052",
+   "date": "2026-06-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0016",
+   "party": "Kabir Codes",
+   "amount": 201000,
+   "narration": "Diwali reels for Kesar"
+  },
+  {
+   "guid": "ssm-000312",
+   "alter_id": "1313",
+   "date": "2026-06-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0104",
+   "party": "Ishaan Explains",
+   "amount": 102000,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000532",
+   "alter_id": "1533",
+   "date": "2026-06-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0180",
+   "party": "Vikram Vlogs",
+   "amount": 79500,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000297",
+   "alter_id": "1298",
+   "date": "2026-06-06",
+   "type": "Receipt",
+   "number": "RCT/26-27/147",
+   "party": "Monsoon Footwear Co",
+   "amount": 925120,
+   "narration": "Against SSM/26-27/0039, NEFT"
+  },
+  {
+   "guid": "ssm-000519",
+   "alter_id": "1520",
+   "date": "2026-06-06",
+   "type": "Receipt",
+   "number": "RCT/26-27/577",
+   "party": "Haldi House Skincare",
+   "amount": 540440,
+   "narration": "Against SSM/26-27/0067, NEFT"
+  },
+  {
+   "guid": "ssm-000231",
+   "alter_id": "1232",
+   "date": "2026-06-06",
+   "type": "Sales",
+   "number": "SSM/26-27/0028",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 372880,
+   "narration": "Republic Day offer, Doodh"
+  },
+  {
+   "guid": "ssm-000391",
+   "alter_id": "1392",
+   "date": "2026-06-06",
+   "type": "Sales",
+   "number": "SSM/26-27/0052",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 280840,
+   "narration": "Brand film cut-downs, Tiffin"
+  },
+  {
+   "guid": "ssm-000635",
+   "alter_id": "1636",
+   "date": "2026-06-06",
+   "type": "Purchase",
+   "number": "V/6/55",
+   "party": "Studio Lightbox Rentals",
+   "amount": 47000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000528",
+   "alter_id": "1529",
+   "date": "2026-06-07",
+   "type": "Purchase",
+   "number": "INF/26-27/0178",
+   "party": "Nimmi Bakes",
+   "amount": 79000,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000530",
+   "alter_id": "1531",
+   "date": "2026-06-07",
+   "type": "Purchase",
+   "number": "INF/26-27/0179",
+   "party": "Pixel Pandit",
+   "amount": 75000,
+   "narration": "Year-end sale for Haldi"
+  },
+  {
+   "guid": "ssm-000043",
+   "alter_id": "1044",
+   "date": "2026-06-07",
+   "type": "Payment",
+   "number": "PMT/26-27/761",
+   "party": "Kabir Codes",
+   "amount": 99000,
+   "narration": "Against INF/26-27/0014, UPI"
+  },
+  {
+   "guid": "ssm-000233",
+   "alter_id": "1234",
+   "date": "2026-06-08",
+   "type": "Purchase",
+   "number": "INF/26-27/0079",
+   "party": "Meera Wanders",
+   "amount": 188000,
+   "narration": "Republic Day offer for Doodh"
+  },
+  {
+   "guid": "ssm-000314",
+   "alter_id": "1315",
+   "date": "2026-06-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0105",
+   "party": "Vikram Vlogs",
+   "amount": 102000,
+   "narration": "Product seeding for Monsoon"
+  },
+  {
+   "guid": "ssm-000525",
+   "alter_id": "1526",
+   "date": "2026-06-10",
+   "type": "Payment",
+   "number": "PMT/26-27/479",
+   "party": "Meera Wanders",
+   "amount": 146000,
+   "narration": "Against INF/26-27/0177, UPI"
+  },
+  {
+   "guid": "ssm-000657",
+   "alter_id": "1658",
+   "date": "2026-06-10",
+   "type": "Purchase",
+   "number": "V/6/95",
+   "party": "CloudNine Hosting",
+   "amount": 18000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000155",
+   "alter_id": "1156",
+   "date": "2026-06-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0053",
+   "party": "Nimmi Bakes",
+   "amount": 139500,
+   "narration": "Festive gifting for Bluefin"
+  },
+  {
+   "guid": "ssm-000395",
+   "alter_id": "1396",
+   "date": "2026-06-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0131",
+   "party": "Meera Wanders",
+   "amount": 60000,
+   "narration": "Brand film cut-downs for Tiffin"
+  },
+  {
+   "guid": "ssm-000299",
+   "alter_id": "1300",
+   "date": "2026-06-12",
+   "type": "Payment",
+   "number": "PMT/26-27/239",
+   "party": "Lola Loves Food",
+   "amount": 483500,
+   "narration": "Against INF/26-27/0099, UPI"
+  },
+  {
+   "guid": "ssm-000212",
+   "alter_id": "1213",
+   "date": "2026-06-12",
+   "type": "Receipt",
+   "number": "RCT/25-26/644",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 271400,
+   "narration": "Against SSM/25-26/0423, NEFT"
+  },
+  {
+   "guid": "ssm-000153",
+   "alter_id": "1154",
+   "date": "2026-06-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0052",
+   "party": "Arjun On Wheels",
+   "amount": 152500,
+   "narration": "Festive gifting for Bluefin"
+  },
+  {
+   "guid": "ssm-000045",
+   "alter_id": "1046",
+   "date": "2026-06-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/550",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 689120,
+   "narration": "Against SSM/26-27/0003, NEFT"
+  },
+  {
+   "guid": "ssm-000393",
+   "alter_id": "1394",
+   "date": "2026-06-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0130",
+   "party": "Ishaan Explains",
+   "amount": 66000,
+   "narration": "Brand film cut-downs for Tiffin"
+  },
+  {
+   "guid": "ssm-000138",
+   "alter_id": "1139",
+   "date": "2026-06-16",
+   "type": "Receipt",
+   "number": "RCT/26-27/203",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 654900,
+   "narration": "Against SSM/26-27/0016, NEFT"
+  },
+  {
+   "guid": "ssm-000214",
+   "alter_id": "1215",
+   "date": "2026-06-17",
+   "type": "Payment",
+   "number": "PMT/25-26/963",
+   "party": "Ishaan Explains",
+   "amount": 141500,
+   "narration": "Against INF/25-26/0073, UPI"
+  },
+  {
+   "guid": "ssm-000053",
+   "alter_id": "1054",
+   "date": "2026-06-18",
+   "type": "Sales",
+   "number": "SSM/26-27/0005",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 293820,
+   "narration": "App install push, Kesar"
+  },
+  {
+   "guid": "ssm-000144",
+   "alter_id": "1145",
+   "date": "2026-06-19",
+   "type": "Payment",
+   "number": "PMT/26-27/777",
+   "party": "Vikram Vlogs",
+   "amount": 83500,
+   "narration": "Against INF/26-27/0050, UPI"
+  },
+  {
+   "guid": "ssm-000301",
+   "alter_id": "1302",
+   "date": "2026-06-19",
+   "type": "Receipt",
+   "number": "RCT/26-27/122",
+   "party": "Monsoon Footwear Co",
+   "amount": 440140,
+   "narration": "Against SSM/26-27/0040, NEFT"
+  },
+  {
+   "guid": "ssm-000455",
+   "alter_id": "1456",
+   "date": "2026-06-19",
+   "type": "Receipt",
+   "number": "RCT/26-27/814",
+   "party": "Pixelpine Games Studio",
+   "amount": 837800,
+   "narration": "Against SSM/26-27/0061, NEFT"
+  },
+  {
+   "guid": "ssm-000680",
+   "alter_id": "1681",
+   "date": "2026-06-20",
+   "type": "Payment",
+   "number": "GST/6",
+   "party": "GST Payable",
+   "amount": 560000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000047",
+   "alter_id": "1048",
+   "date": "2026-06-20",
+   "type": "Payment",
+   "number": "PMT/26-27/583",
+   "party": "Arjun On Wheels",
+   "amount": 332500,
+   "narration": "Against INF/26-27/0015, UPI"
+  },
+  {
+   "guid": "ssm-000303",
+   "alter_id": "1304",
+   "date": "2026-06-20",
+   "type": "Payment",
+   "number": "PMT/26-27/928",
+   "party": "Meera Wanders",
+   "amount": 69500,
+   "narration": "Against INF/26-27/0100, UPI"
+  },
+  {
+   "guid": "ssm-000599",
+   "alter_id": "1600",
+   "date": "2026-06-20",
+   "type": "Payment",
+   "number": "PMT/26-27/928",
+   "party": "Kabir Codes",
+   "amount": 132500,
+   "narration": "Against INF/26-27/0204, UPI"
+  },
+  {
+   "guid": "ssm-000523",
+   "alter_id": "1524",
+   "date": "2026-06-20",
+   "type": "Receipt",
+   "number": "RCT/26-27/741",
+   "party": "Haldi House Skincare",
+   "amount": 469640,
+   "narration": "Against SSM/26-27/0068, NEFT"
+  },
+  {
+   "guid": "ssm-000305",
+   "alter_id": "1306",
+   "date": "2026-06-21",
+   "type": "Payment",
+   "number": "PMT/26-27/753",
+   "party": "Zoya Fits",
+   "amount": 74000,
+   "narration": "Against INF/26-27/0101, UPI"
+  },
+  {
+   "guid": "ssm-000216",
+   "alter_id": "1217",
+   "date": "2026-06-21",
+   "type": "Receipt",
+   "number": "RCT/26-27/544",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 207680,
+   "narration": "Against SSM/26-27/0025, NEFT"
+  },
+  {
+   "guid": "ssm-000534",
+   "alter_id": "1535",
+   "date": "2026-06-21",
+   "type": "Sales",
+   "number": "SSM/26-27/0070",
+   "party": "Haldi House Skincare",
+   "amount": 397660,
+   "narration": "IPL tie-in, Haldi"
+  },
+  {
+   "guid": "ssm-000307",
+   "alter_id": "1308",
+   "date": "2026-06-23",
+   "type": "Payment",
+   "number": "PMT/26-27/244",
+   "party": "Nimmi Bakes",
+   "amount": 72000,
+   "narration": "Against INF/26-27/0102, UPI"
+  },
+  {
+   "guid": "ssm-000457",
+   "alter_id": "1458",
+   "date": "2026-06-23",
+   "type": "Payment",
+   "number": "PMT/26-27/308",
+   "party": "Nimmi Bakes",
+   "amount": 170000,
+   "narration": "Against INF/26-27/0153, UPI"
+  },
+  {
+   "guid": "ssm-000235",
+   "alter_id": "1236",
+   "date": "2026-06-23",
+   "type": "Sales",
+   "number": "SSM/26-27/0029",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 400020,
+   "narration": "Monsoon drop, Doodh"
+  },
+  {
+   "guid": "ssm-000459",
+   "alter_id": "1460",
+   "date": "2026-06-24",
+   "type": "Payment",
+   "number": "PMT/26-27/791",
+   "party": "Pixel Pandit",
+   "amount": 192000,
+   "narration": "Against INF/26-27/0154, UPI"
+  },
+  {
+   "guid": "ssm-000316",
+   "alter_id": "1317",
+   "date": "2026-06-24",
+   "type": "Sales",
+   "number": "SSM/26-27/0042",
+   "party": "Monsoon Footwear Co",
+   "amount": 428340,
+   "narration": "Back to college, Monsoon"
+  },
+  {
+   "guid": "ssm-000055",
+   "alter_id": "1056",
+   "date": "2026-06-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0017",
+   "party": "Sana Styles",
+   "amount": 133000,
+   "narration": "App install push for Kesar"
+  },
+  {
+   "guid": "ssm-000540",
+   "alter_id": "1541",
+   "date": "2026-06-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0183",
+   "party": "The Chai Critic",
+   "amount": 63500,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000220",
+   "alter_id": "1221",
+   "date": "2026-06-25",
+   "type": "Payment",
+   "number": "PMT/26-27/209",
+   "party": "Sana Styles",
+   "amount": 44000,
+   "narration": "Against INF/26-27/0075, UPI"
+  },
+  {
+   "guid": "ssm-000238",
+   "alter_id": "1239",
+   "date": "2026-06-26",
+   "type": "Purchase",
+   "number": "INF/26-27/0080",
+   "party": "Tara Talks Money",
+   "amount": 86000,
+   "narration": "Monsoon drop for Doodh"
+  },
+  {
+   "guid": "ssm-000597",
+   "alter_id": "1598",
+   "date": "2026-06-26",
+   "type": "Payment",
+   "number": "PMT/26-27/777",
+   "party": "Sana Styles",
+   "amount": 95000,
+   "narration": "Against INF/26-27/0203, UPI"
+  },
+  {
+   "guid": "ssm-000636",
+   "alter_id": "1637",
+   "date": "2026-06-26",
+   "type": "Payment",
+   "number": "PMT/484",
+   "party": "Studio Lightbox Rentals",
+   "amount": 47000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000049",
+   "alter_id": "1050",
+   "date": "2026-06-26",
+   "type": "Receipt",
+   "number": "RCT/26-27/236",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 272000,
+   "narration": "Against SSM/26-27/0004, NEFT"
+  },
+  {
+   "guid": "ssm-000052",
+   "alter_id": "1053",
+   "date": "2026-06-27",
+   "type": "Payment",
+   "number": "PMT/26-27/420",
+   "party": "Kabir Codes",
+   "amount": 201000,
+   "narration": "Against INF/26-27/0016, UPI"
+  },
+  {
+   "guid": "ssm-000218",
+   "alter_id": "1219",
+   "date": "2026-06-27",
+   "type": "Payment",
+   "number": "PMT/26-27/782",
+   "party": "Ishaan Explains",
+   "amount": 39500,
+   "narration": "Against INF/26-27/0074, UPI"
+  },
+  {
+   "guid": "ssm-000313",
+   "alter_id": "1314",
+   "date": "2026-06-28",
+   "type": "Payment",
+   "number": "PMT/26-27/132",
+   "party": "Ishaan Explains",
+   "amount": 102000,
+   "narration": "Against INF/26-27/0104, UPI"
+  },
+  {
+   "guid": "ssm-000601",
+   "alter_id": "1602",
+   "date": "2026-06-28",
+   "type": "Payment",
+   "number": "PMT/26-27/207",
+   "party": "Lola Loves Food",
+   "amount": 124000,
+   "narration": "Against INF/26-27/0205, UPI"
+  },
+  {
+   "guid": "ssm-000240",
+   "alter_id": "1241",
+   "date": "2026-06-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0081",
+   "party": "Zoya Fits",
+   "amount": 86000,
+   "narration": "Monsoon drop for Doodh"
+  },
+  {
+   "guid": "ssm-000319",
+   "alter_id": "1320",
+   "date": "2026-06-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0106",
+   "party": "Nimmi Bakes",
+   "amount": 100500,
+   "narration": "Back to college for Monsoon"
+  },
+  {
+   "guid": "ssm-000538",
+   "alter_id": "1539",
+   "date": "2026-06-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0182",
+   "party": "Vikram Vlogs",
+   "amount": 60000,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000397",
+   "alter_id": "1398",
+   "date": "2026-06-29",
+   "type": "Sales",
+   "number": "SSM/26-27/0053",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 179360,
+   "narration": "Year-end sale, Tiffin"
+  },
+  {
+   "guid": "ssm-000658",
+   "alter_id": "1659",
+   "date": "2026-06-30",
+   "type": "Payment",
+   "number": "PMT/755",
+   "party": "CloudNine Hosting",
+   "amount": 18000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000315",
+   "alter_id": "1316",
+   "date": "2026-07-01",
+   "type": "Payment",
+   "number": "PMT/26-27/860",
+   "party": "Vikram Vlogs",
+   "amount": 102000,
+   "narration": "Against INF/26-27/0105, UPI"
+  },
+  {
+   "guid": "ssm-000681",
+   "alter_id": "1682",
+   "date": "2026-07-01",
+   "type": "Payment",
+   "number": "SAL/7",
+   "party": "Salaries",
+   "amount": 1660000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000536",
+   "alter_id": "1537",
+   "date": "2026-07-02",
+   "type": "Purchase",
+   "number": "INF/26-27/0181",
+   "party": "Meera Wanders",
+   "amount": 63500,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000403",
+   "alter_id": "1404",
+   "date": "2026-07-04",
+   "type": "Purchase",
+   "number": "INF/26-27/0134",
+   "party": "Kabir Codes",
+   "amount": 33000,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000321",
+   "alter_id": "1322",
+   "date": "2026-07-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0107",
+   "party": "Tara Talks Money",
+   "amount": 83000,
+   "narration": "Back to college for Monsoon"
+  },
+  {
+   "guid": "ssm-000146",
+   "alter_id": "1147",
+   "date": "2026-07-07",
+   "type": "Receipt",
+   "number": "RCT/26-27/920",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 490000,
+   "narration": "Against SSM/26-27/0017, NEFT"
+  },
+  {
+   "guid": "ssm-000637",
+   "alter_id": "1638",
+   "date": "2026-07-07",
+   "type": "Purchase",
+   "number": "V/7/43",
+   "party": "Studio Lightbox Rentals",
+   "amount": 54000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000659",
+   "alter_id": "1660",
+   "date": "2026-07-07",
+   "type": "Purchase",
+   "number": "V/7/68",
+   "party": "CloudNine Hosting",
+   "amount": 46500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000401",
+   "alter_id": "1402",
+   "date": "2026-07-08",
+   "type": "Purchase",
+   "number": "INF/26-27/0133",
+   "party": "Lola Loves Food",
+   "amount": 27500,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000157",
+   "alter_id": "1158",
+   "date": "2026-07-08",
+   "type": "Sales",
+   "number": "SSM/26-27/0019",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 532180,
+   "narration": "YouTube integration, Bluefin"
+  },
+  {
+   "guid": "ssm-000602",
+   "alter_id": "1603",
+   "date": "2026-07-08",
+   "type": "Sales",
+   "number": "SSM/26-27/0079",
+   "party": "UrbanRide EV Mobility",
+   "amount": 818920,
+   "narration": "Summer launch, UrbanRide"
+  },
+  {
+   "guid": "ssm-000399",
+   "alter_id": "1400",
+   "date": "2026-07-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0132",
+   "party": "Vikram Vlogs",
+   "amount": 27500,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000527",
+   "alter_id": "1528",
+   "date": "2026-07-09",
+   "type": "Receipt",
+   "number": "RCT/26-27/410",
+   "party": "Haldi House Skincare",
+   "amount": 584100,
+   "narration": "Against SSM/26-27/0069, NEFT"
+  },
+  {
+   "guid": "ssm-000374",
+   "alter_id": "1375",
+   "date": "2026-07-09",
+   "type": "Receipt",
+   "number": "RCT/26-27/894",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 165200,
+   "narration": "Against SSM/26-27/0049, NEFT"
+  },
+  {
+   "guid": "ssm-000533",
+   "alter_id": "1534",
+   "date": "2026-07-10",
+   "type": "Payment",
+   "number": "PMT/26-27/301",
+   "party": "Vikram Vlogs",
+   "amount": 79500,
+   "narration": "Against INF/26-27/0180, UPI"
+  },
+  {
+   "guid": "ssm-000376",
+   "alter_id": "1377",
+   "date": "2026-07-11",
+   "type": "Payment",
+   "number": "PMT/26-27/161",
+   "party": "Zoya Fits",
+   "amount": 70000,
+   "narration": "Against INF/26-27/0124, UPI"
+  },
+  {
+   "guid": "ssm-000531",
+   "alter_id": "1532",
+   "date": "2026-07-11",
+   "type": "Payment",
+   "number": "PMT/26-27/585",
+   "party": "Pixel Pandit",
+   "amount": 75000,
+   "narration": "Against INF/26-27/0179, UPI"
+  },
+  {
+   "guid": "ssm-000050",
+   "alter_id": "1051",
+   "date": "2026-07-11",
+   "type": "Receipt",
+   "number": "RCT/26-27/482",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 197640,
+   "narration": "Against SSM/26-27/0004, NEFT"
+  },
+  {
+   "guid": "ssm-000159",
+   "alter_id": "1160",
+   "date": "2026-07-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0054",
+   "party": "Meera Wanders",
+   "amount": 93000,
+   "narration": "YouTube integration for Bluefin"
+  },
+  {
+   "guid": "ssm-000161",
+   "alter_id": "1162",
+   "date": "2026-07-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0055",
+   "party": "Ishaan Explains",
+   "amount": 103000,
+   "narration": "YouTube integration for Bluefin"
+  },
+  {
+   "guid": "ssm-000149",
+   "alter_id": "1150",
+   "date": "2026-07-12",
+   "type": "Payment",
+   "number": "PMT/26-27/881",
+   "party": "Pixel Pandit",
+   "amount": 486500,
+   "narration": "Against INF/26-27/0051, UPI"
+  },
+  {
+   "guid": "ssm-000057",
+   "alter_id": "1058",
+   "date": "2026-07-12",
+   "type": "Sales",
+   "number": "SSM/26-27/0006",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 626580,
+   "narration": "Republic Day offer, Kesar"
+  },
+  {
+   "guid": "ssm-000242",
+   "alter_id": "1243",
+   "date": "2026-07-13",
+   "type": "Sales",
+   "number": "SSM/26-27/0030",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 177000,
+   "narration": "Brand film cut-downs, Doodh"
+  },
+  {
+   "guid": "ssm-000604",
+   "alter_id": "1605",
+   "date": "2026-07-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0206",
+   "party": "Sana Styles",
+   "amount": 465500,
+   "narration": "Summer launch for UrbanRide"
+  },
+  {
+   "guid": "ssm-000529",
+   "alter_id": "1530",
+   "date": "2026-07-14",
+   "type": "Payment",
+   "number": "PMT/26-27/128",
+   "party": "Nimmi Bakes",
+   "amount": 79000,
+   "narration": "Against INF/26-27/0178, UPI"
+  },
+  {
+   "guid": "ssm-000054",
+   "alter_id": "1055",
+   "date": "2026-07-14",
+   "type": "Receipt",
+   "number": "RCT/26-27/676",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 293820,
+   "narration": "Against SSM/26-27/0005, NEFT"
+  },
+  {
+   "guid": "ssm-000056",
+   "alter_id": "1057",
+   "date": "2026-07-15",
+   "type": "Payment",
+   "number": "PMT/26-27/428",
+   "party": "Sana Styles",
+   "amount": 133000,
+   "narration": "Against INF/26-27/0017, UPI"
+  },
+  {
+   "guid": "ssm-000394",
+   "alter_id": "1395",
+   "date": "2026-07-15",
+   "type": "Payment",
+   "number": "PMT/26-27/727",
+   "party": "Ishaan Explains",
+   "amount": 66000,
+   "narration": "Against INF/26-27/0130, UPI"
+  },
+  {
+   "guid": "ssm-000059",
+   "alter_id": "1060",
+   "date": "2026-07-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0018",
+   "party": "Zoya Fits",
+   "amount": 141000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000244",
+   "alter_id": "1245",
+   "date": "2026-07-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0082",
+   "party": "Vikram Vlogs",
+   "amount": 71000,
+   "narration": "Brand film cut-downs for Doodh"
+  },
+  {
+   "guid": "ssm-000163",
+   "alter_id": "1164",
+   "date": "2026-07-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0056",
+   "party": "Vikram Vlogs",
+   "amount": 80500,
+   "narration": "YouTube integration for Bluefin"
+  },
+  {
+   "guid": "ssm-000542",
+   "alter_id": "1543",
+   "date": "2026-07-18",
+   "type": "Sales",
+   "number": "SSM/26-27/0071",
+   "party": "Haldi House Skincare",
+   "amount": 410640,
+   "narration": "Diwali reels, Haldi"
+  },
+  {
+   "guid": "ssm-000682",
+   "alter_id": "1683",
+   "date": "2026-07-20",
+   "type": "Payment",
+   "number": "GST/7",
+   "party": "GST Payable",
+   "amount": 693000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000061",
+   "alter_id": "1062",
+   "date": "2026-07-20",
+   "type": "Purchase",
+   "number": "INF/26-27/0019",
+   "party": "Lola Loves Food",
+   "amount": 110000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000461",
+   "alter_id": "1462",
+   "date": "2026-07-20",
+   "type": "Receipt",
+   "number": "RCT/26-27/656",
+   "party": "Pixelpine Games Studio",
+   "amount": 1319240,
+   "narration": "Against SSM/26-27/0062, NEFT"
+  },
+  {
+   "guid": "ssm-000548",
+   "alter_id": "1549",
+   "date": "2026-07-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0186",
+   "party": "Kabir Codes",
+   "amount": 61500,
+   "narration": "Diwali reels for Haldi"
+  },
+  {
+   "guid": "ssm-000465",
+   "alter_id": "1466",
+   "date": "2026-07-21",
+   "type": "Payment",
+   "number": "PMT/26-27/966",
+   "party": "Meera Wanders",
+   "amount": 234500,
+   "narration": "Against INF/26-27/0156, UPI"
+  },
+  {
+   "guid": "ssm-000467",
+   "alter_id": "1468",
+   "date": "2026-07-22",
+   "type": "Payment",
+   "number": "PMT/26-27/651",
+   "party": "Kabir Codes",
+   "amount": 244500,
+   "narration": "Against INF/26-27/0157, UPI"
+  },
+  {
+   "guid": "ssm-000309",
+   "alter_id": "1310",
+   "date": "2026-07-22",
+   "type": "Receipt",
+   "number": "RCT/26-27/977",
+   "party": "Monsoon Footwear Co",
+   "amount": 663160,
+   "narration": "Against SSM/26-27/0041, NEFT"
+  },
+  {
+   "guid": "ssm-000544",
+   "alter_id": "1545",
+   "date": "2026-07-23",
+   "type": "Purchase",
+   "number": "INF/26-27/0184",
+   "party": "Pixel Pandit",
+   "amount": 63000,
+   "narration": "Diwali reels for Haldi"
+  },
+  {
+   "guid": "ssm-000468",
+   "alter_id": "1469",
+   "date": "2026-07-23",
+   "type": "Sales",
+   "number": "SSM/26-27/0063",
+   "party": "Pixelpine Games Studio",
+   "amount": 1716900,
+   "narration": "Brand film cut-downs, Pixelpine"
+  },
+  {
+   "guid": "ssm-000541",
+   "alter_id": "1542",
+   "date": "2026-07-24",
+   "type": "Payment",
+   "number": "PMT/26-27/475",
+   "party": "The Chai Critic",
+   "amount": 63500,
+   "narration": "Against INF/26-27/0183, UPI"
+  },
+  {
+   "guid": "ssm-000222",
+   "alter_id": "1223",
+   "date": "2026-07-24",
+   "type": "Receipt",
+   "number": "RCT/26-27/111",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 168740,
+   "narration": "Against SSM/26-27/0026, NEFT"
+  },
+  {
+   "guid": "ssm-000470",
+   "alter_id": "1471",
+   "date": "2026-07-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0158",
+   "party": "Arjun On Wheels",
+   "amount": 223500,
+   "narration": "Brand film cut-downs for Pixelpine"
+  },
+  {
+   "guid": "ssm-000474",
+   "alter_id": "1475",
+   "date": "2026-07-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0160",
+   "party": "Vikram Vlogs",
+   "amount": 234500,
+   "narration": "Brand film cut-downs for Pixelpine"
+  },
+  {
+   "guid": "ssm-000546",
+   "alter_id": "1547",
+   "date": "2026-07-26",
+   "type": "Purchase",
+   "number": "INF/26-27/0185",
+   "party": "Arjun On Wheels",
+   "amount": 66000,
+   "narration": "Diwali reels for Haldi"
+  },
+  {
+   "guid": "ssm-000463",
+   "alter_id": "1464",
+   "date": "2026-07-26",
+   "type": "Payment",
+   "number": "PMT/26-27/780",
+   "party": "Zoya Fits",
+   "amount": 205500,
+   "narration": "Against INF/26-27/0155, UPI"
+  },
+  {
+   "guid": "ssm-000386",
+   "alter_id": "1387",
+   "date": "2026-07-26",
+   "type": "Receipt",
+   "number": "RCT/26-27/451",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 165200,
+   "narration": "Against SSM/26-27/0051, NEFT"
+  },
+  {
+   "guid": "ssm-000239",
+   "alter_id": "1240",
+   "date": "2026-07-27",
+   "type": "Payment",
+   "number": "PMT/26-27/637",
+   "party": "Tara Talks Money",
+   "amount": 86000,
+   "narration": "Against INF/26-27/0080, UPI"
+  },
+  {
+   "guid": "ssm-000638",
+   "alter_id": "1639",
+   "date": "2026-07-27",
+   "type": "Payment",
+   "number": "PMT/814",
+   "party": "Studio Lightbox Rentals",
+   "amount": 54000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000660",
+   "alter_id": "1661",
+   "date": "2026-07-27",
+   "type": "Payment",
+   "number": "PMT/966",
+   "party": "CloudNine Hosting",
+   "amount": 46500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000472",
+   "alter_id": "1473",
+   "date": "2026-07-28",
+   "type": "Purchase",
+   "number": "INF/26-27/0159",
+   "party": "The Chai Critic",
+   "amount": 267000,
+   "narration": "Brand film cut-downs for Pixelpine"
+  },
+  {
+   "guid": "ssm-000311",
+   "alter_id": "1312",
+   "date": "2026-07-28",
+   "type": "Payment",
+   "number": "PMT/26-27/825",
+   "party": "Zoya Fits",
+   "amount": 90000,
+   "narration": "Against INF/26-27/0103, UPI"
+  },
+  {
+   "guid": "ssm-000323",
+   "alter_id": "1324",
+   "date": "2026-07-28",
+   "type": "Sales",
+   "number": "SSM/26-27/0043",
+   "party": "Monsoon Footwear Co",
+   "amount": 724520,
+   "narration": "App install push, Monsoon"
+  },
+  {
+   "guid": "ssm-000224",
+   "alter_id": "1225",
+   "date": "2026-07-29",
+   "type": "Payment",
+   "number": "PMT/26-27/567",
+   "party": "Nimmi Bakes",
+   "amount": 67000,
+   "narration": "Against INF/26-27/0076, UPI"
+  },
+  {
+   "guid": "ssm-000390",
+   "alter_id": "1391",
+   "date": "2026-07-30",
+   "type": "Payment",
+   "number": "PMT/26-27/411",
+   "party": "Nimmi Bakes",
+   "amount": 37500,
+   "narration": "Against INF/26-27/0129, UPI"
+  },
+  {
+   "guid": "ssm-000378",
+   "alter_id": "1379",
+   "date": "2026-07-30",
+   "type": "Receipt",
+   "number": "RCT/26-27/363",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 247800,
+   "narration": "Against SSM/26-27/0050, NEFT"
+  },
+  {
+   "guid": "ssm-000060",
+   "alter_id": "1061",
+   "date": "2026-07-31",
+   "type": "Payment",
+   "number": "PMT/26-27/386",
+   "party": "Zoya Fits",
+   "amount": 141000,
+   "narration": "Against INF/26-27/0018, UPI"
+  },
+  {
+   "guid": "ssm-000063",
+   "alter_id": "1064",
+   "date": "2026-07-31",
+   "type": "Sales",
+   "number": "SSM/26-27/0007",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 344560,
+   "narration": "Creator meetup, Kesar"
+  },
+  {
+   "guid": "ssm-000325",
+   "alter_id": "1326",
+   "date": "2026-08-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0108",
+   "party": "Arjun On Wheels",
+   "amount": 347000,
+   "narration": "App install push for Monsoon"
+  },
+  {
+   "guid": "ssm-000400",
+   "alter_id": "1401",
+   "date": "2026-08-01",
+   "type": "Payment",
+   "number": "PMT/26-27/575",
+   "party": "Vikram Vlogs",
+   "amount": 27500,
+   "narration": "Against INF/26-27/0132, UPI"
+  },
+  {
+   "guid": "ssm-000683",
+   "alter_id": "1684",
+   "date": "2026-08-01",
+   "type": "Payment",
+   "number": "SAL/8",
+   "party": "Salaries",
+   "amount": 1610000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000405",
+   "alter_id": "1406",
+   "date": "2026-08-01",
+   "type": "Sales",
+   "number": "SSM/26-27/0054",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 146320,
+   "narration": "YouTube integration, Tiffin"
+  },
+  {
+   "guid": "ssm-000069",
+   "alter_id": "1070",
+   "date": "2026-08-02",
+   "type": "Purchase",
+   "number": "INF/26-27/0022",
+   "party": "Ishaan Explains",
+   "amount": 44000,
+   "narration": "Creator meetup for Kesar"
+  },
+  {
+   "guid": "ssm-000382",
+   "alter_id": "1383",
+   "date": "2026-08-02",
+   "type": "Payment",
+   "number": "PMT/26-27/932",
+   "party": "Ishaan Explains",
+   "amount": 33500,
+   "narration": "Against INF/26-27/0126, UPI"
+  },
+  {
+   "guid": "ssm-000384",
+   "alter_id": "1385",
+   "date": "2026-08-03",
+   "type": "Payment",
+   "number": "PMT/26-27/615",
+   "party": "Kabir Codes",
+   "amount": 29000,
+   "narration": "Against INF/26-27/0127, UPI"
+  },
+  {
+   "guid": "ssm-000246",
+   "alter_id": "1247",
+   "date": "2026-08-03",
+   "type": "Sales",
+   "number": "SSM/26-27/0031",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 421260,
+   "narration": "Republic Day offer, Doodh"
+  },
+  {
+   "guid": "ssm-000639",
+   "alter_id": "1640",
+   "date": "2026-08-03",
+   "type": "Purchase",
+   "number": "V/8/27",
+   "party": "Studio Lightbox Rentals",
+   "amount": 36500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000164",
+   "alter_id": "1165",
+   "date": "2026-08-04",
+   "type": "Payment",
+   "number": "PMT/26-27/516",
+   "party": "Vikram Vlogs",
+   "amount": 80500,
+   "narration": "Against INF/26-27/0056, UPI"
+  },
+  {
+   "guid": "ssm-000160",
+   "alter_id": "1161",
+   "date": "2026-08-07",
+   "type": "Payment",
+   "number": "PMT/26-27/402",
+   "party": "Meera Wanders",
+   "amount": 93000,
+   "narration": "Against INF/26-27/0054, UPI"
+  },
+  {
+   "guid": "ssm-000151",
+   "alter_id": "1152",
+   "date": "2026-08-07",
+   "type": "Receipt",
+   "number": "RCT/26-27/513",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 265000,
+   "narration": "Against SSM/26-27/0018, NEFT"
+  },
+  {
+   "guid": "ssm-000535",
+   "alter_id": "1536",
+   "date": "2026-08-07",
+   "type": "Receipt",
+   "number": "RCT/26-27/700",
+   "party": "Haldi House Skincare",
+   "amount": 397660,
+   "narration": "Against SSM/26-27/0070, NEFT"
+  },
+  {
+   "guid": "ssm-000165",
+   "alter_id": "1166",
+   "date": "2026-08-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0020",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 942820,
+   "narration": "Republic Day offer, Bluefin"
+  },
+  {
+   "guid": "ssm-000156",
+   "alter_id": "1157",
+   "date": "2026-08-08",
+   "type": "Payment",
+   "number": "PMT/26-27/247",
+   "party": "Nimmi Bakes",
+   "amount": 139500,
+   "narration": "Against INF/26-27/0053, UPI"
+  },
+  {
+   "guid": "ssm-000317",
+   "alter_id": "1318",
+   "date": "2026-08-08",
+   "type": "Receipt",
+   "number": "RCT/26-27/945",
+   "party": "Monsoon Footwear Co",
+   "amount": 195000,
+   "narration": "Against SSM/26-27/0042, NEFT"
+  },
+  {
+   "guid": "ssm-000661",
+   "alter_id": "1662",
+   "date": "2026-08-08",
+   "type": "Purchase",
+   "number": "V/8/52",
+   "party": "CloudNine Hosting",
+   "amount": 63000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000065",
+   "alter_id": "1066",
+   "date": "2026-08-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0020",
+   "party": "Zoya Fits",
+   "amount": 42500,
+   "narration": "Creator meetup for Kesar"
+  },
+  {
+   "guid": "ssm-000409",
+   "alter_id": "1410",
+   "date": "2026-08-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0136",
+   "party": "Pixel Pandit",
+   "amount": 38000,
+   "narration": "YouTube integration for Tiffin"
+  },
+  {
+   "guid": "ssm-000147",
+   "alter_id": "1148",
+   "date": "2026-08-09",
+   "type": "Receipt",
+   "number": "RCT/26-27/956",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 638080,
+   "narration": "Against SSM/26-27/0017, NEFT"
+  },
+  {
+   "guid": "ssm-000067",
+   "alter_id": "1068",
+   "date": "2026-08-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0021",
+   "party": "The Chai Critic",
+   "amount": 42000,
+   "narration": "Creator meetup for Kesar"
+  },
+  {
+   "guid": "ssm-000539",
+   "alter_id": "1540",
+   "date": "2026-08-10",
+   "type": "Payment",
+   "number": "PMT/26-27/247",
+   "party": "Vikram Vlogs",
+   "amount": 60000,
+   "narration": "Against INF/26-27/0182, UPI"
+  },
+  {
+   "guid": "ssm-000547",
+   "alter_id": "1548",
+   "date": "2026-08-11",
+   "type": "Payment",
+   "number": "PMT/26-27/205",
+   "party": "Arjun On Wheels",
+   "amount": 66000,
+   "narration": "Against INF/26-27/0185, UPI"
+  },
+  {
+   "guid": "ssm-000322",
+   "alter_id": "1323",
+   "date": "2026-08-11",
+   "type": "Payment",
+   "number": "PMT/26-27/365",
+   "party": "Tara Talks Money",
+   "amount": 83000,
+   "narration": "Against INF/26-27/0107, UPI"
+  },
+  {
+   "guid": "ssm-000245",
+   "alter_id": "1246",
+   "date": "2026-08-11",
+   "type": "Payment",
+   "number": "PMT/26-27/909",
+   "party": "Vikram Vlogs",
+   "amount": 71000,
+   "narration": "Against INF/26-27/0082, UPI"
+  },
+  {
+   "guid": "ssm-000595",
+   "alter_id": "1596",
+   "date": "2026-08-11",
+   "type": "Receipt",
+   "number": "RCT/26-27/707",
+   "party": "UrbanRide EV Mobility",
+   "amount": 879100,
+   "narration": "Against SSM/26-27/0078, NEFT"
+  },
+  {
+   "guid": "ssm-000071",
+   "alter_id": "1072",
+   "date": "2026-08-12",
+   "type": "Sales",
+   "number": "SSM/26-27/0008",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 390580,
+   "narration": "Republic Day offer, Kesar"
+  },
+  {
+   "guid": "ssm-000550",
+   "alter_id": "1551",
+   "date": "2026-08-12",
+   "type": "Sales",
+   "number": "SSM/26-27/0072",
+   "party": "Haldi House Skincare",
+   "amount": 396480,
+   "narration": "Instagram Live series, Haldi"
+  },
+  {
+   "guid": "ssm-000167",
+   "alter_id": "1168",
+   "date": "2026-08-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0057",
+   "party": "Arjun On Wheels",
+   "amount": 332500,
+   "narration": "Republic Day offer for Bluefin"
+  },
+  {
+   "guid": "ssm-000407",
+   "alter_id": "1408",
+   "date": "2026-08-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0135",
+   "party": "Meera Wanders",
+   "amount": 44500,
+   "narration": "YouTube integration for Tiffin"
+  },
+  {
+   "guid": "ssm-000154",
+   "alter_id": "1155",
+   "date": "2026-08-13",
+   "type": "Payment",
+   "number": "PMT/26-27/298",
+   "party": "Arjun On Wheels",
+   "amount": 152500,
+   "narration": "Against INF/26-27/0052, UPI"
+  },
+  {
+   "guid": "ssm-000537",
+   "alter_id": "1538",
+   "date": "2026-08-13",
+   "type": "Payment",
+   "number": "PMT/26-27/824",
+   "party": "Meera Wanders",
+   "amount": 63500,
+   "narration": "Against INF/26-27/0181, UPI"
+  },
+  {
+   "guid": "ssm-000248",
+   "alter_id": "1249",
+   "date": "2026-08-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0083",
+   "party": "Sana Styles",
+   "amount": 232000,
+   "narration": "Republic Day offer for Doodh"
+  },
+  {
+   "guid": "ssm-000554",
+   "alter_id": "1555",
+   "date": "2026-08-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0188",
+   "party": "Meera Wanders",
+   "amount": 61500,
+   "narration": "Instagram Live series for Haldi"
+  },
+  {
+   "guid": "ssm-000320",
+   "alter_id": "1321",
+   "date": "2026-08-14",
+   "type": "Payment",
+   "number": "PMT/26-27/553",
+   "party": "Nimmi Bakes",
+   "amount": 100500,
+   "narration": "Against INF/26-27/0106, UPI"
+  },
+  {
+   "guid": "ssm-000327",
+   "alter_id": "1328",
+   "date": "2026-08-14",
+   "type": "Sales",
+   "number": "SSM/26-27/0044",
+   "party": "Monsoon Footwear Co",
+   "amount": 580560,
+   "narration": "Year-end sale, Monsoon"
+  },
+  {
+   "guid": "ssm-000556",
+   "alter_id": "1557",
+   "date": "2026-08-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0189",
+   "party": "Arjun On Wheels",
+   "amount": 68000,
+   "narration": "Instagram Live series for Haldi"
+  },
+  {
+   "guid": "ssm-000226",
+   "alter_id": "1227",
+   "date": "2026-08-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/635",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 421260,
+   "narration": "Against SSM/26-27/0027, NEFT"
+  },
+  {
+   "guid": "ssm-000058",
+   "alter_id": "1059",
+   "date": "2026-08-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/745",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 626580,
+   "narration": "Against SSM/26-27/0006, NEFT"
+  },
+  {
+   "guid": "ssm-000326",
+   "alter_id": "1327",
+   "date": "2026-08-16",
+   "type": "Payment",
+   "number": "PMT/26-27/505",
+   "party": "Arjun On Wheels",
+   "amount": 347000,
+   "narration": "Against INF/26-27/0108, UPI"
+  },
+  {
+   "guid": "ssm-000392",
+   "alter_id": "1393",
+   "date": "2026-08-16",
+   "type": "Receipt",
+   "number": "RCT/26-27/521",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 280840,
+   "narration": "Against SSM/26-27/0052, NEFT"
+  },
+  {
+   "guid": "ssm-000330",
+   "alter_id": "1331",
+   "date": "2026-08-17",
+   "type": "Purchase",
+   "number": "INF/26-27/0109",
+   "party": "Meera Wanders",
+   "amount": 91500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000075",
+   "alter_id": "1076",
+   "date": "2026-08-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0024",
+   "party": "Sana Styles",
+   "amount": 69000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000228",
+   "alter_id": "1229",
+   "date": "2026-08-18",
+   "type": "Payment",
+   "number": "PMT/26-27/573",
+   "party": "Pixel Pandit",
+   "amount": 69000,
+   "narration": "Against INF/26-27/0077, UPI"
+  },
+  {
+   "guid": "ssm-000543",
+   "alter_id": "1544",
+   "date": "2026-08-18",
+   "type": "Receipt",
+   "number": "RCT/26-27/836",
+   "party": "Haldi House Skincare",
+   "amount": 410640,
+   "narration": "Against SSM/26-27/0071, NEFT"
+  },
+  {
+   "guid": "ssm-000606",
+   "alter_id": "1607",
+   "date": "2026-08-18",
+   "type": "Sales",
+   "number": "SSM/26-27/0080",
+   "party": "UrbanRide EV Mobility",
+   "amount": 469640,
+   "narration": "Year-end sale, UrbanRide"
+  },
+  {
+   "guid": "ssm-000073",
+   "alter_id": "1074",
+   "date": "2026-08-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0023",
+   "party": "Meera Wanders",
+   "amount": 80000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000552",
+   "alter_id": "1553",
+   "date": "2026-08-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0187",
+   "party": "Zoya Fits",
+   "amount": 70000,
+   "narration": "Instagram Live series for Haldi"
+  },
+  {
+   "guid": "ssm-000411",
+   "alter_id": "1412",
+   "date": "2026-08-19",
+   "type": "Sales",
+   "number": "SSM/26-27/0055",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 126260,
+   "narration": "YouTube integration, Tiffin"
+  },
+  {
+   "guid": "ssm-000684",
+   "alter_id": "1685",
+   "date": "2026-08-20",
+   "type": "Payment",
+   "number": "GST/8",
+   "party": "GST Payable",
+   "amount": 593000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000062",
+   "alter_id": "1063",
+   "date": "2026-08-20",
+   "type": "Payment",
+   "number": "PMT/26-27/142",
+   "party": "Lola Loves Food",
+   "amount": 110000,
+   "narration": "Against INF/26-27/0019, UPI"
+  },
+  {
+   "guid": "ssm-000396",
+   "alter_id": "1397",
+   "date": "2026-08-20",
+   "type": "Payment",
+   "number": "PMT/26-27/532",
+   "party": "Meera Wanders",
+   "amount": 60000,
+   "narration": "Against INF/26-27/0131, UPI"
+  },
+  {
+   "guid": "ssm-000413",
+   "alter_id": "1414",
+   "date": "2026-08-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0137",
+   "party": "Meera Wanders",
+   "amount": 51000,
+   "narration": "YouTube integration for Tiffin"
+  },
+  {
+   "guid": "ssm-000230",
+   "alter_id": "1231",
+   "date": "2026-08-21",
+   "type": "Payment",
+   "number": "PMT/26-27/240",
+   "party": "Sana Styles",
+   "amount": 81000,
+   "narration": "Against INF/26-27/0078, UPI"
+  },
+  {
+   "guid": "ssm-000152",
+   "alter_id": "1153",
+   "date": "2026-08-21",
+   "type": "Receipt",
+   "number": "RCT/26-27/925",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 366300,
+   "narration": "Against SSM/26-27/0018, NEFT"
+  },
+  {
+   "guid": "ssm-000334",
+   "alter_id": "1335",
+   "date": "2026-08-22",
+   "type": "Purchase",
+   "number": "INF/26-27/0111",
+   "party": "Zoya Fits",
+   "amount": 67500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000549",
+   "alter_id": "1550",
+   "date": "2026-08-22",
+   "type": "Payment",
+   "number": "PMT/26-27/470",
+   "party": "Kabir Codes",
+   "amount": 61500,
+   "narration": "Against INF/26-27/0186, UPI"
+  },
+  {
+   "guid": "ssm-000545",
+   "alter_id": "1546",
+   "date": "2026-08-22",
+   "type": "Payment",
+   "number": "PMT/26-27/832",
+   "party": "Pixel Pandit",
+   "amount": 63000,
+   "narration": "Against INF/26-27/0184, UPI"
+  },
+  {
+   "guid": "ssm-000610",
+   "alter_id": "1611",
+   "date": "2026-08-23",
+   "type": "Purchase",
+   "number": "INF/26-27/0208",
+   "party": "Vikram Vlogs",
+   "amount": 75500,
+   "narration": "Year-end sale for UrbanRide"
+  },
+  {
+   "guid": "ssm-000640",
+   "alter_id": "1641",
+   "date": "2026-08-23",
+   "type": "Payment",
+   "number": "PMT/467",
+   "party": "Studio Lightbox Rentals",
+   "amount": 36500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000332",
+   "alter_id": "1333",
+   "date": "2026-08-24",
+   "type": "Purchase",
+   "number": "INF/26-27/0110",
+   "party": "Ishaan Explains",
+   "amount": 83500,
+   "narration": "Year-end sale for Monsoon"
+  },
+  {
+   "guid": "ssm-000066",
+   "alter_id": "1067",
+   "date": "2026-08-24",
+   "type": "Payment",
+   "number": "PMT/26-27/213",
+   "party": "Zoya Fits",
+   "amount": 42500,
+   "narration": "Against INF/26-27/0020, UPI"
+  },
+  {
+   "guid": "ssm-000064",
+   "alter_id": "1065",
+   "date": "2026-08-25",
+   "type": "Receipt",
+   "number": "RCT/26-27/854",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 344560,
+   "narration": "Against SSM/26-27/0007, NEFT"
+  },
+  {
+   "guid": "ssm-000612",
+   "alter_id": "1613",
+   "date": "2026-08-26",
+   "type": "Purchase",
+   "number": "INF/26-27/0209",
+   "party": "Ishaan Explains",
+   "amount": 64000,
+   "narration": "Year-end sale for UrbanRide"
+  },
+  {
+   "guid": "ssm-000608",
+   "alter_id": "1609",
+   "date": "2026-08-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0207",
+   "party": "Lola Loves Food",
+   "amount": 68500,
+   "narration": "Year-end sale for UrbanRide"
+  },
+  {
+   "guid": "ssm-000250",
+   "alter_id": "1251",
+   "date": "2026-08-27",
+   "type": "Sales",
+   "number": "SSM/26-27/0032",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 223020,
+   "narration": "Back to college, Doodh"
+  },
+  {
+   "guid": "ssm-000662",
+   "alter_id": "1663",
+   "date": "2026-08-28",
+   "type": "Payment",
+   "number": "PMT/876",
+   "party": "CloudNine Hosting",
+   "amount": 63000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000077",
+   "alter_id": "1078",
+   "date": "2026-08-28",
+   "type": "Sales",
+   "number": "SSM/26-27/0009",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 423620,
+   "narration": "Festive gifting, Kesar"
+  },
+  {
+   "guid": "ssm-000252",
+   "alter_id": "1253",
+   "date": "2026-08-30",
+   "type": "Purchase",
+   "number": "INF/26-27/0084",
+   "party": "Nimmi Bakes",
+   "amount": 90500,
+   "narration": "Back to college for Doodh"
+  },
+  {
+   "guid": "ssm-000232",
+   "alter_id": "1233",
+   "date": "2026-08-30",
+   "type": "Receipt",
+   "number": "RCT/26-27/305",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 372880,
+   "narration": "Against SSM/26-27/0028, NEFT"
+  },
+  {
+   "guid": "ssm-000070",
+   "alter_id": "1071",
+   "date": "2026-08-31",
+   "type": "Payment",
+   "number": "PMT/26-27/688",
+   "party": "Ishaan Explains",
+   "amount": 44000,
+   "narration": "Against INF/26-27/0022, UPI"
+  },
+  {
+   "guid": "ssm-000398",
+   "alter_id": "1399",
+   "date": "2026-08-31",
+   "type": "Receipt",
+   "number": "RCT/26-27/310",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 179360,
+   "narration": "Against SSM/26-27/0053, NEFT"
+  },
+  {
+   "guid": "ssm-000158",
+   "alter_id": "1159",
+   "date": "2026-08-31",
+   "type": "Receipt",
+   "number": "RCT/26-27/815",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 532180,
+   "narration": "Against SSM/26-27/0019, NEFT"
+  },
+  {
+   "guid": "ssm-000476",
+   "alter_id": "1477",
+   "date": "2026-08-31",
+   "type": "Sales",
+   "number": "SSM/26-27/0064",
+   "party": "Pixelpine Games Studio",
+   "amount": 1791240,
+   "narration": "Product seeding, Pixelpine"
+  },
+  {
+   "guid": "ssm-000331",
+   "alter_id": "1332",
+   "date": "2026-09-01",
+   "type": "Payment",
+   "number": "PMT/26-27/133",
+   "party": "Meera Wanders",
+   "amount": 91500,
+   "narration": "Against INF/26-27/0109, UPI"
+  },
+  {
+   "guid": "ssm-000404",
+   "alter_id": "1405",
+   "date": "2026-09-01",
+   "type": "Payment",
+   "number": "PMT/26-27/787",
+   "party": "Kabir Codes",
+   "amount": 33000,
+   "narration": "Against INF/26-27/0134, UPI"
+  },
+  {
+   "guid": "ssm-000685",
+   "alter_id": "1686",
+   "date": "2026-09-01",
+   "type": "Payment",
+   "number": "SAL/9",
+   "party": "Salaries",
+   "amount": 1633000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000162",
+   "alter_id": "1163",
+   "date": "2026-09-02",
+   "type": "Payment",
+   "number": "PMT/26-27/934",
+   "party": "Ishaan Explains",
+   "amount": 103000,
+   "narration": "Against INF/26-27/0055, UPI"
+  },
+  {
+   "guid": "ssm-000079",
+   "alter_id": "1080",
+   "date": "2026-09-03",
+   "type": "Purchase",
+   "number": "INF/26-27/0025",
+   "party": "Arjun On Wheels",
+   "amount": 100500,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000234",
+   "alter_id": "1235",
+   "date": "2026-09-03",
+   "type": "Payment",
+   "number": "PMT/26-27/105",
+   "party": "Meera Wanders",
+   "amount": 188000,
+   "narration": "Against INF/26-27/0079, UPI"
+  },
+  {
+   "guid": "ssm-000249",
+   "alter_id": "1250",
+   "date": "2026-09-03",
+   "type": "Payment",
+   "number": "PMT/26-27/851",
+   "party": "Sana Styles",
+   "amount": 232000,
+   "narration": "Against INF/26-27/0083, UPI"
+  },
+  {
+   "guid": "ssm-000081",
+   "alter_id": "1082",
+   "date": "2026-09-05",
+   "type": "Purchase",
+   "number": "INF/26-27/0026",
+   "party": "Ishaan Explains",
+   "amount": 80500,
+   "narration": "Festive gifting for Kesar"
+  },
+  {
+   "guid": "ssm-000318",
+   "alter_id": "1319",
+   "date": "2026-09-05",
+   "type": "Receipt",
+   "number": "RCT/26-27/766",
+   "party": "Monsoon Footwear Co",
+   "amount": 233340,
+   "narration": "Against SSM/26-27/0042, NEFT"
+  },
+  {
+   "guid": "ssm-000558",
+   "alter_id": "1559",
+   "date": "2026-09-05",
+   "type": "Sales",
+   "number": "SSM/26-27/0073",
+   "party": "Haldi House Skincare",
+   "amount": 361080,
+   "narration": "YouTube integration, Haldi"
+  },
+  {
+   "guid": "ssm-000663",
+   "alter_id": "1664",
+   "date": "2026-09-05",
+   "type": "Purchase",
+   "number": "V/9/40",
+   "party": "CloudNine Hosting",
+   "amount": 22500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000478",
+   "alter_id": "1479",
+   "date": "2026-09-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0161",
+   "party": "Sana Styles",
+   "amount": 309500,
+   "narration": "Product seeding for Pixelpine"
+  },
+  {
+   "guid": "ssm-000402",
+   "alter_id": "1403",
+   "date": "2026-09-06",
+   "type": "Payment",
+   "number": "PMT/26-27/846",
+   "party": "Lola Loves Food",
+   "amount": 27500,
+   "narration": "Against INF/26-27/0133, UPI"
+  },
+  {
+   "guid": "ssm-000243",
+   "alter_id": "1244",
+   "date": "2026-09-07",
+   "type": "Receipt",
+   "number": "RCT/26-27/134",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 177000,
+   "narration": "Against SSM/26-27/0030, NEFT"
+  },
+  {
+   "guid": "ssm-000415",
+   "alter_id": "1416",
+   "date": "2026-09-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0056",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 109740,
+   "narration": "Year-end sale, Tiffin"
+  },
+  {
+   "guid": "ssm-000236",
+   "alter_id": "1237",
+   "date": "2026-09-08",
+   "type": "Receipt",
+   "number": "RCT/26-27/261",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 183000,
+   "narration": "Against SSM/26-27/0029, NEFT"
+  },
+  {
+   "guid": "ssm-000562",
+   "alter_id": "1563",
+   "date": "2026-09-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0191",
+   "party": "Kabir Codes",
+   "amount": 69500,
+   "narration": "YouTube integration for Haldi"
+  },
+  {
+   "guid": "ssm-000641",
+   "alter_id": "1642",
+   "date": "2026-09-09",
+   "type": "Purchase",
+   "number": "V/9/74",
+   "party": "Studio Lightbox Rentals",
+   "amount": 31000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000480",
+   "alter_id": "1481",
+   "date": "2026-09-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0162",
+   "party": "Lola Loves Food",
+   "amount": 367500,
+   "narration": "Product seeding for Pixelpine"
+  },
+  {
+   "guid": "ssm-000560",
+   "alter_id": "1561",
+   "date": "2026-09-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0190",
+   "party": "Meera Wanders",
+   "amount": 70000,
+   "narration": "YouTube integration for Haldi"
+  },
+  {
+   "guid": "ssm-000241",
+   "alter_id": "1242",
+   "date": "2026-09-11",
+   "type": "Payment",
+   "number": "PMT/26-27/818",
+   "party": "Zoya Fits",
+   "amount": 86000,
+   "narration": "Against INF/26-27/0081, UPI"
+  },
+  {
+   "guid": "ssm-000169",
+   "alter_id": "1170",
+   "date": "2026-09-11",
+   "type": "Sales",
+   "number": "SSM/26-27/0021",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 700920,
+   "narration": "YouTube integration, Bluefin"
+  },
+  {
+   "guid": "ssm-000611",
+   "alter_id": "1612",
+   "date": "2026-09-13",
+   "type": "Payment",
+   "number": "PMT/26-27/634",
+   "party": "Vikram Vlogs",
+   "amount": 75500,
+   "narration": "Against INF/26-27/0208, UPI"
+  },
+  {
+   "guid": "ssm-000174",
+   "alter_id": "1175",
+   "date": "2026-09-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0059",
+   "party": "Kabir Codes",
+   "amount": 137000,
+   "narration": "YouTube integration for Bluefin"
+  },
+  {
+   "guid": "ssm-000421",
+   "alter_id": "1422",
+   "date": "2026-09-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0140",
+   "party": "Nimmi Bakes",
+   "amount": 17500,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000551",
+   "alter_id": "1552",
+   "date": "2026-09-14",
+   "type": "Receipt",
+   "number": "RCT/26-27/378",
+   "party": "Haldi House Skincare",
+   "amount": 396480,
+   "narration": "Against SSM/26-27/0072, NEFT"
+  },
+  {
+   "guid": "ssm-000324",
+   "alter_id": "1325",
+   "date": "2026-09-14",
+   "type": "Receipt",
+   "number": "RCT/26-27/608",
+   "party": "Monsoon Footwear Co",
+   "amount": 724520,
+   "narration": "Against SSM/26-27/0043, NEFT"
+  },
+  {
+   "guid": "ssm-000083",
+   "alter_id": "1084",
+   "date": "2026-09-14",
+   "type": "Sales",
+   "number": "SSM/26-27/0010",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 630120,
+   "narration": "Republic Day offer, Kesar"
+  },
+  {
+   "guid": "ssm-000419",
+   "alter_id": "1420",
+   "date": "2026-09-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0139",
+   "party": "The Chai Critic",
+   "amount": 14500,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000553",
+   "alter_id": "1554",
+   "date": "2026-09-15",
+   "type": "Payment",
+   "number": "PMT/26-27/105",
+   "party": "Zoya Fits",
+   "amount": 70000,
+   "narration": "Against INF/26-27/0187, UPI"
+  },
+  {
+   "guid": "ssm-000072",
+   "alter_id": "1073",
+   "date": "2026-09-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/544",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 390580,
+   "narration": "Against SSM/26-27/0008, NEFT"
+  },
+  {
+   "guid": "ssm-000068",
+   "alter_id": "1069",
+   "date": "2026-09-16",
+   "type": "Payment",
+   "number": "PMT/26-27/267",
+   "party": "The Chai Critic",
+   "amount": 42000,
+   "narration": "Against INF/26-27/0021, UPI"
+  },
+  {
+   "guid": "ssm-000557",
+   "alter_id": "1558",
+   "date": "2026-09-16",
+   "type": "Payment",
+   "number": "PMT/26-27/737",
+   "party": "Arjun On Wheels",
+   "amount": 68000,
+   "narration": "Against INF/26-27/0189, UPI"
+  },
+  {
+   "guid": "ssm-000254",
+   "alter_id": "1255",
+   "date": "2026-09-16",
+   "type": "Sales",
+   "number": "SSM/26-27/0033",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 398840,
+   "narration": "Creator meetup, Doodh"
+  },
+  {
+   "guid": "ssm-000336",
+   "alter_id": "1337",
+   "date": "2026-09-16",
+   "type": "Sales",
+   "number": "SSM/26-27/0045",
+   "party": "Monsoon Footwear Co",
+   "amount": 864940,
+   "narration": "Brand film cut-downs, Monsoon"
+  },
+  {
+   "guid": "ssm-000172",
+   "alter_id": "1173",
+   "date": "2026-09-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0058",
+   "party": "Meera Wanders",
+   "amount": 139500,
+   "narration": "YouTube integration for Bluefin"
+  },
+  {
+   "guid": "ssm-000257",
+   "alter_id": "1258",
+   "date": "2026-09-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0086",
+   "party": "Pixel Pandit",
+   "amount": 76000,
+   "narration": "Creator meetup for Doodh"
+  },
+  {
+   "guid": "ssm-000555",
+   "alter_id": "1556",
+   "date": "2026-09-18",
+   "type": "Payment",
+   "number": "PMT/26-27/129",
+   "party": "Meera Wanders",
+   "amount": 61500,
+   "narration": "Against INF/26-27/0188, UPI"
+  },
+  {
+   "guid": "ssm-000085",
+   "alter_id": "1086",
+   "date": "2026-09-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0027",
+   "party": "Tara Talks Money",
+   "amount": 315000,
+   "narration": "Republic Day offer for Kesar"
+  },
+  {
+   "guid": "ssm-000417",
+   "alter_id": "1418",
+   "date": "2026-09-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0138",
+   "party": "Zoya Fits",
+   "amount": 17000,
+   "narration": "Year-end sale for Tiffin"
+  },
+  {
+   "guid": "ssm-000686",
+   "alter_id": "1687",
+   "date": "2026-09-20",
+   "type": "Payment",
+   "number": "GST/9",
+   "party": "GST Payable",
+   "amount": 674000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000074",
+   "alter_id": "1075",
+   "date": "2026-09-21",
+   "type": "Payment",
+   "number": "PMT/26-27/105",
+   "party": "Meera Wanders",
+   "amount": 80000,
+   "narration": "Against INF/26-27/0023, UPI"
+  },
+  {
+   "guid": "ssm-000076",
+   "alter_id": "1077",
+   "date": "2026-09-21",
+   "type": "Payment",
+   "number": "PMT/26-27/658",
+   "party": "Sana Styles",
+   "amount": 69000,
+   "narration": "Against INF/26-27/0024, UPI"
+  },
+  {
+   "guid": "ssm-000255",
+   "alter_id": "1256",
+   "date": "2026-09-22",
+   "type": "Purchase",
+   "number": "INF/26-27/0085",
+   "party": "The Chai Critic",
+   "amount": 77000,
+   "narration": "Creator meetup for Doodh"
+  },
+  {
+   "guid": "ssm-000603",
+   "alter_id": "1604",
+   "date": "2026-09-23",
+   "type": "Receipt",
+   "number": "RCT/26-27/577",
+   "party": "UrbanRide EV Mobility",
+   "amount": 818920,
+   "narration": "Against SSM/26-27/0079, NEFT"
+  },
+  {
+   "guid": "ssm-000338",
+   "alter_id": "1339",
+   "date": "2026-09-24",
+   "type": "Purchase",
+   "number": "INF/26-27/0112",
+   "party": "Pixel Pandit",
+   "amount": 427000,
+   "narration": "Brand film cut-downs for Monsoon"
+  },
+  {
+   "guid": "ssm-000423",
+   "alter_id": "1424",
+   "date": "2026-09-24",
+   "type": "Sales",
+   "number": "SSM/26-27/0057",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 257240,
+   "narration": "Holi collab, Tiffin"
+  },
+  {
+   "guid": "ssm-000664",
+   "alter_id": "1665",
+   "date": "2026-09-25",
+   "type": "Payment",
+   "number": "PMT/154",
+   "party": "CloudNine Hosting",
+   "amount": 22500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000247",
+   "alter_id": "1248",
+   "date": "2026-09-26",
+   "type": "Receipt",
+   "number": "RCT/26-27/100",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 240000,
+   "narration": "Against SSM/26-27/0031, NEFT"
+  },
+  {
+   "guid": "ssm-000328",
+   "alter_id": "1329",
+   "date": "2026-09-26",
+   "type": "Receipt",
+   "number": "RCT/26-27/207",
+   "party": "Monsoon Footwear Co",
+   "amount": 313000,
+   "narration": "Against SSM/26-27/0044, NEFT"
+  },
+  {
+   "guid": "ssm-000406",
+   "alter_id": "1407",
+   "date": "2026-09-26",
+   "type": "Receipt",
+   "number": "RCT/26-27/600",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 146320,
+   "narration": "Against SSM/26-27/0054, NEFT"
+  },
+  {
+   "guid": "ssm-000424",
+   "alter_id": "1425",
+   "date": "2026-09-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0141",
+   "party": "Sana Styles",
+   "amount": 37500,
+   "narration": "Holi collab for Tiffin"
+  },
+  {
+   "guid": "ssm-000605",
+   "alter_id": "1606",
+   "date": "2026-09-27",
+   "type": "Payment",
+   "number": "PMT/26-27/917",
+   "party": "Sana Styles",
+   "amount": 465500,
+   "narration": "Against INF/26-27/0206, UPI"
+  },
+  {
+   "guid": "ssm-000428",
+   "alter_id": "1429",
+   "date": "2026-09-28",
+   "type": "Purchase",
+   "number": "INF/26-27/0143",
+   "party": "Zoya Fits",
+   "amount": 36500,
+   "narration": "Holi collab for Tiffin"
+  },
+  {
+   "guid": "ssm-000408",
+   "alter_id": "1409",
+   "date": "2026-09-28",
+   "type": "Payment",
+   "number": "PMT/26-27/603",
+   "party": "Meera Wanders",
+   "amount": 44500,
+   "narration": "Against INF/26-27/0135, UPI"
+  },
+  {
+   "guid": "ssm-000642",
+   "alter_id": "1643",
+   "date": "2026-09-29",
+   "type": "Payment",
+   "number": "PMT/544",
+   "party": "Studio Lightbox Rentals",
+   "amount": 31000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000410",
+   "alter_id": "1411",
+   "date": "2026-09-30",
+   "type": "Payment",
+   "number": "PMT/26-27/685",
+   "party": "Pixel Pandit",
+   "amount": 38000,
+   "narration": "Against INF/26-27/0136, UPI"
+  },
+  {
+   "guid": "ssm-000426",
+   "alter_id": "1427",
+   "date": "2026-10-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0142",
+   "party": "Kabir Codes",
+   "amount": 34500,
+   "narration": "Holi collab for Tiffin"
+  },
+  {
+   "guid": "ssm-000333",
+   "alter_id": "1334",
+   "date": "2026-10-01",
+   "type": "Payment",
+   "number": "PMT/26-27/381",
+   "party": "Ishaan Explains",
+   "amount": 83500,
+   "narration": "Against INF/26-27/0110, UPI"
+  },
+  {
+   "guid": "ssm-000078",
+   "alter_id": "1079",
+   "date": "2026-10-01",
+   "type": "Receipt",
+   "number": "RCT/26-27/110",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 423620,
+   "narration": "Against SSM/26-27/0009, NEFT"
+  },
+  {
+   "guid": "ssm-000687",
+   "alter_id": "1688",
+   "date": "2026-10-01",
+   "type": "Payment",
+   "number": "SAL/10",
+   "party": "Salaries",
+   "amount": 1677000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000080",
+   "alter_id": "1081",
+   "date": "2026-10-02",
+   "type": "Payment",
+   "number": "PMT/26-27/542",
+   "party": "Arjun On Wheels",
+   "amount": 100500,
+   "narration": "Against INF/26-27/0025, UPI"
+  },
+  {
+   "guid": "ssm-000335",
+   "alter_id": "1336",
+   "date": "2026-10-02",
+   "type": "Payment",
+   "number": "PMT/26-27/816",
+   "party": "Zoya Fits",
+   "amount": 67500,
+   "narration": "Against INF/26-27/0111, UPI"
+  },
+  {
+   "guid": "ssm-000237",
+   "alter_id": "1238",
+   "date": "2026-10-02",
+   "type": "Receipt",
+   "number": "RCT/26-27/794",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 217020,
+   "narration": "Against SSM/26-27/0029, NEFT"
+  },
+  {
+   "guid": "ssm-000665",
+   "alter_id": "1666",
+   "date": "2026-10-03",
+   "type": "Purchase",
+   "number": "V/10/25",
+   "party": "CloudNine Hosting",
+   "amount": 63500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000418",
+   "alter_id": "1419",
+   "date": "2026-10-04",
+   "type": "Payment",
+   "number": "PMT/26-27/303",
+   "party": "Zoya Fits",
+   "amount": 17000,
+   "narration": "Against INF/26-27/0138, UPI"
+  },
+  {
+   "guid": "ssm-000082",
+   "alter_id": "1083",
+   "date": "2026-10-04",
+   "type": "Payment",
+   "number": "PMT/26-27/411",
+   "party": "Ishaan Explains",
+   "amount": 80500,
+   "narration": "Against INF/26-27/0026, UPI"
+  },
+  {
+   "guid": "ssm-000258",
+   "alter_id": "1259",
+   "date": "2026-10-04",
+   "type": "Payment",
+   "number": "PMT/26-27/600",
+   "party": "Pixel Pandit",
+   "amount": 76000,
+   "narration": "Against INF/26-27/0086, UPI"
+  },
+  {
+   "guid": "ssm-000253",
+   "alter_id": "1254",
+   "date": "2026-10-04",
+   "type": "Payment",
+   "number": "PMT/26-27/658",
+   "party": "Nimmi Bakes",
+   "amount": 90500,
+   "narration": "Against INF/26-27/0084, UPI"
+  },
+  {
+   "guid": "ssm-000564",
+   "alter_id": "1565",
+   "date": "2026-10-04",
+   "type": "Sales",
+   "number": "SSM/26-27/0074",
+   "party": "Haldi House Skincare",
+   "amount": 274940,
+   "narration": "Holi collab, Haldi"
+  },
+  {
+   "guid": "ssm-000643",
+   "alter_id": "1644",
+   "date": "2026-10-04",
+   "type": "Purchase",
+   "number": "V/10/55",
+   "party": "Studio Lightbox Rentals",
+   "amount": 33500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000568",
+   "alter_id": "1569",
+   "date": "2026-10-06",
+   "type": "Purchase",
+   "number": "INF/26-27/0193",
+   "party": "Sana Styles",
+   "amount": 54000,
+   "narration": "Holi collab for Haldi"
+  },
+  {
+   "guid": "ssm-000469",
+   "alter_id": "1470",
+   "date": "2026-10-06",
+   "type": "Receipt",
+   "number": "RCT/26-27/636",
+   "party": "Pixelpine Games Studio",
+   "amount": 1716900,
+   "narration": "Against SSM/26-27/0063, NEFT"
+  },
+  {
+   "guid": "ssm-000166",
+   "alter_id": "1167",
+   "date": "2026-10-06",
+   "type": "Receipt",
+   "number": "RCT/26-27/737",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 942820,
+   "narration": "Against SSM/26-27/0020, NEFT"
+  },
+  {
+   "guid": "ssm-000614",
+   "alter_id": "1615",
+   "date": "2026-10-06",
+   "type": "Sales",
+   "number": "SSM/26-27/0081",
+   "party": "UrbanRide EV Mobility",
+   "amount": 1023060,
+   "narration": "YouTube integration, UrbanRide"
+  },
+  {
+   "guid": "ssm-000475",
+   "alter_id": "1476",
+   "date": "2026-10-07",
+   "type": "Payment",
+   "number": "PMT/26-27/217",
+   "party": "Vikram Vlogs",
+   "amount": 234500,
+   "narration": "Against INF/26-27/0160, UPI"
+  },
+  {
+   "guid": "ssm-000259",
+   "alter_id": "1260",
+   "date": "2026-10-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0034",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 244260,
+   "narration": "Holi collab, Doodh"
+  },
+  {
+   "guid": "ssm-000420",
+   "alter_id": "1421",
+   "date": "2026-10-08",
+   "type": "Payment",
+   "number": "PMT/26-27/909",
+   "party": "The Chai Critic",
+   "amount": 14500,
+   "narration": "Against INF/26-27/0139, UPI"
+  },
+  {
+   "guid": "ssm-000084",
+   "alter_id": "1085",
+   "date": "2026-10-08",
+   "type": "Receipt",
+   "number": "RCT/26-27/965",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 630120,
+   "narration": "Against SSM/26-27/0010, NEFT"
+  },
+  {
+   "guid": "ssm-000087",
+   "alter_id": "1088",
+   "date": "2026-10-08",
+   "type": "Sales",
+   "number": "SSM/26-27/0011",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 280840,
+   "narration": "Summer launch, Kesar"
+  },
+  {
+   "guid": "ssm-000261",
+   "alter_id": "1262",
+   "date": "2026-10-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0087",
+   "party": "Sana Styles",
+   "amount": 60000,
+   "narration": "Holi collab for Doodh"
+  },
+  {
+   "guid": "ssm-000471",
+   "alter_id": "1472",
+   "date": "2026-10-09",
+   "type": "Payment",
+   "number": "PMT/26-27/684",
+   "party": "Arjun On Wheels",
+   "amount": 223500,
+   "narration": "Against INF/26-27/0158, UPI"
+  },
+  {
+   "guid": "ssm-000617",
+   "alter_id": "1618",
+   "date": "2026-10-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0211",
+   "party": "Zoya Fits",
+   "amount": 243000,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000089",
+   "alter_id": "1090",
+   "date": "2026-10-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0028",
+   "party": "Arjun On Wheels",
+   "amount": 51000,
+   "narration": "Summer launch for Kesar"
+  },
+  {
+   "guid": "ssm-000093",
+   "alter_id": "1094",
+   "date": "2026-10-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0030",
+   "party": "The Chai Critic",
+   "amount": 44500,
+   "narration": "Summer launch for Kesar"
+  },
+  {
+   "guid": "ssm-000340",
+   "alter_id": "1341",
+   "date": "2026-10-11",
+   "type": "Sales",
+   "number": "SSM/26-27/0046",
+   "party": "Monsoon Footwear Co",
+   "amount": 515660,
+   "narration": "IPL tie-in, Monsoon"
+  },
+  {
+   "guid": "ssm-000566",
+   "alter_id": "1567",
+   "date": "2026-10-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0192",
+   "party": "Arjun On Wheels",
+   "amount": 50500,
+   "narration": "Holi collab for Haldi"
+  },
+  {
+   "guid": "ssm-000168",
+   "alter_id": "1169",
+   "date": "2026-10-12",
+   "type": "Payment",
+   "number": "PMT/26-27/216",
+   "party": "Arjun On Wheels",
+   "amount": 332500,
+   "narration": "Against INF/26-27/0057, UPI"
+  },
+  {
+   "guid": "ssm-000473",
+   "alter_id": "1474",
+   "date": "2026-10-12",
+   "type": "Payment",
+   "number": "PMT/26-27/284",
+   "party": "The Chai Critic",
+   "amount": 267000,
+   "narration": "Against INF/26-27/0159, UPI"
+  },
+  {
+   "guid": "ssm-000430",
+   "alter_id": "1431",
+   "date": "2026-10-12",
+   "type": "Sales",
+   "number": "SSM/26-27/0058",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 200600,
+   "narration": "Brand film cut-downs, Tiffin"
+  },
+  {
+   "guid": "ssm-000342",
+   "alter_id": "1343",
+   "date": "2026-10-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0113",
+   "party": "Tara Talks Money",
+   "amount": 127500,
+   "narration": "IPL tie-in for Monsoon"
+  },
+  {
+   "guid": "ssm-000086",
+   "alter_id": "1087",
+   "date": "2026-10-13",
+   "type": "Payment",
+   "number": "PMT/26-27/212",
+   "party": "Tara Talks Money",
+   "amount": 315000,
+   "narration": "Against INF/26-27/0027, UPI"
+  },
+  {
+   "guid": "ssm-000429",
+   "alter_id": "1430",
+   "date": "2026-10-13",
+   "type": "Payment",
+   "number": "PMT/26-27/951",
+   "party": "Zoya Fits",
+   "amount": 36500,
+   "narration": "Against INF/26-27/0143, UPI"
+  },
+  {
+   "guid": "ssm-000176",
+   "alter_id": "1177",
+   "date": "2026-10-13",
+   "type": "Sales",
+   "number": "SSM/26-27/0022",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 1250800,
+   "narration": "App install push, Bluefin"
+  },
+  {
+   "guid": "ssm-000482",
+   "alter_id": "1483",
+   "date": "2026-10-13",
+   "type": "Sales",
+   "number": "SSM/26-27/0065",
+   "party": "Pixelpine Games Studio",
+   "amount": 1073800,
+   "narration": "YouTube integration, Pixelpine"
+  },
+  {
+   "guid": "ssm-000091",
+   "alter_id": "1092",
+   "date": "2026-10-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0029",
+   "party": "Zoya Fits",
+   "amount": 44000,
+   "narration": "Summer launch for Kesar"
+  },
+  {
+   "guid": "ssm-000180",
+   "alter_id": "1181",
+   "date": "2026-10-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0061",
+   "party": "The Chai Critic",
+   "amount": 174000,
+   "narration": "App install push for Bluefin"
+  },
+  {
+   "guid": "ssm-000256",
+   "alter_id": "1257",
+   "date": "2026-10-15",
+   "type": "Payment",
+   "number": "PMT/26-27/482",
+   "party": "The Chai Critic",
+   "amount": 77000,
+   "narration": "Against INF/26-27/0085, UPI"
+  },
+  {
+   "guid": "ssm-000559",
+   "alter_id": "1560",
+   "date": "2026-10-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/401",
+   "party": "Haldi House Skincare",
+   "amount": 361080,
+   "narration": "Against SSM/26-27/0073, NEFT"
+  },
+  {
+   "guid": "ssm-000182",
+   "alter_id": "1183",
+   "date": "2026-10-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0062",
+   "party": "Tara Talks Money",
+   "amount": 183000,
+   "narration": "App install push for Bluefin"
+  },
+  {
+   "guid": "ssm-000263",
+   "alter_id": "1264",
+   "date": "2026-10-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0088",
+   "party": "Zoya Fits",
+   "amount": 58500,
+   "narration": "Holi collab for Doodh"
+  },
+  {
+   "guid": "ssm-000615",
+   "alter_id": "1616",
+   "date": "2026-10-16",
+   "type": "Purchase",
+   "number": "INF/26-27/0210",
+   "party": "Pixel Pandit",
+   "amount": 192500,
+   "narration": "YouTube integration for UrbanRide"
+  },
+  {
+   "guid": "ssm-000433",
+   "alter_id": "1434",
+   "date": "2026-10-17",
+   "type": "Purchase",
+   "number": "INF/26-27/0145",
+   "party": "Kabir Codes",
+   "amount": 24500,
+   "narration": "Brand film cut-downs for Tiffin"
+  },
+  {
+   "guid": "ssm-000431",
+   "alter_id": "1432",
+   "date": "2026-10-18",
+   "type": "Purchase",
+   "number": "INF/26-27/0144",
+   "party": "Meera Wanders",
+   "amount": 22000,
+   "narration": "Brand film cut-downs for Tiffin"
+  },
+  {
+   "guid": "ssm-000425",
+   "alter_id": "1426",
+   "date": "2026-10-18",
+   "type": "Payment",
+   "number": "PMT/26-27/152",
+   "party": "Sana Styles",
+   "amount": 37500,
+   "narration": "Against INF/26-27/0141, UPI"
+  },
+  {
+   "guid": "ssm-000486",
+   "alter_id": "1487",
+   "date": "2026-10-19",
+   "type": "Purchase",
+   "number": "INF/26-27/0164",
+   "party": "Pixel Pandit",
+   "amount": 146000,
+   "narration": "YouTube integration for Pixelpine"
+  },
+  {
+   "guid": "ssm-000561",
+   "alter_id": "1562",
+   "date": "2026-10-19",
+   "type": "Payment",
+   "number": "PMT/26-27/711",
+   "party": "Meera Wanders",
+   "amount": 70000,
+   "narration": "Against INF/26-27/0190, UPI"
+  },
+  {
+   "guid": "ssm-000688",
+   "alter_id": "1689",
+   "date": "2026-10-20",
+   "type": "Payment",
+   "number": "GST/10",
+   "party": "GST Payable",
+   "amount": 545000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000095",
+   "alter_id": "1096",
+   "date": "2026-10-20",
+   "type": "Sales",
+   "number": "SSM/26-27/0012",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 761100,
+   "narration": "IPL tie-in, Kesar"
+  },
+  {
+   "guid": "ssm-000178",
+   "alter_id": "1179",
+   "date": "2026-10-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0060",
+   "party": "Zoya Fits",
+   "amount": 207000,
+   "narration": "App install push for Bluefin"
+  },
+  {
+   "guid": "ssm-000435",
+   "alter_id": "1436",
+   "date": "2026-10-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0146",
+   "party": "The Chai Critic",
+   "amount": 22500,
+   "narration": "Brand film cut-downs for Tiffin"
+  },
+  {
+   "guid": "ssm-000563",
+   "alter_id": "1564",
+   "date": "2026-10-21",
+   "type": "Payment",
+   "number": "PMT/26-27/303",
+   "party": "Kabir Codes",
+   "amount": 69500,
+   "narration": "Against INF/26-27/0191, UPI"
+  },
+  {
+   "guid": "ssm-000344",
+   "alter_id": "1345",
+   "date": "2026-10-23",
+   "type": "Purchase",
+   "number": "INF/26-27/0114",
+   "party": "Arjun On Wheels",
+   "amount": 133000,
+   "narration": "IPL tie-in for Monsoon"
+  },
+  {
+   "guid": "ssm-000484",
+   "alter_id": "1485",
+   "date": "2026-10-23",
+   "type": "Purchase",
+   "number": "INF/26-27/0163",
+   "party": "The Chai Critic",
+   "amount": 140500,
+   "narration": "YouTube integration for Pixelpine"
+  },
+  {
+   "guid": "ssm-000666",
+   "alter_id": "1667",
+   "date": "2026-10-23",
+   "type": "Payment",
+   "number": "PMT/378",
+   "party": "CloudNine Hosting",
+   "amount": 63500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000644",
+   "alter_id": "1645",
+   "date": "2026-10-24",
+   "type": "Payment",
+   "number": "PMT/485",
+   "party": "Studio Lightbox Rentals",
+   "amount": 33500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000488",
+   "alter_id": "1489",
+   "date": "2026-10-25",
+   "type": "Purchase",
+   "number": "INF/26-27/0165",
+   "party": "Meera Wanders",
+   "amount": 158000,
+   "narration": "YouTube integration for Pixelpine"
+  },
+  {
+   "guid": "ssm-000618",
+   "alter_id": "1619",
+   "date": "2026-10-25",
+   "type": "Payment",
+   "number": "PMT/26-27/197",
+   "party": "Zoya Fits",
+   "amount": 243000,
+   "narration": "Against INF/26-27/0211, UPI"
+  },
+  {
+   "guid": "ssm-000265",
+   "alter_id": "1266",
+   "date": "2026-10-25",
+   "type": "Sales",
+   "number": "SSM/26-27/0035",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 336300,
+   "narration": "App install push, Doodh"
+  },
+  {
+   "guid": "ssm-000099",
+   "alter_id": "1100",
+   "date": "2026-10-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0032",
+   "party": "Meera Wanders",
+   "amount": 96000,
+   "narration": "IPL tie-in for Kesar"
+  },
+  {
+   "guid": "ssm-000422",
+   "alter_id": "1423",
+   "date": "2026-10-28",
+   "type": "Payment",
+   "number": "PMT/26-27/987",
+   "party": "Nimmi Bakes",
+   "amount": 17500,
+   "narration": "Against INF/26-27/0140, UPI"
+  },
+  {
+   "guid": "ssm-000266",
+   "alter_id": "1267",
+   "date": "2026-10-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0089",
+   "party": "Meera Wanders",
+   "amount": 115000,
+   "narration": "App install push for Doodh"
+  },
+  {
+   "guid": "ssm-000607",
+   "alter_id": "1608",
+   "date": "2026-10-30",
+   "type": "Receipt",
+   "number": "RCT/26-27/858",
+   "party": "UrbanRide EV Mobility",
+   "amount": 469640,
+   "narration": "Against SSM/26-27/0080, NEFT"
+  },
+  {
+   "guid": "ssm-000097",
+   "alter_id": "1098",
+   "date": "2026-10-31",
+   "type": "Purchase",
+   "number": "INF/26-27/0031",
+   "party": "Vikram Vlogs",
+   "amount": 116000,
+   "narration": "IPL tie-in for Kesar"
+  },
+  {
+   "guid": "ssm-000101",
+   "alter_id": "1102",
+   "date": "2026-11-01",
+   "type": "Purchase",
+   "number": "INF/26-27/0033",
+   "party": "Kabir Codes",
+   "amount": 94500,
+   "narration": "IPL tie-in for Kesar"
+  },
+  {
+   "guid": "ssm-000434",
+   "alter_id": "1435",
+   "date": "2026-11-01",
+   "type": "Payment",
+   "number": "PMT/26-27/651",
+   "party": "Kabir Codes",
+   "amount": 24500,
+   "narration": "Against INF/26-27/0145, UPI"
+  },
+  {
+   "guid": "ssm-000689",
+   "alter_id": "1690",
+   "date": "2026-11-01",
+   "type": "Payment",
+   "number": "SAL/11",
+   "party": "Salaries",
+   "amount": 1708000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000184",
+   "alter_id": "1185",
+   "date": "2026-11-01",
+   "type": "Sales",
+   "number": "SSM/26-27/0023",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 1306260,
+   "narration": "Instagram Live series, Bluefin"
+  },
+  {
+   "guid": "ssm-000094",
+   "alter_id": "1095",
+   "date": "2026-11-02",
+   "type": "Payment",
+   "number": "PMT/26-27/638",
+   "party": "The Chai Critic",
+   "amount": 44500,
+   "narration": "Against INF/26-27/0030, UPI"
+  },
+  {
+   "guid": "ssm-000570",
+   "alter_id": "1571",
+   "date": "2026-11-02",
+   "type": "Sales",
+   "number": "SSM/26-27/0075",
+   "party": "Haldi House Skincare",
+   "amount": 534540,
+   "narration": "Back to college, Haldi"
+  },
+  {
+   "guid": "ssm-000427",
+   "alter_id": "1428",
+   "date": "2026-11-03",
+   "type": "Payment",
+   "number": "PMT/26-27/194",
+   "party": "Kabir Codes",
+   "amount": 34500,
+   "narration": "Against INF/26-27/0142, UPI"
+  },
+  {
+   "guid": "ssm-000619",
+   "alter_id": "1620",
+   "date": "2026-11-03",
+   "type": "Sales",
+   "number": "SSM/26-27/0082",
+   "party": "UrbanRide EV Mobility",
+   "amount": 536900,
+   "narration": "Brand film cut-downs, UrbanRide"
+  },
+  {
+   "guid": "ssm-000667",
+   "alter_id": "1668",
+   "date": "2026-11-03",
+   "type": "Purchase",
+   "number": "V/11/49",
+   "party": "CloudNine Hosting",
+   "amount": 26500,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000609",
+   "alter_id": "1610",
+   "date": "2026-11-04",
+   "type": "Payment",
+   "number": "PMT/26-27/363",
+   "party": "Lola Loves Food",
+   "amount": 68500,
+   "narration": "Against INF/26-27/0207, UPI"
+  },
+  {
+   "guid": "ssm-000613",
+   "alter_id": "1614",
+   "date": "2026-11-04",
+   "type": "Payment",
+   "number": "PMT/26-27/803",
+   "party": "Ishaan Explains",
+   "amount": 64000,
+   "narration": "Against INF/26-27/0209, UPI"
+  },
+  {
+   "guid": "ssm-000337",
+   "alter_id": "1338",
+   "date": "2026-11-04",
+   "type": "Receipt",
+   "number": "RCT/26-27/192",
+   "party": "Monsoon Footwear Co",
+   "amount": 864940,
+   "narration": "Against SSM/26-27/0045, NEFT"
+  },
+  {
+   "guid": "ssm-000437",
+   "alter_id": "1438",
+   "date": "2026-11-04",
+   "type": "Sales",
+   "number": "SSM/26-27/0059",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 130980,
+   "narration": "Summer launch, Tiffin"
+  },
+  {
+   "guid": "ssm-000487",
+   "alter_id": "1488",
+   "date": "2026-11-05",
+   "type": "Payment",
+   "number": "PMT/26-27/816",
+   "party": "Pixel Pandit",
+   "amount": 146000,
+   "narration": "Against INF/26-27/0164, UPI"
+  },
+  {
+   "guid": "ssm-000616",
+   "alter_id": "1617",
+   "date": "2026-11-05",
+   "type": "Payment",
+   "number": "PMT/26-27/975",
+   "party": "Pixel Pandit",
+   "amount": 192500,
+   "narration": "Against INF/26-27/0210, UPI"
+  },
+  {
+   "guid": "ssm-000329",
+   "alter_id": "1330",
+   "date": "2026-11-05",
+   "type": "Receipt",
+   "number": "RCT/26-27/234",
+   "party": "Monsoon Footwear Co",
+   "amount": 267560,
+   "narration": "Against SSM/26-27/0044, NEFT"
+  },
+  {
+   "guid": "ssm-000103",
+   "alter_id": "1104",
+   "date": "2026-11-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0013",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 271400,
+   "narration": "Instagram Live series, Kesar"
+  },
+  {
+   "guid": "ssm-000572",
+   "alter_id": "1573",
+   "date": "2026-11-08",
+   "type": "Purchase",
+   "number": "INF/26-27/0194",
+   "party": "Meera Wanders",
+   "amount": 187000,
+   "narration": "Back to college for Haldi"
+  },
+  {
+   "guid": "ssm-000432",
+   "alter_id": "1433",
+   "date": "2026-11-08",
+   "type": "Payment",
+   "number": "PMT/26-27/613",
+   "party": "Meera Wanders",
+   "amount": 22000,
+   "narration": "Against INF/26-27/0144, UPI"
+  },
+  {
+   "guid": "ssm-000339",
+   "alter_id": "1340",
+   "date": "2026-11-08",
+   "type": "Payment",
+   "number": "PMT/26-27/726",
+   "party": "Pixel Pandit",
+   "amount": 427000,
+   "narration": "Against INF/26-27/0112, UPI"
+  },
+  {
+   "guid": "ssm-000477",
+   "alter_id": "1478",
+   "date": "2026-11-08",
+   "type": "Receipt",
+   "number": "RCT/26-27/104",
+   "party": "Pixelpine Games Studio",
+   "amount": 1791240,
+   "narration": "Against SSM/26-27/0064, NEFT"
+  },
+  {
+   "guid": "ssm-000645",
+   "alter_id": "1646",
+   "date": "2026-11-08",
+   "type": "Purchase",
+   "number": "V/11/23",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24000,
+   "narration": "Monthly bill"
+  },
+  {
+   "guid": "ssm-000187",
+   "alter_id": "1188",
+   "date": "2026-11-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0064",
+   "party": "Meera Wanders",
+   "amount": 410000,
+   "narration": "Instagram Live series for Bluefin"
+  },
+  {
+   "guid": "ssm-000622",
+   "alter_id": "1623",
+   "date": "2026-11-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0213",
+   "party": "The Chai Critic",
+   "amount": 130500,
+   "narration": "Brand film cut-downs for UrbanRide"
+  },
+  {
+   "guid": "ssm-000088",
+   "alter_id": "1089",
+   "date": "2026-11-09",
+   "type": "Receipt",
+   "number": "RCT/26-27/937",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 280840,
+   "narration": "Against SSM/26-27/0011, NEFT"
+  },
+  {
+   "guid": "ssm-000268",
+   "alter_id": "1269",
+   "date": "2026-11-09",
+   "type": "Sales",
+   "number": "SSM/26-27/0036",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 345740,
+   "narration": "Republic Day offer, Doodh"
+  },
+  {
+   "guid": "ssm-000439",
+   "alter_id": "1440",
+   "date": "2026-11-10",
+   "type": "Purchase",
+   "number": "INF/26-27/0148",
+   "party": "Kabir Codes",
+   "amount": 15500,
+   "narration": "Summer launch for Tiffin"
+  },
+  {
+   "guid": "ssm-000185",
+   "alter_id": "1186",
+   "date": "2026-11-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0063",
+   "party": "The Chai Critic",
+   "amount": 406500,
+   "narration": "Instagram Live series for Bluefin"
+  },
+  {
+   "guid": "ssm-000441",
+   "alter_id": "1442",
+   "date": "2026-11-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0149",
+   "party": "Vikram Vlogs",
+   "amount": 20000,
+   "narration": "Summer launch for Tiffin"
+  },
+  {
+   "guid": "ssm-000479",
+   "alter_id": "1480",
+   "date": "2026-11-11",
+   "type": "Payment",
+   "number": "PMT/26-27/432",
+   "party": "Sana Styles",
+   "amount": 309500,
+   "narration": "Against INF/26-27/0161, UPI"
+  },
+  {
+   "guid": "ssm-000620",
+   "alter_id": "1621",
+   "date": "2026-11-12",
+   "type": "Purchase",
+   "number": "INF/26-27/0212",
+   "party": "Zoya Fits",
+   "amount": 118500,
+   "narration": "Brand film cut-downs for UrbanRide"
+  },
+  {
+   "guid": "ssm-000481",
+   "alter_id": "1482",
+   "date": "2026-11-12",
+   "type": "Payment",
+   "number": "PMT/26-27/709",
+   "party": "Lola Loves Food",
+   "amount": 367500,
+   "narration": "Against INF/26-27/0162, UPI"
+  },
+  {
+   "guid": "ssm-000170",
+   "alter_id": "1171",
+   "date": "2026-11-12",
+   "type": "Receipt",
+   "number": "RCT/26-27/888",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 397000,
+   "narration": "Against SSM/26-27/0021, NEFT"
+  },
+  {
+   "guid": "ssm-000092",
+   "alter_id": "1093",
+   "date": "2026-11-13",
+   "type": "Payment",
+   "number": "PMT/26-27/681",
+   "party": "Zoya Fits",
+   "amount": 44000,
+   "narration": "Against INF/26-27/0029, UPI"
+  },
+  {
+   "guid": "ssm-000090",
+   "alter_id": "1091",
+   "date": "2026-11-13",
+   "type": "Payment",
+   "number": "PMT/26-27/924",
+   "party": "Arjun On Wheels",
+   "amount": 51000,
+   "narration": "Against INF/26-27/0028, UPI"
+  },
+  {
+   "guid": "ssm-000105",
+   "alter_id": "1106",
+   "date": "2026-11-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0034",
+   "party": "Vikram Vlogs",
+   "amount": 94500,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000438",
+   "alter_id": "1439",
+   "date": "2026-11-14",
+   "type": "Purchase",
+   "number": "INF/26-27/0147",
+   "party": "The Chai Critic",
+   "amount": 19500,
+   "narration": "Summer launch for Tiffin"
+  },
+  {
+   "guid": "ssm-000173",
+   "alter_id": "1174",
+   "date": "2026-11-14",
+   "type": "Payment",
+   "number": "PMT/26-27/509",
+   "party": "Meera Wanders",
+   "amount": 139500,
+   "narration": "Against INF/26-27/0058, UPI"
+  },
+  {
+   "guid": "ssm-000269",
+   "alter_id": "1270",
+   "date": "2026-11-15",
+   "type": "Purchase",
+   "number": "INF/26-27/0090",
+   "party": "Ishaan Explains",
+   "amount": 150000,
+   "narration": "Republic Day offer for Doodh"
+  },
+  {
+   "guid": "ssm-000346",
+   "alter_id": "1347",
+   "date": "2026-11-15",
+   "type": "Sales",
+   "number": "SSM/26-27/0047",
+   "party": "Monsoon Footwear Co",
+   "amount": 383500,
+   "narration": "Creator meetup, Monsoon"
+  },
+  {
+   "guid": "ssm-000183",
+   "alter_id": "1184",
+   "date": "2026-11-16",
+   "type": "Payment",
+   "number": "PMT/26-27/590",
+   "party": "Tara Talks Money",
+   "amount": 183000,
+   "narration": "Against INF/26-27/0062, UPI"
+  },
+  {
+   "guid": "ssm-000100",
+   "alter_id": "1101",
+   "date": "2026-11-16",
+   "type": "Payment",
+   "number": "PMT/26-27/673",
+   "party": "Meera Wanders",
+   "amount": 96000,
+   "narration": "Against INF/26-27/0032, UPI"
+  },
+  {
+   "guid": "ssm-000347",
+   "alter_id": "1348",
+   "date": "2026-11-17",
+   "type": "Purchase",
+   "number": "INF/26-27/0115",
+   "party": "Zoya Fits",
+   "amount": 85500,
+   "narration": "Creator meetup for Monsoon"
+  },
+  {
+   "guid": "ssm-000349",
+   "alter_id": "1350",
+   "date": "2026-11-17",
+   "type": "Purchase",
+   "number": "INF/26-27/0116",
+   "party": "Pixel Pandit",
+   "amount": 72500,
+   "narration": "Creator meetup for Monsoon"
+  },
+  {
+   "guid": "ssm-000175",
+   "alter_id": "1176",
+   "date": "2026-11-17",
+   "type": "Payment",
+   "number": "PMT/26-27/661",
+   "party": "Kabir Codes",
+   "amount": 137000,
+   "narration": "Against INF/26-27/0059, UPI"
+  },
+  {
+   "guid": "ssm-000416",
+   "alter_id": "1417",
+   "date": "2026-11-17",
+   "type": "Receipt",
+   "number": "RCT/26-27/682",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 52000,
+   "narration": "Against SSM/26-27/0056, NEFT"
+  },
+  {
+   "guid": "ssm-000436",
+   "alter_id": "1437",
+   "date": "2026-11-19",
+   "type": "Payment",
+   "number": "PMT/26-27/274",
+   "party": "The Chai Critic",
+   "amount": 22500,
+   "narration": "Against INF/26-27/0146, UPI"
+  },
+  {
+   "guid": "ssm-000267",
+   "alter_id": "1268",
+   "date": "2026-11-19",
+   "type": "Payment",
+   "number": "PMT/26-27/769",
+   "party": "Meera Wanders",
+   "amount": 115000,
+   "narration": "Against INF/26-27/0089, UPI"
+  },
+  {
+   "guid": "ssm-000489",
+   "alter_id": "1490",
+   "date": "2026-11-19",
+   "type": "Payment",
+   "number": "PMT/26-27/837",
+   "party": "Meera Wanders",
+   "amount": 158000,
+   "narration": "Against INF/26-27/0165, UPI"
+  },
+  {
+   "guid": "ssm-000107",
+   "alter_id": "1108",
+   "date": "2026-11-19",
+   "type": "Sales",
+   "number": "SSM/26-27/0014",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 720980,
+   "narration": "Instagram Live series, Kesar"
+  },
+  {
+   "guid": "ssm-000690",
+   "alter_id": "1691",
+   "date": "2026-11-20",
+   "type": "Payment",
+   "number": "GST/11",
+   "party": "GST Payable",
+   "amount": 477000,
+   "narration": "GST challan"
+  },
+  {
+   "guid": "ssm-000565",
+   "alter_id": "1566",
+   "date": "2026-11-20",
+   "type": "Receipt",
+   "number": "RCT/26-27/781",
+   "party": "Haldi House Skincare",
+   "amount": 274940,
+   "narration": "Against SSM/26-27/0074, NEFT"
+  },
+  {
+   "guid": "ssm-000110",
+   "alter_id": "1111",
+   "date": "2026-11-21",
+   "type": "Purchase",
+   "number": "INF/26-27/0037",
+   "party": "Sana Styles",
+   "amount": 115000,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000096",
+   "alter_id": "1097",
+   "date": "2026-11-21",
+   "type": "Receipt",
+   "number": "RCT/26-27/615",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 761100,
+   "narration": "Against SSM/26-27/0012, NEFT"
+  },
+  {
+   "guid": "ssm-000412",
+   "alter_id": "1413",
+   "date": "2026-11-21",
+   "type": "Receipt",
+   "number": "RCT/26-27/802",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 126260,
+   "narration": "Against SSM/26-27/0055, NEFT"
+  },
+  {
+   "guid": "ssm-000490",
+   "alter_id": "1491",
+   "date": "2026-11-22",
+   "type": "Sales",
+   "number": "SSM/26-27/0066",
+   "party": "Pixelpine Games Studio",
+   "amount": 1669700,
+   "narration": "Republic Day offer, Pixelpine"
+  },
+  {
+   "guid": "ssm-000567",
+   "alter_id": "1568",
+   "date": "2026-11-23",
+   "type": "Payment",
+   "number": "PMT/26-27/871",
+   "party": "Arjun On Wheels",
+   "amount": 50500,
+   "narration": "Against INF/26-27/0192, UPI"
+  },
+  {
+   "guid": "ssm-000668",
+   "alter_id": "1669",
+   "date": "2026-11-23",
+   "type": "Payment",
+   "number": "PMT/543",
+   "party": "CloudNine Hosting",
+   "amount": 26500,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000271",
+   "alter_id": "1272",
+   "date": "2026-11-23",
+   "type": "Sales",
+   "number": "SSM/26-27/0037",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 208860,
+   "narration": "App install push, Doodh"
+  },
+  {
+   "guid": "ssm-000569",
+   "alter_id": "1570",
+   "date": "2026-11-25",
+   "type": "Payment",
+   "number": "PMT/26-27/508",
+   "party": "Sana Styles",
+   "amount": 54000,
+   "narration": "Against INF/26-27/0193, UPI"
+  },
+  {
+   "guid": "ssm-000272",
+   "alter_id": "1273",
+   "date": "2026-11-26",
+   "type": "Purchase",
+   "number": "INF/26-27/0091",
+   "party": "Sana Styles",
+   "amount": 83000,
+   "narration": "App install push for Doodh"
+  },
+  {
+   "guid": "ssm-000623",
+   "alter_id": "1624",
+   "date": "2026-11-26",
+   "type": "Payment",
+   "number": "PMT/26-27/632",
+   "party": "The Chai Critic",
+   "amount": 130500,
+   "narration": "Against INF/26-27/0213, UPI"
+  },
+  {
+   "guid": "ssm-000491",
+   "alter_id": "1492",
+   "date": "2026-11-27",
+   "type": "Purchase",
+   "number": "INF/26-27/0166",
+   "party": "Lola Loves Food",
+   "amount": 966000,
+   "narration": "Republic Day offer for Pixelpine"
+  },
+  {
+   "guid": "ssm-000102",
+   "alter_id": "1103",
+   "date": "2026-11-27",
+   "type": "Payment",
+   "number": "PMT/26-27/183",
+   "party": "Kabir Codes",
+   "amount": 94500,
+   "narration": "Against INF/26-27/0033, UPI"
+  },
+  {
+   "guid": "ssm-000414",
+   "alter_id": "1415",
+   "date": "2026-11-27",
+   "type": "Payment",
+   "number": "PMT/26-27/481",
+   "party": "Meera Wanders",
+   "amount": 51000,
+   "narration": "Against INF/26-27/0137, UPI"
+  },
+  {
+   "guid": "ssm-000621",
+   "alter_id": "1622",
+   "date": "2026-11-27",
+   "type": "Payment",
+   "number": "PMT/26-27/583",
+   "party": "Zoya Fits",
+   "amount": 118500,
+   "narration": "Against INF/26-27/0212, UPI"
+  },
+  {
+   "guid": "ssm-000098",
+   "alter_id": "1099",
+   "date": "2026-11-27",
+   "type": "Payment",
+   "number": "PMT/26-27/924",
+   "party": "Vikram Vlogs",
+   "amount": 116000,
+   "narration": "Against INF/26-27/0031, UPI"
+  },
+  {
+   "guid": "ssm-000188",
+   "alter_id": "1189",
+   "date": "2026-11-28",
+   "type": "Payment",
+   "number": "PMT/26-27/729",
+   "party": "Meera Wanders",
+   "amount": 410000,
+   "narration": "Against INF/26-27/0064, UPI"
+  },
+  {
+   "guid": "ssm-000646",
+   "alter_id": "1647",
+   "date": "2026-11-28",
+   "type": "Payment",
+   "number": "PMT/383",
+   "party": "Studio Lightbox Rentals",
+   "amount": 24000,
+   "narration": "Bank transfer"
+  },
+  {
+   "guid": "ssm-000177",
+   "alter_id": "1178",
+   "date": "2026-11-28",
+   "type": "Receipt",
+   "number": "RCT/26-27/936",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 1250800,
+   "narration": "Against SSM/26-27/0022, NEFT"
+  },
+  {
+   "guid": "ssm-000573",
+   "alter_id": "1574",
+   "date": "2026-11-28",
+   "type": "Sales",
+   "number": "SSM/26-27/0076",
+   "party": "Haldi House Skincare",
+   "amount": 344560,
+   "narration": "IPL tie-in, Haldi"
+  },
+  {
+   "guid": "ssm-000108",
+   "alter_id": "1109",
+   "date": "2026-11-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0035",
+   "party": "Kabir Codes",
+   "amount": 98000,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000109",
+   "alter_id": "1110",
+   "date": "2026-11-29",
+   "type": "Purchase",
+   "number": "INF/26-27/0036",
+   "party": "Lola Loves Food",
+   "amount": 129500,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000341",
+   "alter_id": "1342",
+   "date": "2026-11-29",
+   "type": "Receipt",
+   "number": "RCT/26-27/771",
+   "party": "Monsoon Footwear Co",
+   "amount": 515660,
+   "narration": "Against SSM/26-27/0046, NEFT"
+  },
+  {
+   "guid": "ssm-000443",
+   "alter_id": "1444",
+   "date": "2026-11-30",
+   "type": "Sales",
+   "number": "SSM/26-27/0060",
+   "party": "Tiffin Theory Hospitality",
+   "amount": 143960,
+   "narration": "Festive gifting, Tiffin"
+  },
+  {
+   "guid": "ssm-000181",
+   "alter_id": "1182",
+   "date": "2026-12-01",
+   "type": "Payment",
+   "number": "PMT/26-27/364",
+   "party": "The Chai Critic",
+   "amount": 174000,
+   "narration": "Against INF/26-27/0061, UPI"
+  },
+  {
+   "guid": "ssm-000691",
+   "alter_id": "1692",
+   "date": "2026-12-01",
+   "type": "Payment",
+   "number": "SAL/12",
+   "party": "Salaries",
+   "amount": 1879000,
+   "narration": "Monthly payroll"
+  },
+  {
+   "guid": "ssm-000348",
+   "alter_id": "1349",
+   "date": "2026-12-02",
+   "type": "Payment",
+   "number": "PMT/26-27/817",
+   "party": "Zoya Fits",
+   "amount": 85500,
+   "narration": "Against INF/26-27/0115, UPI"
+  },
+  {
+   "guid": "ssm-000343",
+   "alter_id": "1344",
+   "date": "2026-12-03",
+   "type": "Payment",
+   "number": "PMT/26-27/587",
+   "party": "Tara Talks Money",
+   "amount": 127500,
+   "narration": "Against INF/26-27/0113, UPI"
+  },
+  {
+   "guid": "ssm-000251",
+   "alter_id": "1252",
+   "date": "2026-12-03",
+   "type": "Receipt",
+   "number": "RCT/26-27/626",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 102000,
+   "narration": "Against SSM/26-27/0032, NEFT"
+  },
+  {
+   "guid": "ssm-000444",
+   "alter_id": "1445",
+   "date": "2026-12-04",
+   "type": "Purchase",
+   "number": "INF/26-27/0150",
+   "party": "Tara Talks Money",
+   "amount": 60500,
+   "narration": "Festive gifting for Tiffin"
+  },
+  {
+   "guid": "ssm-000576",
+   "alter_id": "1577",
+   "date": "2026-12-04",
+   "type": "Purchase",
+   "number": "INF/26-27/0197",
+   "party": "Arjun On Wheels",
+   "amount": 50500,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000179",
+   "alter_id": "1180",
+   "date": "2026-12-04",
+   "type": "Payment",
+   "number": "PMT/26-27/541",
+   "party": "Zoya Fits",
+   "amount": 207000,
+   "narration": "Against INF/26-27/0060, UPI"
+  },
+  {
+   "guid": "ssm-000345",
+   "alter_id": "1346",
+   "date": "2026-12-05",
+   "type": "Payment",
+   "number": "PMT/26-27/725",
+   "party": "Arjun On Wheels",
+   "amount": 133000,
+   "narration": "Against INF/26-27/0114, UPI"
+  },
+  {
+   "guid": "ssm-000483",
+   "alter_id": "1484",
+   "date": "2026-12-05",
+   "type": "Receipt",
+   "number": "RCT/26-27/441",
+   "party": "Pixelpine Games Studio",
+   "amount": 1073800,
+   "narration": "Against SSM/26-27/0065, NEFT"
+  },
+  {
+   "guid": "ssm-000574",
+   "alter_id": "1575",
+   "date": "2026-12-07",
+   "type": "Purchase",
+   "number": "INF/26-27/0195",
+   "party": "Kabir Codes",
+   "amount": 51000,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000575",
+   "alter_id": "1576",
+   "date": "2026-12-07",
+   "type": "Purchase",
+   "number": "INF/26-27/0196",
+   "party": "Nimmi Bakes",
+   "amount": 52500,
+   "narration": "IPL tie-in for Haldi"
+  },
+  {
+   "guid": "ssm-000350",
+   "alter_id": "1351",
+   "date": "2026-12-07",
+   "type": "Payment",
+   "number": "PMT/26-27/143",
+   "party": "Pixel Pandit",
+   "amount": 72500,
+   "narration": "Against INF/26-27/0116, UPI"
+  },
+  {
+   "guid": "ssm-000112",
+   "alter_id": "1113",
+   "date": "2026-12-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0015",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 266680,
+   "narration": "Instagram Live series, Kesar"
+  },
+  {
+   "guid": "ssm-000189",
+   "alter_id": "1190",
+   "date": "2026-12-07",
+   "type": "Sales",
+   "number": "SSM/26-27/0024",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 1470280,
+   "narration": "Monsoon drop, Bluefin"
+  },
+  {
+   "guid": "ssm-000442",
+   "alter_id": "1443",
+   "date": "2026-12-08",
+   "type": "Payment",
+   "number": "PMT/26-27/630",
+   "party": "Vikram Vlogs",
+   "amount": 20000,
+   "narration": "Against INF/26-27/0149, UPI"
+  },
+  {
+   "guid": "ssm-000440",
+   "alter_id": "1441",
+   "date": "2026-12-08",
+   "type": "Payment",
+   "number": "PMT/26-27/985",
+   "party": "Kabir Codes",
+   "amount": 15500,
+   "narration": "Against INF/26-27/0148, UPI"
+  },
+  {
+   "guid": "ssm-000260",
+   "alter_id": "1261",
+   "date": "2026-12-08",
+   "type": "Receipt",
+   "number": "RCT/26-27/691",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 244260,
+   "narration": "Against SSM/26-27/0034, NEFT"
+  },
+  {
+   "guid": "ssm-000351",
+   "alter_id": "1352",
+   "date": "2026-12-08",
+   "type": "Sales",
+   "number": "SSM/26-27/0048",
+   "party": "Monsoon Footwear Co",
+   "amount": 954620,
+   "narration": "Brand film cut-downs, Monsoon"
+  },
+  {
+   "guid": "ssm-000114",
+   "alter_id": "1115",
+   "date": "2026-12-09",
+   "type": "Purchase",
+   "number": "INF/26-27/0039",
+   "party": "Pixel Pandit",
+   "amount": 41000,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000274",
+   "alter_id": "1275",
+   "date": "2026-12-09",
+   "type": "Sales",
+   "number": "SSM/26-27/0038",
+   "party": "Doodh Daily Foods LLP",
+   "amount": 202960,
+   "narration": "Festive gifting, Doodh"
+  },
+  {
+   "guid": "ssm-000624",
+   "alter_id": "1625",
+   "date": "2026-12-09",
+   "type": "Sales",
+   "number": "SSM/26-27/0083",
+   "party": "UrbanRide EV Mobility",
+   "amount": 969960,
+   "narration": "Back to college, UrbanRide"
+  },
+  {
+   "guid": "ssm-000264",
+   "alter_id": "1265",
+   "date": "2026-12-10",
+   "type": "Payment",
+   "number": "PMT/26-27/801",
+   "party": "Zoya Fits",
+   "amount": 58500,
+   "narration": "Against INF/26-27/0088, UPI"
+  },
+  {
+   "guid": "ssm-000113",
+   "alter_id": "1114",
+   "date": "2026-12-11",
+   "type": "Purchase",
+   "number": "INF/26-27/0038",
+   "party": "Arjun On Wheels",
+   "amount": 41000,
+   "narration": "Instagram Live series for Kesar"
+  },
+  {
+   "guid": "ssm-000485",
+   "alter_id": "1486",
+   "date": "2026-12-11",
+   "type": "Payment",
+   "number": "PMT/26-27/118",
+   "party": "The Chai Critic",
+   "amount": 140500,
+   "narration": "Against INF/26-27/0163, UPI"
+  },
+  {
+   "guid": "ssm-000262",
+   "alter_id": "1263",
+   "date": "2026-12-11",
+   "type": "Payment",
+   "number": "PMT/26-27/162",
+   "party": "Sana Styles",
+   "amount": 60000,
+   "narration": "Against INF/26-27/0087, UPI"
+  },
+  {
+   "guid": "ssm-000104",
+   "alter_id": "1105",
+   "date": "2026-12-11",
+   "type": "Receipt",
+   "number": "RCT/26-27/607",
+   "party": "Kesar Naturals Pvt Ltd",
+   "amount": 271400,
+   "narration": "Against SSM/26-27/0013, NEFT"
+  },
+  {
+   "guid": "ssm-000171",
+   "alter_id": "1172",
+   "date": "2026-12-11",
+   "type": "Receipt",
+   "number": "RCT/26-27/682",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "amount": 303920,
+   "narration": "Against SSM/26-27/0021, NEFT"
+  },
+  {
+   "guid": "ssm-000270",
+   "alter_id": "1271",
+   "date": "2026-12-12",
+   "type": "Payment",
+   "number": "PMT/26-27/466",
+   "party": "Ishaan Explains",
+   "amount": 150000,
+   "narration": "Against INF/26-27/0090, UPI"
+  },
+  {
+   "guid": "ssm-000186",
+   "alter_id": "1187",
+   "date": "2026-12-12",
+   "type": "Payment",
+   "number": "PMT/26-27/748",
+   "party": "The Chai Critic",
+   "amount": 406500,
+   "narration": "Against INF/26-27/0063, UPI"
+  },
+  {
+   "guid": "ssm-000111",
+   "alter_id": "1112",
+   "date": "2026-12-12",
+   "type": "Payment",
+   "number": "PMT/26-27/752",
+   "party": "Sana Styles",
+   "amount": 115000,
+   "narration": "Against INF/26-27/0037, UPI"
+  },
+  {
+   "guid": "ssm-000106",
+   "alter_id": "1107",
+   "date": "2026-12-12",
+   "type": "Payment",
+   "number": "PMT/26-27/935",
+   "party": "Vikram Vlogs",
+   "amount": 94500,
+   "narration": "Against INF/26-27/0034, UPI"
+  },
+  {
+   "guid": "ssm-000190",
+   "alter_id": "1191",
+   "date": "2026-12-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0065",
+   "party": "Meera Wanders",
+   "amount": 211500,
+   "narration": "Monsoon drop for Bluefin"
+  },
+  {
+   "guid": "ssm-000191",
+   "alter_id": "1192",
+   "date": "2026-12-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0066",
+   "party": "Kabir Codes",
+   "amount": 199000,
+   "narration": "Monsoon drop for Bluefin"
+  },
+  {
+   "guid": "ssm-000275",
+   "alter_id": "1276",
+   "date": "2026-12-13",
+   "type": "Purchase",
+   "number": "INF/26-27/0092",
+   "party": "Meera Wanders",
+   "amount": 52500,
+   "narration": "Festive gifting for Doodh"
+  },
+  {
+   "guid": "ssm-000273",
+   "alter_id": "1274",
+   "date": "2026-12-14",
+   "type": "Payment",
+   "number": "PMT/26-27/449",
+   "party": "Sana Styles",
+   "amount": 83000,
+   "narration": "Against INF/26-27/0091, UPI"
+  },
+  {
+   "guid": "ssm-000571",
+   "alter_id": "1572",
+   "date": "2026-12-15",
+   "type": "Receipt",
+   "number": "RCT/26-27/197",
+   "party": "Haldi House Skincare",
+   "amount": 534540,
+   "narration": "Against SSM/26-27/0075, NEFT"
+  }
+ ],
+ "bills": [
+  {
+   "kind": "receivable",
+   "party": "Kesar Naturals Pvt Ltd",
+   "ref": "SSM/26-27/0014",
+   "date": "2026-11-19",
+   "due_date": "2026-12-19",
+   "pending": 720980,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Kesar Naturals Pvt Ltd",
+   "ref": "SSM/26-27/0015",
+   "date": "2026-12-07",
+   "due_date": "2027-01-06",
+   "pending": 266680,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "ref": "SSM/26-27/0023",
+   "date": "2026-11-01",
+   "due_date": "2026-12-16",
+   "pending": 1306260,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Bluefin Fintech Pvt Ltd",
+   "ref": "SSM/26-27/0024",
+   "date": "2026-12-07",
+   "due_date": "2027-01-21",
+   "pending": 1470280,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0031",
+   "date": "2026-08-03",
+   "due_date": "2026-09-02",
+   "pending": 181260,
+   "overdue_days": 104
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0032",
+   "date": "2026-08-27",
+   "due_date": "2026-09-26",
+   "pending": 121020,
+   "overdue_days": 80
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0033",
+   "date": "2026-09-16",
+   "due_date": "2026-10-16",
+   "pending": 398840,
+   "overdue_days": 60
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0035",
+   "date": "2026-10-25",
+   "due_date": "2026-11-24",
+   "pending": 336300,
+   "overdue_days": 21
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0036",
+   "date": "2026-11-09",
+   "due_date": "2026-12-09",
+   "pending": 345740,
+   "overdue_days": 6
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0037",
+   "date": "2026-11-23",
+   "due_date": "2026-12-23",
+   "pending": 208860,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Doodh Daily Foods LLP",
+   "ref": "SSM/26-27/0038",
+   "date": "2026-12-09",
+   "due_date": "2027-01-08",
+   "pending": 202960,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Monsoon Footwear Co",
+   "ref": "SSM/26-27/0047",
+   "date": "2026-11-15",
+   "due_date": "2026-12-30",
+   "pending": 383500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Monsoon Footwear Co",
+   "ref": "SSM/26-27/0048",
+   "date": "2026-12-08",
+   "due_date": "2027-01-22",
+   "pending": 954620,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Tiffin Theory Hospitality",
+   "ref": "SSM/26-27/0056",
+   "date": "2026-09-07",
+   "due_date": "2026-10-07",
+   "pending": 57740,
+   "overdue_days": 69
+  },
+  {
+   "kind": "receivable",
+   "party": "Tiffin Theory Hospitality",
+   "ref": "SSM/26-27/0057",
+   "date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "pending": 257240,
+   "overdue_days": 52
+  },
+  {
+   "kind": "receivable",
+   "party": "Tiffin Theory Hospitality",
+   "ref": "SSM/26-27/0058",
+   "date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "pending": 200600,
+   "overdue_days": 34
+  },
+  {
+   "kind": "receivable",
+   "party": "Tiffin Theory Hospitality",
+   "ref": "SSM/26-27/0059",
+   "date": "2026-11-04",
+   "due_date": "2026-12-04",
+   "pending": 130980,
+   "overdue_days": 11
+  },
+  {
+   "kind": "receivable",
+   "party": "Tiffin Theory Hospitality",
+   "ref": "SSM/26-27/0060",
+   "date": "2026-11-30",
+   "due_date": "2026-12-30",
+   "pending": 143960,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Pixelpine Games Studio",
+   "ref": "SSM/26-27/0066",
+   "date": "2026-11-22",
+   "due_date": "2027-01-21",
+   "pending": 1669700,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "Haldi House Skincare",
+   "ref": "SSM/26-27/0076",
+   "date": "2026-11-28",
+   "due_date": "2026-12-28",
+   "pending": 344560,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "UrbanRide EV Mobility",
+   "ref": "SSM/26-27/0081",
+   "date": "2026-10-06",
+   "due_date": "2026-11-20",
+   "pending": 1023060,
+   "overdue_days": 25
+  },
+  {
+   "kind": "receivable",
+   "party": "UrbanRide EV Mobility",
+   "ref": "SSM/26-27/0082",
+   "date": "2026-11-03",
+   "due_date": "2026-12-18",
+   "pending": 536900,
+   "overdue_days": 0
+  },
+  {
+   "kind": "receivable",
+   "party": "UrbanRide EV Mobility",
+   "ref": "SSM/26-27/0083",
+   "date": "2026-12-09",
+   "due_date": "2027-01-23",
+   "pending": 969960,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Kabir Codes",
+   "ref": "INF/26-27/0035",
+   "date": "2026-11-29",
+   "due_date": "2026-12-14",
+   "pending": 98000,
+   "overdue_days": 1
+  },
+  {
+   "kind": "payable",
+   "party": "Lola Loves Food",
+   "ref": "INF/26-27/0036",
+   "date": "2026-11-29",
+   "due_date": "2026-12-29",
+   "pending": 129500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Arjun On Wheels",
+   "ref": "INF/26-27/0038",
+   "date": "2026-12-11",
+   "due_date": "2026-12-26",
+   "pending": 41000,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Pixel Pandit",
+   "ref": "INF/26-27/0039",
+   "date": "2026-12-09",
+   "due_date": "2026-12-24",
+   "pending": 41000,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Meera Wanders",
+   "ref": "INF/26-27/0065",
+   "date": "2026-12-13",
+   "due_date": "2026-12-28",
+   "pending": 211500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Kabir Codes",
+   "ref": "INF/26-27/0066",
+   "date": "2026-12-13",
+   "due_date": "2026-12-28",
+   "pending": 199000,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Meera Wanders",
+   "ref": "INF/26-27/0092",
+   "date": "2026-12-13",
+   "due_date": "2026-12-28",
+   "pending": 52500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "The Chai Critic",
+   "ref": "INF/26-27/0147",
+   "date": "2026-11-14",
+   "due_date": "2026-11-29",
+   "pending": 19500,
+   "overdue_days": 16
+  },
+  {
+   "kind": "payable",
+   "party": "Tara Talks Money",
+   "ref": "INF/26-27/0150",
+   "date": "2026-12-04",
+   "due_date": "2027-01-03",
+   "pending": 60500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Lola Loves Food",
+   "ref": "INF/26-27/0166",
+   "date": "2026-11-27",
+   "due_date": "2026-12-27",
+   "pending": 966000,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Meera Wanders",
+   "ref": "INF/26-27/0194",
+   "date": "2026-11-08",
+   "due_date": "2026-11-23",
+   "pending": 187000,
+   "overdue_days": 22
+  },
+  {
+   "kind": "payable",
+   "party": "Kabir Codes",
+   "ref": "INF/26-27/0195",
+   "date": "2026-12-07",
+   "due_date": "2026-12-22",
+   "pending": 51000,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Nimmi Bakes",
+   "ref": "INF/26-27/0196",
+   "date": "2026-12-07",
+   "due_date": "2027-01-06",
+   "pending": 52500,
+   "overdue_days": 0
+  },
+  {
+   "kind": "payable",
+   "party": "Arjun On Wheels",
+   "ref": "INF/26-27/0197",
+   "date": "2026-12-04",
+   "due_date": "2026-12-19",
+   "pending": 50500,
+   "overdue_days": 0
+  }
+ ]
+}

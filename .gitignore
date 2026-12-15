@@ -1,0 +1,10 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+data/books.json
+data/*.tmp
+agent/tally_sync_state.json
+__pycache__/
+*.pyc
