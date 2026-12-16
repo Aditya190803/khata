@@ -11,9 +11,17 @@ Every client and influencer has its own page with open bills and a running state
 
 ![Overview](docs/overview-light.png)
 
-| Dark mode | Party page | Phone |
+## Screenshots
+
+Taken from the running app on the made-up sample data.
+
+| Clients | Influencers |
+|---|---|
+| ![Clients page](docs/clients-light.png) | ![Influencers page](docs/influencers-light.png) |
+
+| One client's statement | Dark mode | Phone |
 |---|---|---|
-| ![Dark](docs/overview-dark.png) | ![Party](docs/party-light.png) | ![Phone](docs/mobile.png) |
+| ![Client statement](docs/party-light.png) | ![Dark mode](docs/overview-dark.png) | ![Phone](docs/mobile.png) |
 
 > All names and figures in `data/sample.json` and the screenshots are made up.
 
