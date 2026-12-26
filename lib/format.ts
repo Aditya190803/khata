@@ -23,13 +23,13 @@ function trim(n: number, digits: number) {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function shortDate(isoDate: string | null | undefined): string {
-  if (!isoDate) return "—";
+  if (!isoDate) return "-";
   const [y, m, d] = isoDate.slice(0, 10).split("-").map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
 export function dayMonth(isoDate: string | null | undefined): string {
-  if (!isoDate) return "—";
+  if (!isoDate) return "-";
   const [, m, d] = isoDate.slice(0, 10).split("-").map(Number);
   return `${d} ${MONTHS[m - 1]}`;
 }

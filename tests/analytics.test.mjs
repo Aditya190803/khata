@@ -104,3 +104,20 @@ test("missing entries are reported", () => {
   const r = buildReport(books({ A: [DEBTORS] }, [voucher("2026-12-01", "Sales", { A: -1000 })], null, { A: -9000 }));
   assert.deepEqual(r.mismatched, ["A"]);
 });
+
+test("the due-date timeline puts every open bill in one slot and adds up to the bills", () => {
+  const r = buildReport(books({ A: [DEBTORS], Riya: [INFLUENCERS] }, [
+    voucher("2026-09-01", "Sales", { A: -100000 }),
+    voucher("2026-09-01", "Purchase", { Riya: 70000 }),
+  ], [
+    bill("receivable", "A", 60000, "2026-12-14"), bill("receivable", "A", 40000, "2026-12-15"),
+    bill("payable", "Riya", 50000, "2026-12-22"), bill("payable", "Riya", 20000, "2026-12-23"),
+  ]));
+  const at = Object.fromEntries(r.timeline.map((s) => [s.key, [s.receive, s.pay]]));
+  assert.deepEqual(at["late-30"], [60000, 0]);
+  assert.deepEqual(at.week, [40000, 50000]);
+  assert.deepEqual(at.month, [0, 20000]);
+  assert.equal(r.totals.dueThisWeekPay, 50000);
+  assert.equal(r.timeline.reduce((s, x) => s + x.receive, 0), 100000);
+  assert.equal(r.timeline.reduce((s, x) => s + x.pay, 0), 70000);
+});

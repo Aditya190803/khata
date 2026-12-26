@@ -6,7 +6,7 @@ import { compact, monthLabel, rupees } from "@/lib/format";
 
 const HEIGHT = 270;
 const PAD = { top: 12, right: 8, bottom: 26, left: 52 };
-const BAR = 20;
+const BAR = 16;
 
 function niceMax(v: number) {
   if (v <= 0) return 100000;
@@ -47,7 +47,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
 
   return (
     <div>
-      <div className="legend" style={{ marginBottom: 14 }}>
+      <div className="legend">
         <span>
           <i className="swatch" style={{ background: "var(--in)" }} /> Received from clients
         </span>
@@ -55,7 +55,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
           <i className="swatch" style={{ background: "var(--out)" }} /> Paid to influencers
         </span>
       </div>
-      <div className="chart chart-wrap" ref={ref} onMouseLeave={() => setHover(null)}>
+      <div className="chart" ref={ref} onMouseLeave={() => setHover(null)}>
         <svg
           width={width}
           height={HEIGHT}
@@ -70,7 +70,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
                 x2={width - PAD.right}
                 y1={y(t)}
                 y2={y(t)}
-                stroke={t === 0 ? "var(--axis)" : "var(--grid)"}
+                stroke={t === 0 ? "var(--ink-3)" : "var(--line)"}
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
@@ -109,7 +109,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
           <div
             className="tooltip"
             style={{
-              left: Math.min(Math.max(PAD.left + band * hover + band / 2, 110), width - 110),
+              left: Math.min(Math.max(PAD.left + band * hover + band / 2, 126), width - 126),
               top: y(Math.max(active.received, active.paid)),
             }}
           >
@@ -130,7 +130,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
               </span>
               <strong>{rupees(active.paid)}</strong>
             </div>
-            <div className="tooltip-row" style={{ marginTop: 6, paddingTop: 6, borderTop: "1px solid var(--hairline)" }}>
+            <div className="tooltip-row" style={{ marginTop: 6, paddingTop: 6, borderTop: "1px solid var(--line)" }}>
               <span>Invoiced to clients</span>
               <strong>{rupees(active.invoiced)}</strong>
             </div>

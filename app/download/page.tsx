@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { ArrowDownToLine } from "runeicons-react/icons/ArrowDownToLine";
 import { CopyText } from "@/components/CopyText";
 
-export const metadata: Metadata = { title: "Connect Tally · Khata" };
+export const metadata: Metadata = { title: "Connect Tally, Khata" };
 export const dynamic = "force-dynamic";
 
 const REPO = "https://github.com/Aditya190803/khata-tally-dashboard";
@@ -25,7 +26,6 @@ export default async function Download() {
     <>
       <div className="page-head">
         <div>
-          <p className="eyebrow">Khata Sync for Windows</p>
           <h1>Connect Tally to this dashboard</h1>
           <p className="sub">
             A small app for the PC where Tally runs. It sits by the clock, reads your books and sends them here. It never
@@ -34,7 +34,7 @@ export default async function Download() {
         </div>
         <div className="get">
           <a className="button" href={`${REPO}/releases/download/${VERSION}/KhataSync.exe`}>
-            Download for Windows
+            <ArrowDownToLine size={17} /> Download for Windows
           </a>
           <a className="faint" href={`${REPO}/releases/tag/${VERSION}`}>
             {VERSION}, release notes
@@ -42,8 +42,8 @@ export default async function Download() {
         </div>
       </div>
 
-      <section className="grid grid-main">
-        <div className="card">
+      <div className="split wide">
+        <section className="block">
           <h2>Set it up once</h2>
           <ol className="steps">
             <li>
@@ -73,12 +73,12 @@ export default async function Download() {
               </p>
             </li>
           </ol>
-        </div>
+        </section>
 
-        <div className="stack">
-          <div className="card">
+        <div>
+          <section className="block">
             <h2>What the tray icon tells you</h2>
-            <ul className="rows tray">
+            <ul className="tray">
               {states.map((s) => (
                 <li key={s.name}>
                   <span className={`tray-icon ${s.tone}`} aria-hidden>
@@ -91,16 +91,16 @@ export default async function Download() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="card">
+          </section>
+          <section className="block">
             <h2>After that</h2>
-            <p className="muted plain">
+            <p className="sub">
               It starts with Windows and looks for changes every 5 minutes while Tally is open. When the PC is off, the
               dashboard keeps showing the last figures it received.
             </p>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }
