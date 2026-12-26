@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+agent
+build
+dist
+docs
+tests
+data/*
+!data/sample.json
+.env*
+*.env
+*.ini
