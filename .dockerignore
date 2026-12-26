@@ -9,4 +9,5 @@ tests
 data/*
 !data/sample.json
 .env*
+*.env
 *.ini
