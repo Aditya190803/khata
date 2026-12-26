@@ -67,6 +67,16 @@ npm run build
 SYNC_TOKEN=some-long-secret DASHBOARD_PASSWORD=another-secret npm start
 ```
 
+Or with Docker. Put `SYNC_TOKEN=` and `DASHBOARD_PASSWORD=` lines in a file called `khata.env`:
+
+```bash
+docker build -t khata .
+docker run -d --name khata --restart unless-stopped --env-file khata.env -v khata-data:/data -p 3000:3000 khata
+```
+
+The books are one file in the `khata-data` volume, so the host must keep its disk. Hosts with a
+temporary disk, such as Vercel, won't work.
+
 ### Syncing from the Tally PC
 
 Download `KhataSync.exe` from the [releases page](https://github.com/Aditya190803/khata-tally-dashboard/releases) on
