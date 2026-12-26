@@ -27,7 +27,7 @@ export default async function Overview() {
             Money in from brands, and what&apos;s still owed both ways, straight from the books in TallyPrime.
           </p>
         </div>
-        {r.isSample && <span className="sample-note">Made-up sample data. Connect the Tally sync to see real figures.</span>}
+        {r.isSample && <Link href="/download" className="sample-note">Made-up sample data. Connect Tally to see real figures →</Link>}
       </div>
 
       {r.mismatched.length > 0 && (

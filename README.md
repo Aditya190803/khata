@@ -121,6 +121,11 @@ These are environment variables on the machine that runs the dashboard.
 
 `npm test` runs the tests. `npm run sample` regenerates the made-up sample data.
 
+## Download page
+
+`/download` on the dashboard links to the tray app's release, with setup steps and the address to
+paste into the app. After releasing a new app version, update `VERSION` in `app/download/page.tsx`.
+
 ## Status
 
 - The dashboard, sync endpoint and agent were tested end to end against the stand-in Tally server.
