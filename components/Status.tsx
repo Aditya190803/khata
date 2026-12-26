@@ -1,38 +1,29 @@
+import { Check } from "runeicons-react/icons/Check";
+import { Clock } from "runeicons-react/icons/Clock";
+import { ClockAlert } from "runeicons-react/icons/ClockAlert";
 import { days } from "@/lib/format";
-import { AlertIcon, CheckIcon, ClockIcon } from "./icons";
 
-/** Status always pairs its colour with an icon and words. */
-export function LateChip({ overdueDays, dueIn }: { overdueDays: number; dueIn?: number | null }) {
+/** Red is used for late money and nothing else, always with an icon and words. */
+export function DueStatus({ overdueDays, dueIn }: { overdueDays: number; dueIn?: number | null }) {
   if (overdueDays > 0)
     return (
-      <span className="chip critical">
-        <AlertIcon /> {days(overdueDays)} late
-      </span>
-    );
-  if (dueIn !== undefined && dueIn !== null && dueIn <= 7)
-    return (
-      <span className="chip warning">
-        <ClockIcon /> {dueIn === 0 ? "Due today" : `Due in ${days(dueIn)}`}
+      <span className="status late">
+        <ClockAlert size={15} /> {days(overdueDays)} late
       </span>
     );
   if (dueIn !== undefined && dueIn !== null)
     return (
-      <span className="chip neutral">
-        <ClockIcon /> Due in {days(dueIn)}
+      <span className={dueIn <= 7 ? "status soon" : "status"}>
+        <Clock size={15} /> {dueIn === 0 ? "Due today" : `Due in ${days(dueIn)}`}
       </span>
     );
-  return (
-    <span className="chip good">
-      <CheckIcon /> On time
-    </span>
-  );
+  return <span className="status">No due date</span>;
 }
 
-/** A plain "Late" or "Overdue" flag for totals, where no single day count applies. */
-export function FlagChip({ label, tone = "critical" }: { label: string; tone?: "critical" | "warning" }) {
+export function Settled({ advance = false }: { advance?: boolean }) {
   return (
-    <span className={`chip ${tone}`}>
-      {tone === "critical" ? <AlertIcon /> : <ClockIcon />} {label}
+    <span className="status">
+      <Check size={15} /> {advance ? "Paid in advance" : "Settled"}
     </span>
   );
 }

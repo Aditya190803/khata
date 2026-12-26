@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft } from "@/components/icons";
-import { LateChip } from "@/components/Status";
+import { ArrowLeft } from "runeicons-react/icons/ArrowLeft";
+import { DueStatus } from "@/components/Status";
 import { partyDetail } from "@/lib/analytics";
-import { rupees, shortDate } from "@/lib/format";
+import { days, rupees, shortDate } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -21,55 +21,56 @@ export default async function Party({ params }: { params: Promise<{ name: string
   return (
     <>
       <Link href={w.back} className="back">
-        <ChevronLeft /> {w.backLabel}
+        <ArrowLeft size={15} /> {w.backLabel}
       </Link>
       <div className="page-head">
         <div>
-          <p className="eyebrow">{isClient ? "Client" : "Influencer"}</p>
           <h1>{row.name}</h1>
+          <p className="sub">
+            {isClient ? "Client" : "Influencer"}, {report.fyLabel}
+          </p>
         </div>
       </div>
 
-      <section className="grid grid-kpi" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
-        <div className="card">
-          <p className="tile-label">{w.open}</p>
-          <p className="tile-value">{rupees(row.outstanding)}</p>
-          <p className="tile-foot">
+      <dl className="figures">
+        <div>
+          <dt>{w.open}</dt>
+          <dd>{rupees(row.outstanding)}</dd>
+          <dd className="note">
             {row.overdue > 0 ? (
-              <>
-                <LateChip overdueDays={row.oldestOverdueDays} /> {rupees(row.overdue)} late
-              </>
+              <span className="late">
+                {rupees(row.overdue)} late, oldest by {days(row.oldestOverdueDays)}
+              </span>
             ) : (
               "Nothing late"
             )}
-          </p>
+          </dd>
         </div>
-        <div className="card">
-          <p className="tile-label">{w.billed} this year</p>
-          <p className="tile-value">{rupees(row.billedFY)}</p>
-          <p className="tile-foot">{report.fyLabel}</p>
+        <div>
+          <dt>{w.billed} this year</dt>
+          <dd>{rupees(row.billedFY)}</dd>
         </div>
-        <div className="card">
-          <p className="tile-label">{w.settled} this year</p>
-          <p className="tile-value">{rupees(row.settledFY)}</p>
-          <p className="tile-foot">Last on {shortDate(row.lastSettled)}</p>
+        <div>
+          <dt>{w.settled} this year</dt>
+          <dd>{rupees(row.settledFY)}</dd>
+          <dd className="note">{row.lastSettled ? `Last on ${shortDate(row.lastSettled)}` : "Nothing yet"}</dd>
         </div>
-        <div className="card">
-          <p className="tile-label">Open bills</p>
-          <p className="tile-value">{bills.length}</p>
-          <p className="tile-foot">
-            {row.billsEstimated ? "Worked out, no bill-wise details in Tally" : row.unmatched !== 0 ? `${rupees(row.unmatched)} not linked to a bill in Tally` : "All linked to bills in Tally"}
-          </p>
+        <div>
+          <dt>Open bills</dt>
+          <dd>{bills.length}</dd>
+          <dd className="note">
+            {row.billsEstimated
+              ? "Worked out, no bill-wise details in Tally"
+              : row.unmatched !== 0
+                ? `${rupees(row.unmatched)} not linked to a bill in Tally`
+                : "All linked to bills in Tally"}
+          </dd>
         </div>
-      </section>
+      </dl>
 
-      <section className="card" style={{ marginTop: 16 }}>
-        <div className="card-head">
-          <div>
-            <h2>Open bills</h2>
-            <p>{isClient ? "Invoices not yet fully paid" : "Bills not yet fully paid"}</p>
-          </div>
-        </div>
+      <section className="block">
+        <h2>Open bills</h2>
+        <p className="sub">{isClient ? "Invoices not yet fully paid" : "Bills not yet fully paid"}</p>
         <div className="table-scroll">
           <table className="data">
             <thead>
@@ -88,9 +89,9 @@ export default async function Party({ params }: { params: Promise<{ name: string
                   <td className="muted">{shortDate(b.date)}</td>
                   <td className="muted">{shortDate(b.due_date)}</td>
                   <td>
-                    <LateChip overdueDays={b.overdueDays} dueIn={b.dueIn} />
+                    <DueStatus overdueDays={b.overdueDays} dueIn={b.dueIn} />
                   </td>
-                  <td className="r">{rupees(b.pending)}</td>
+                  <td className="r strong">{rupees(b.pending)}</td>
                 </tr>
               ))}
               {bills.length === 0 && (
@@ -105,13 +106,9 @@ export default async function Party({ params }: { params: Promise<{ name: string
         </div>
       </section>
 
-      <section className="card" style={{ marginTop: 16 }}>
-        <div className="card-head">
-          <div>
-            <h2>Statement</h2>
-            <p>Every entry from Tally, newest first</p>
-          </div>
-        </div>
+      <section className="block">
+        <h2>Statement</h2>
+        <p className="sub">Every entry from Tally, newest first</p>
         <div className="table-scroll">
           <table className="data">
             <thead>
@@ -131,7 +128,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
                   <td>
                     {l.type} <span className="mono faint">{l.number}</span>
                   </td>
-                  <td className="muted" style={{ whiteSpace: "normal", minWidth: 200 }}>
+                  <td className="muted wrap">
                     {l.narration}
                   </td>
                   <td className="r">{l.raises ? rupees(l.raises) : ""}</td>

@@ -1,267 +1,217 @@
 import Link from "next/link";
 import { CashFlowChart } from "@/components/CashFlowChart";
-import { ArrowDownLeft, ArrowUpRight } from "@/components/icons";
-import { SegmentedBar } from "@/components/SegmentedBar";
-import { FlagChip, LateChip } from "@/components/Status";
+import { DueTimeline } from "@/components/DueTimeline";
+import { DueStatus } from "@/components/Status";
 import { buildReport } from "@/lib/analytics";
 import { compact, dayMonth, rupees, shortDate, slug } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
+const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
+
 export default async function Overview() {
   const r = buildReport(await loadBooks());
   const t = r.totals;
-  const notDue = t.toReceive - t.overdueReceive;
-  const owing = r.clients.filter((c) => c.outstanding > 0.5).slice(0, 5);
+  const owing = r.clients.filter((c) => c.outstanding > 0.5).slice(0, 6);
   const payNext = r.openPayables.slice(0, 6);
   const lateClients = r.clients.filter((c) => c.overdue > 0).length;
+  const week = r.timeline.find((s) => s.key === "week")!;
 
   return (
     <>
-      <div className="page-head">
+      <header className="page-head">
         <div>
-          <p className="eyebrow">{r.fyLabel} · as of {shortDate(r.asOf)}</p>
           <h1>{r.company}</h1>
           <p className="sub">
-            Money in from brands, and what&apos;s still owed both ways, straight from the books in TallyPrime.
+            {r.fyLabel}, as of {shortDate(r.asOf)}
           </p>
         </div>
-        {r.isSample && <Link href="/download" className="sample-note">Made-up sample data. Connect Tally to see real figures →</Link>}
-      </div>
+        {r.isSample && (
+          <p className="sub">
+            These figures are made up. <Link href="/download">Connect Tally</Link> to see your own.
+          </p>
+        )}
+      </header>
 
       {r.mismatched.length > 0 && (
         <p className="notice" role="status">
           Entries from Tally don&apos;t add up to the closing balance for {r.mismatched.length}{" "}
           {r.mismatched.length === 1 ? "ledger" : "ledgers"} ({r.mismatched.slice(0, 3).join(", ")}
           {r.mismatched.length > 3 && " and others"}). Balances are Tally&apos;s own, but monthly and yearly totals may be
-          wrong. Run the sync agent with --check for details.
+          wrong. Choose Check totals in the Khata Sync app for details.
         </p>
       )}
 
-      <section className="grid grid-kpi" aria-label="Key figures">
-        <div className="card hero">
-          <p className="tile-label">Still to receive from clients</p>
-          <p className="tile-value">{compact(t.toReceive)}</p>
-          <p className="tile-foot">
+      <dl className="figures">
+        <div>
+          <dt>To receive from clients</dt>
+          <dd>{rupees(t.toReceive)}</dd>
+          <dd className="note">
             {t.overdueReceive > 0 ? (
               <>
-                <FlagChip label="Late" />
-                <span>
-                  {rupees(t.overdueReceive)} is past its due date, across {lateClients}{" "}
-                  {lateClients === 1 ? "client" : "clients"}
-                </span>
+                <span className="late">{rupees(t.overdueReceive)} late</span> from {lateClients}{" "}
+                {lateClients === 1 ? "client" : "clients"}
               </>
             ) : (
-              <span>Nothing is past its due date.</span>
+              "Nothing late"
             )}
-          </p>
-          <div className="hero-split">
-            <div>
-              <span className="muted">Not due yet</span>
-              <strong>{rupees(notDue)}</strong>
-            </div>
-            <div>
-              <span className="muted">Late</span>
-              <strong>{rupees(t.overdueReceive)}</strong>
-            </div>
-            <div>
-              <span className="muted">Open invoices</span>
-              <strong>{r.openReceivables.length}</strong>
-            </div>
-            {t.advancesFromClients > 0.5 && (
-              <div>
-                <span className="muted">Advances held</span>
-                <strong>{rupees(t.advancesFromClients)}</strong>
-              </div>
-            )}
-          </div>
+          </dd>
+          {t.advancesFromClients > 0.5 && <dd className="note">{rupees(t.advancesFromClients)} held in advance</dd>}
         </div>
+        <div>
+          <dt>To pay influencers</dt>
+          <dd>{rupees(t.toPay)}</dd>
+          <dd className="note">
+            {t.overduePay > 0 ? <span className="late">{rupees(t.overduePay)} late</span> : "Nothing late"}
+          </dd>
+          {t.advancesToInfluencers > 0.5 && <dd className="note">{rupees(t.advancesToInfluencers)} paid in advance</dd>}
+        </div>
+        <div>
+          <dt>Received this year</dt>
+          <dd>{rupees(t.receivedFY)}</dd>
+          <dd className="note">
+            {percent(t.receivedFY, t.invoicedFY)}% of {compact(t.invoicedFY)} invoiced
+          </dd>
+        </div>
+        <div>
+          <dt>{t.hasBank ? "In the bank" : "Paid to influencers this year"}</dt>
+          <dd>{rupees(t.hasBank ? t.bank : t.paidInfluencersFY)}</dd>
+          <dd className="note">
+            {compact(t.receivedThisMonth)} in, {compact(t.paidThisMonth)} to influencers this month
+          </dd>
+        </div>
+      </dl>
 
-        <div className="card">
-          <p className="tile-label">Received this year</p>
-          <p className="tile-value">{compact(t.receivedFY)}</p>
-          <p className="tile-foot">
-            {compact(t.receivedThisMonth)} so far this month · {t.invoicedFY ? Math.round((t.receivedFY / t.invoicedFY) * 100) : 0}% of{" "}
-            {compact(t.invoicedFY)} invoiced
-          </p>
-        </div>
-
-        <div className="card">
-          <p className="tile-label">Still to pay influencers</p>
-          <p className="tile-value">{compact(t.toPay)}</p>
-          <p className="tile-foot">
-            {t.overduePay > 0 ? (
-              <>
-                <FlagChip label="Overdue" /> {compact(t.overduePay)}
-              </>
-            ) : (
-              <>Nothing overdue</>
-            )}
-            {t.dueThisWeekPay > 0 && <> · {compact(t.dueThisWeekPay)} due in 7 days</>}
-            {t.advancesToInfluencers > 0.5 && <> · {compact(t.advancesToInfluencers)} paid in advance</>}
-          </p>
-        </div>
-
-        <div className="card">
-          <p className="tile-label">{t.hasBank ? "In the bank" : "Paid to influencers this year"}</p>
-          <p className="tile-value">{compact(t.hasBank ? t.bank : t.paidInfluencersFY)}</p>
-          <p className="tile-foot">
-            {t.hasBank
-              ? `${compact(t.paidInfluencersFY)} paid to influencers this year`
-              : `${compact(t.paidThisMonth)} this month`}
-          </p>
-        </div>
+      <section className="block">
+        <h2>When money is due</h2>
+        <p className="sub">
+          Over the next 7 days, {rupees(week.receive)} is due from clients and {rupees(week.pay)} to influencers.
+        </p>
+        <DueTimeline slots={r.timeline} />
       </section>
 
-      <section className="grid grid-main">
-        <div className="card">
-          <div className="card-head">
-            <div>
-              <h2>Money in and out, by month</h2>
-              <p>Payments from clients against payments to influencers, {r.fyLabel}</p>
-            </div>
+      <div className="split even">
+        <section className="block">
+          <div className="block-head">
+            <h2>Clients who owe the most</h2>
+            <Link href="/clients">All clients</Link>
           </div>
-          <CashFlowChart months={r.months} year={r.fyLabel} />
-          <div className="hero-split" style={{ marginTop: 18 }}>
-            <div>
-              <span className="muted">Received this year</span>
-              <strong>{rupees(t.receivedFY)}</strong>
-            </div>
-            <div>
-              <span className="muted">Paid to influencers</span>
-              <strong>{rupees(t.paidInfluencersFY)}</strong>
-            </div>
-            <div>
-              <span className="muted">Left after influencer payouts</span>
-              <strong>{rupees(t.receivedFY - t.paidInfluencersFY)}</strong>
-            </div>
-            <div>
-              <span className="muted">Influencer bills as share of invoices</span>
-              <strong>{t.invoicedFY ? Math.round((t.influencerBilledFY / t.invoicedFY) * 100) : 0}%</strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="stack">
-          <div className="card">
-            <div className="card-head">
-              <div>
-                <h2>How late client money is</h2>
-                <p>{compact(t.toReceive)} across {r.openReceivables.length} open invoices</p>
-              </div>
-            </div>
-            <SegmentedBar buckets={r.ageing} label="Client invoices still open, by how late they are" />
-          </div>
-          <div className="card">
-            <div className="card-head">
-              <div>
-                <h2>When influencer bills fall due</h2>
-                <p>{compact(t.toPay)} across {r.openPayables.length} open bills</p>
-              </div>
-            </div>
-            <SegmentedBar buckets={r.schedule} label="Influencer bills still open, by due date" />
-          </div>
-        </div>
-      </section>
-
-      <section className="grid grid-halves">
-        <div className="card">
-          <div className="card-head">
-            <div>
-              <h2>Clients who owe the most</h2>
-              <p>Sorted by what&apos;s still open</p>
-            </div>
-            <Link href="/clients" className="muted">
-              All clients →
-            </Link>
-          </div>
-          <ul className="rows">
-            {owing.map((c) => (
-              <li key={c.name}>
-                <Link href={`/party/${slug(c.name)}`} className="row-link">
-                  <span className="row-title">{c.name}</span>
-                  <span className="row-amount">{rupees(c.outstanding)}</span>
-                  <span className="row-meta">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Oldest bill</th>
+                <th className="r">Owed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {owing.map((c) => (
+                <tr key={c.name}>
+                  <td className="name">
+                    <Link href={`/party/${slug(c.name)}`}>{c.name}</Link>
+                  </td>
+                  <td>
                     {c.overdue > 0 ? (
-                      <>
-                        <LateChip overdueDays={c.oldestOverdueDays} />
-                        {rupees(c.overdue)} late
-                      </>
+                      <DueStatus overdueDays={c.oldestOverdueDays} />
                     ) : (
-                      <>Nothing late · next due {dayMonth(c.nextDue)}</>
+                      <span className="status">{c.nextDue ? `Due ${dayMonth(c.nextDue)}` : "No open bill"}</span>
                     )}
-                  </span>
-                  <span className="row-meta" style={{ justifyContent: "flex-end" }}>
-                    last paid {dayMonth(c.lastSettled)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  </td>
+                  <td className="r strong">{rupees(c.outstanding)}</td>
+                </tr>
+              ))}
+              {owing.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="empty">
+                    No client owes you anything.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </section>
 
-        <div className="card">
-          <div className="card-head">
-            <div>
-              <h2>Influencers to pay next</h2>
-              <p>Open bills, soonest due first</p>
-            </div>
-            <Link href="/influencers" className="muted">
-              All influencers →
-            </Link>
+        <section className="block">
+          <div className="block-head">
+            <h2>Influencers to pay next</h2>
+            <Link href="/influencers">All influencers</Link>
           </div>
-          <ul className="rows">
-            {payNext.map((b) => (
-              <li key={`${b.party}-${b.ref}`}>
-                <Link href={`/party/${slug(b.party)}`} className="row-link">
-                  <span className="row-title">{b.party}</span>
-                  <span className="row-amount">{rupees(b.pending)}</span>
-                  <span className="row-meta">
-                    <LateChip overdueDays={b.overdueDays} dueIn={b.dueIn} />
-                    <span className="mono faint">{b.ref}</span>
-                  </span>
-                  <span className="row-meta" style={{ justifyContent: "flex-end" }}>
-                    due {dayMonth(b.due_date)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {payNext.length === 0 && <li className="empty">No open influencer bills.</li>}
-          </ul>
-        </div>
-      </section>
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Influencer</th>
+                <th>Bill due</th>
+                <th className="r">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {payNext.map((b, i) => (
+                <tr key={`${b.party}-${b.ref}-${i}`}>
+                  <td className="name">
+                    <Link href={`/party/${slug(b.party)}`}>{b.party}</Link>
+                  </td>
+                  <td>
+                    <DueStatus overdueDays={b.overdueDays} dueIn={b.dueIn} />
+                  </td>
+                  <td className="r strong">{rupees(b.pending)}</td>
+                </tr>
+              ))}
+              {payNext.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="empty">
+                    No open influencer bills.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </section>
+      </div>
 
-      <section className="card" style={{ marginTop: 16 }}>
-        <div className="card-head">
-          <div>
-            <h2>Latest payments</h2>
-            <p>Receipts from clients and payments to influencers</p>
-          </div>
-        </div>
-        <ul className="rows">
-          {r.activity.map((a, i) => (
-            <li key={`${a.number}-${i}`} className="activity-row">
-              <span className="muted num">{dayMonth(a.date)}</span>
-              <span className="dir" aria-label={a.direction === "in" ? "Money in" : "Money out"}>
-                {a.direction === "in" ? <ArrowDownLeft /> : <ArrowUpRight />}
-              </span>
-              <span style={{ minWidth: 0 }}>
-                <Link href={`/party/${slug(a.party)}`} style={{ fontWeight: 500 }}>
-                  {a.party}
-                </Link>
-                <span className="faint" style={{ marginLeft: 8, fontSize: 12.5 }}>
-                  {a.direction === "in" ? "paid you" : "was paid"} · <span className="mono">{a.number}</span>
-                </span>
-              </span>
-              <span className="row-amount">
-                {a.direction === "in" ? "+" : "−"}
-                {rupees(a.amount).replace("−", "")}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="split wide">
+        <section className="block">
+          <h2>Money in and out by month</h2>
+          <CashFlowChart months={r.months} year={r.fyLabel} />
+          <p className="sub after">
+            After paying influencers, {rupees(t.receivedFY - t.paidInfluencersFY)} is left from this year&apos;s receipts.
+            Influencer bills come to {percent(t.influencerBilledFY, t.invoicedFY)}% of what you invoiced.
+          </p>
+        </section>
+
+        <section className="block">
+          <h2>Latest payments</h2>
+          <table className="data">
+            <thead className="sr">
+              <tr>
+                <th>Date</th>
+                <th>Party</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.activity.slice(0, 9).map((a, i) => (
+                <tr key={`${a.number}-${i}`}>
+                  <td className="date">{dayMonth(a.date)}</td>
+                  <td className="name">
+                    <Link href={`/party/${slug(a.party)}`}>{a.party}</Link>
+                  </td>
+                  <td className="r">
+                    <span aria-hidden>{a.direction === "in" ? "+" : "\u2212"}</span>
+                    {rupees(a.amount)}
+                    <span className="sr">{a.direction === "in" ? " received" : " paid out"}</span>
+                  </td>
+                </tr>
+              ))}
+              {r.activity.length === 0 && (
+                <tr>
+                  <td className="empty">No payments this year yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </section>
+      </div>
 
       {r.estimatedParties > 0 && (
         <p className="footnote">

@@ -1,6 +1,6 @@
 import { PartyTable } from "@/components/PartyTable";
 import { buildReport } from "@/lib/analytics";
-import { compact, rupees } from "@/lib/format";
+import { rupees } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -12,11 +12,9 @@ export default async function Influencers() {
     <>
       <div className="page-head">
         <div>
-          <p className="eyebrow">Influencers · {r.fyLabel}</p>
-          <h1>{compact(t.toPay)} still to pay</h1>
+          <h1>Influencers</h1>
           <p className="sub">
-            {t.overduePay > 0 ? `${rupees(t.overduePay)} is overdue and ` : ""}
-            {rupees(t.dueThisWeekPay)} falls due in the next 7 days. {rupees(t.paidInfluencersFY)} paid out this year.
+            {rupees(t.toPay)} to pay, {rupees(t.overduePay)} of it late. {rupees(t.dueThisWeekPay)} falls due in the next 7 days. {rupees(t.paidInfluencersFY)} paid out this year.
           </p>
         </div>
       </div>

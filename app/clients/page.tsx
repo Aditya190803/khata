@@ -1,6 +1,6 @@
 import { PartyTable } from "@/components/PartyTable";
 import { buildReport } from "@/lib/analytics";
-import { compact, rupees } from "@/lib/format";
+import { rupees } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,9 @@ export default async function Clients() {
     <>
       <div className="page-head">
         <div>
-          <p className="eyebrow">Clients · {r.fyLabel}</p>
-          <h1>{compact(t.toReceive)} still to receive</h1>
+          <h1>Clients</h1>
           <p className="sub">
-            {rupees(t.overdueReceive)} of it is late. {rupees(t.receivedFY)} has come in this year against{" "}
+            {rupees(t.toReceive)} to receive, {rupees(t.overdueReceive)} of it late. {rupees(t.receivedFY)} has come in this year against{" "}
             {rupees(t.invoicedFY)} invoiced.
           </p>
         </div>

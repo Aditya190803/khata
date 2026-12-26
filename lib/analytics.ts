@@ -23,7 +23,16 @@ export type PartyRow = {
   unmatched: number;
 };
 
-export type Bucket = { key: string; label: string; amount: number; count: number; tone: number };
+/** What falls due in one stretch of time, in both directions. */
+export type DueSlot = {
+  key: string;
+  label: string;
+  late: boolean;
+  receive: number;
+  receiveCount: number;
+  pay: number;
+  payCount: number;
+};
 
 export type MonthPoint = { key: string; received: number; paid: number; invoiced: number };
 
@@ -49,7 +58,7 @@ export function fyStartFor(asOf: string): string {
 
 export function fyLabel(fyStart: string): string {
   const y = Number(fyStart.slice(0, 4));
-  return `FY ${y}–${String(y + 1).slice(2)}`;
+  return `FY ${y}-${String(y + 1).slice(2)}`;
 }
 
 /** The nearest group that means something to us decides, so subgroups follow their parent. */
@@ -248,20 +257,18 @@ export function buildReport(books: Books) {
   }
   activity.sort((a, b) => b.date.localeCompare(a.date) || b.amount - a.amount);
 
-  // Receivables by how overdue they are.
-  const ageing: Bucket[] = [
-    { key: "current", label: "Not due yet", amount: 0, count: 0, tone: 0 },
-    { key: "1-30", label: "1–30 days late", amount: 0, count: 0, tone: 1 },
-    { key: "31-60", label: "31–60 days late", amount: 0, count: 0, tone: 2 },
-    { key: "61-90", label: "61–90 days late", amount: 0, count: 0, tone: 3 },
-    { key: "90+", label: "Over 90 days late", amount: 0, count: 0, tone: 4 },
-  ];
-  // Influencer payables by when they fall due.
-  const schedule: Bucket[] = [
-    { key: "overdue", label: "Overdue", amount: 0, count: 0, tone: 4 },
-    { key: "week", label: "Due in 7 days", amount: 0, count: 0, tone: 2 },
-    { key: "month", label: "Due in 8–30 days", amount: 0, count: 0, tone: 1 },
-    { key: "later", label: "Later", amount: 0, count: 0, tone: 0 },
+  // Every open bill on one time line, from longest late to furthest away.
+  const slot = (key: string, label: string, late: boolean): DueSlot => ({
+    key, label, late, receive: 0, receiveCount: 0, pay: 0, payCount: 0,
+  });
+  const timeline = [
+    slot("late-60+", "60+ days", true),
+    slot("late-60", "31-60 days", true),
+    slot("late-30", "1-30 days", true),
+    slot("week", "7 days", false),
+    slot("month", "8-30 days", false),
+    slot("two-months", "31-60 days", false),
+    slot("later", "Later", false),
   ];
   const openReceivables: (Bill & { overdueDays: number; dueIn: number | null })[] = [];
   const openPayables: (Bill & { overdueDays: number; dueIn: number | null })[] = [];
@@ -269,15 +276,15 @@ export function buildReport(books: Books) {
     for (const b of billsByParty.get(ledger.name) ?? []) {
       const late = overdueDays(b);
       const dueIn = b.due_date ? daysBetween(asOf, b.due_date) : null;
+      const at =
+        late > 60 ? 0 : late > 30 ? 1 : late > 0 ? 2 : dueIn === null || dueIn > 60 ? 6 : dueIn <= 7 ? 3 : dueIn <= 30 ? 4 : 5;
       if (kind === "client") {
-        const bucket = late === 0 ? 0 : late <= 30 ? 1 : late <= 60 ? 2 : late <= 90 ? 3 : 4;
-        ageing[bucket].amount += b.pending;
-        ageing[bucket].count += 1;
+        timeline[at].receive += b.pending;
+        timeline[at].receiveCount += 1;
         openReceivables.push({ ...b, overdueDays: late, dueIn });
       } else {
-        const bucket = late > 0 ? 0 : dueIn === null || dueIn > 30 ? 3 : dueIn <= 7 ? 1 : 2;
-        schedule[bucket].amount += b.pending;
-        schedule[bucket].count += 1;
+        timeline[at].pay += b.pending;
+        timeline[at].payCount += 1;
         openPayables.push({ ...b, overdueDays: late, dueIn });
       }
     }
@@ -312,7 +319,7 @@ export function buildReport(books: Books) {
       toPay: owing(influencers),
       advancesToInfluencers: advance(influencers),
       overduePay: sum(influencers, "overdue"),
-      dueThisWeekPay: schedule[1].amount,
+      dueThisWeekPay: timeline[3].pay,
       paidInfluencersFY: sum(influencers, "settledFY"),
       influencerBilledFY: sum(influencers, "billedFY"),
       paidThisMonth,
@@ -320,8 +327,7 @@ export function buildReport(books: Books) {
       hasBank: bankLedgers.length > 0,
     },
     months,
-    ageing,
-    schedule,
+    timeline,
     clients,
     influencers,
     openReceivables,

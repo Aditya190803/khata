@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { ArrowDown } from "runeicons-react/icons/ArrowDown";
+import { ArrowUp } from "runeicons-react/icons/ArrowUp";
+import { Search } from "runeicons-react/icons/Search";
 import type { PartyRow } from "@/lib/analytics";
 import { compact, rupees, shortDate, slug } from "@/lib/format";
-import { CheckIcon, SortIcon } from "./icons";
-import { LateChip } from "./Status";
+import { DueStatus, Settled } from "./Status";
 
 type Key = "name" | "billedFY" | "settledFY" | "outstanding" | "overdue" | "lastSettled";
 type Filter = "all" | "open" | "late";
@@ -40,35 +42,37 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
     });
   }, [rows, query, filter, sort]);
 
-  const maxOpen = Math.max(...rows.map((r) => r.outstanding), 1);
   const total = (k: Key) => shown.reduce((s, r) => s + (r[k] as number), 0);
 
-  const head = (key: Key, label: string, right = true) => {
+  const head = (key: Key, label: string, className = "r") => {
     const on = sort.key === key;
     return (
-      <th className={right ? "r" : undefined} aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
+      <th className={className} aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
         <button
           onClick={() =>
             setSort(on ? { key, dir: sort.dir === "asc" ? "desc" : "asc" } : { key, dir: key === "name" ? "asc" : "desc" })
           }
         >
-          {label} <SortIcon dir={on ? sort.dir : null} />
+          {label}
+          {on && (sort.dir === "asc" ? <ArrowUp size={13} /> : <ArrowDown size={13} />)}
         </button>
       </th>
     );
   };
 
   return (
-    <div className="card">
+    <section>
       <div className="toolbar">
-        <input
-          className="search"
-          type="search"
-          placeholder={`Search ${kind === "client" ? "clients" : "influencers"}`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search"
-        />
+        <label className="search">
+          <Search size={16} />
+          <span className="sr">Search by name</span>
+          <input
+            type="search"
+            placeholder={`Search ${kind === "client" ? "clients" : "influencers"}`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
         <div className="seg-control" role="group" aria-label="Show">
           {(
             [
@@ -87,12 +91,13 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
         <table className="data">
           <thead>
             <tr>
-              {head("name", words.who, false)}
-              {head("billedFY", `${words.billed} (FY)`)}
-              {head("settledFY", `${words.settled} (FY)`)}
+              {head("name", words.who, "")}
+              {head("billedFY", `${words.billed} (FY)`, "r optional")}
+              {head("settledFY", `${words.settled} (FY)`, "r optional")}
               {head("outstanding", words.open)}
-              {head("overdue", "Status", false)}
-              {head("lastSettled", words.last)}
+              {head("overdue", "Late", "r optional")}
+              <th>Oldest open bill</th>
+              {head("lastSettled", words.last, "r optional")}
             </tr>
           </thead>
           <tbody>
@@ -100,54 +105,34 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
               const dueIn = r.nextDue ? Math.round((Date.parse(r.nextDue) - Date.parse(asOf)) / DAY) : null;
               return (
                 <tr key={r.name} className="clickable" onClick={() => router.push(`/party/${slug(r.name)}`)}>
-                  <td>
-                    <div className="party-cell">
-                      <Link href={`/party/${slug(r.name)}`} onClick={(e) => e.stopPropagation()}>
-                        {r.name}
-                      </Link>
-                      <span className="faint" style={{ fontSize: 12 }}>
-                        {r.openBills} open {r.openBills === 1 ? "bill" : "bills"}
-                        {r.unmatched !== 0 && ` · ${compact(r.unmatched)} not linked to a bill`}
-                      </span>
-                    </div>
+                  <td className="name">
+                    <Link href={`/party/${slug(r.name)}`} onClick={(e) => e.stopPropagation()}>
+                      {r.name}
+                    </Link>
+                    <span className="under">
+                      {r.openBills} open {r.openBills === 1 ? "bill" : "bills"}
+                      {r.unmatched !== 0 && `, ${compact(r.unmatched)} not linked to a bill`}
+                    </span>
                   </td>
-                  <td className="r">{rupees(r.billedFY)}</td>
-                  <td className="r">{rupees(r.settledFY)}</td>
-                  <td className="r">
-                    <strong style={{ fontWeight: 600 }}>{rupees(r.outstanding)}</strong>
-                    <div className="inline-bar" aria-hidden>
-                      <span
-                        style={{
-                          width: `${Math.max(0, (r.outstanding / maxOpen) * 100)}%`,
-                          background: kind === "client" ? "var(--in)" : "var(--out)",
-                        }}
-                      />
-                    </div>
-                  </td>
+                  <td className="r optional">{rupees(r.billedFY)}</td>
+                  <td className="r optional">{rupees(r.settledFY)}</td>
+                  <td className="r strong">{rupees(r.outstanding)}</td>
+                  <td className={r.overdue > 0 ? "r optional late" : "r optional muted"}>{r.overdue > 0 ? rupees(r.overdue) : "-"}</td>
                   <td>
-                    {r.outstanding < -0.5 ? (
-                      <span className="chip">In advance</span>
-                    ) : r.outstanding <= 0.5 ? (
-                      <span className="chip good">
-                        <CheckIcon /> Settled
-                      </span>
-                    ) : r.overdue > 0 ? (
-                      <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-                        <LateChip overdueDays={r.oldestOverdueDays} />
-                        <span className="muted num">{compact(r.overdue)} late</span>
-                      </span>
+                    {r.outstanding <= 0.5 ? (
+                      <Settled advance={r.outstanding < -0.5} />
                     ) : (
-                      <LateChip overdueDays={0} dueIn={dueIn} />
+                      <DueStatus overdueDays={r.overdue > 0 ? r.oldestOverdueDays : 0} dueIn={dueIn} />
                     )}
                   </td>
-                  <td className="r muted">{shortDate(r.lastSettled)}</td>
+                  <td className="r optional muted">{shortDate(r.lastSettled)}</td>
                 </tr>
               );
             })}
             {shown.length === 0 && (
               <tr>
-                <td colSpan={6} className="empty">
-                  Nothing matches.
+                <td colSpan={7} className="empty">
+                  No one matches. Try All, or a different name.
                 </td>
               </tr>
             )}
@@ -156,16 +141,17 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
             <tfoot>
               <tr>
                 <td>{shown.length} shown</td>
-                <td className="r">{rupees(total("billedFY"))}</td>
-                <td className="r">{rupees(total("settledFY"))}</td>
+                <td className="r optional">{rupees(total("billedFY"))}</td>
+                <td className="r optional">{rupees(total("settledFY"))}</td>
                 <td className="r">{rupees(total("outstanding"))}</td>
-                <td className="num">{total("overdue") > 0 ? `${rupees(total("overdue"))} late` : ""}</td>
+                <td className="r optional">{rupees(total("overdue"))}</td>
                 <td />
+                <td className="optional" />
               </tr>
             </tfoot>
           )}
         </table>
       </div>
-    </div>
+    </section>
   );
 }
