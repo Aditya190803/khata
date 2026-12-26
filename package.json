@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "sample": "node scripts/make-sample.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/analytics.test.mjs && python tests/test_agent.py"
   },
   "dependencies": {
     "geist": "^1.5.0",

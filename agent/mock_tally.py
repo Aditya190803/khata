@@ -1,7 +1,7 @@
 """A stand-in for TallyPrime's XML port, for trying the sync without Tally.
 
 Serves data/sample.json in the XML shapes tally_sync.py asks for:
-ledger and voucher collections, and the Bills Receivable / Bills Payable reports.
+company, group, ledger, voucher type and voucher collections, and the Bills Receivable / Bills Payable reports.
 
     python agent/mock_tally.py            # listens on http://localhost:9000
     TALLY_COMPANY="Saffron Street Media LLP" SYNC_URL=http://localhost:3000/api/tally/sync \\
@@ -30,13 +30,49 @@ def tally_report_date(iso: str) -> str:
     return d.strftime("%-d-%b-%Y") if sys.platform != "win32" else d.strftime("%#d-%b-%Y")
 
 
-def ledgers_xml() -> str:
-    rows = "".join(
-        f'<LEDGER NAME="{escape(l["name"], {chr(34): "&quot;"})}"><PARENT>{escape(l["group"])}</PARENT>'
-        f'<CLOSINGBALANCE>{l["closing_balance"]:.2f}</CLOSINGBALANCE></LEDGER>'
-        for l in BOOKS["ledgers"]
-    )
-    return f"<ENVELOPE><HEADER><STATUS>1</STATUS></HEADER><BODY><DATA><COLLECTION>{rows}</COLLECTION></DATA></BODY></ENVELOPE>"
+def collection(rows) -> str:
+    return f"<ENVELOPE><HEADER><STATUS>1</STATUS></HEADER><BODY><DATA><COLLECTION>{''.join(rows)}</COLLECTION></DATA></BODY></ENVELOPE>"
+
+
+def attr(value: str) -> str:
+    return escape(value, {'"': "&quot;"})
+
+
+def company_xml() -> str:
+    return collection([f'<COMPANY NAME="{attr(BOOKS["company"])}"><ALTMSTID>1</ALTMSTID><ALTVCHID>1</ALTVCHID></COMPANY>'])
+
+
+def groups_xml() -> str:
+    parents = {}
+    for led in BOOKS["ledgers"]:
+        for group, parent in zip(led["groups"], led["groups"][1:] + ["Primary"]):
+            parents[group] = parent
+    return collection(f'<GROUP NAME="{attr(g)}"><PARENT>{escape(p)}</PARENT></GROUP>' for g, p in parents.items())
+
+
+def voucher_types_xml() -> str:
+    types = {v["type"]: v["base_type"] for v in BOOKS["vouchers"]}
+    return collection(f'<VOUCHERTYPE NAME="{attr(t)}"><PARENT>{escape(b)}</PARENT></VOUCHERTYPE>' for t, b in types.items())
+
+
+def ledgers_xml(start: str, end: str) -> str:
+    """Balances as at the start and end of the asked-for period, as Tally gives them."""
+    before, during = {}, {}
+    for v in BOOKS["vouchers"]:
+        d = v["date"].replace("-", "")
+        for e in v["entries"]:
+            if d <= end:
+                bucket = before if d < start else during
+                bucket[e["ledger"]] = bucket.get(e["ledger"], 0) + e["amount"]
+    rows = []
+    for led in BOOKS["ledgers"]:
+        opening = led["opening_balance"] + before.get(led["name"], 0)
+        rows.append(
+            f'<LEDGER NAME="{attr(led["name"])}"><PARENT>{escape(led["groups"][0])}</PARENT>'
+            f'<OPENINGBALANCE>{opening:.2f}</OPENINGBALANCE>'
+            f'<CLOSINGBALANCE>{opening + during.get(led["name"], 0):.2f}</CLOSINGBALANCE></LEDGER>'
+        )
+    return collection(rows)
 
 
 def vouchers_xml(start: str, end: str) -> str:
@@ -44,13 +80,18 @@ def vouchers_xml(start: str, end: str) -> str:
     for v in BOOKS["vouchers"]:
         d = v["date"].replace("-", "")
         if start <= d <= end:
-            rows.append(
-                f'<VOUCHER><DATE>{d}</DATE><GUID>{v["guid"]}</GUID><ALTERID>{v["alter_id"]}</ALTERID>'
-                f'<VOUCHERTYPENAME>{escape(v["type"])}</VOUCHERTYPENAME><VOUCHERNUMBER>{escape(v["number"])}</VOUCHERNUMBER>'
-                f'<PARTYLEDGERNAME>{escape(v["party"])}</PARTYLEDGERNAME><AMOUNT>{v["amount"]:.2f}</AMOUNT>'
-                f'<NARRATION>{escape(v.get("narration", ""))}</NARRATION></VOUCHER>'
+            lines = "".join(
+                f'<ALLLEDGERENTRIES.LIST><LEDGERNAME>{escape(e["ledger"])}</LEDGERNAME>'
+                f'<AMOUNT>{e["amount"]:.2f}</AMOUNT></ALLLEDGERENTRIES.LIST>'
+                for e in v["entries"]
             )
-    return f"<ENVELOPE><HEADER><STATUS>1</STATUS></HEADER><BODY><DATA><COLLECTION>{''.join(rows)}</COLLECTION></DATA></BODY></ENVELOPE>"
+            rows.append(
+                f'<VOUCHER><DATE>{d}</DATE><GUID>{v["guid"]}</GUID>'
+                f'<VOUCHERTYPENAME>{escape(v["type"])}</VOUCHERTYPENAME><VOUCHERNUMBER>{escape(v["number"])}</VOUCHERNUMBER>'
+                f'<ISCANCELLED>No</ISCANCELLED><ISOPTIONAL>No</ISOPTIONAL>'
+                f'<NARRATION>{escape(v.get("narration", ""))}</NARRATION>{lines}</VOUCHER>'
+            )
+    return collection(rows)
 
 
 def bills_xml(kind: str) -> str:
@@ -63,7 +104,6 @@ def bills_xml(kind: str) -> str:
             f"<BILLFIXED><BILLDATE>{tally_report_date(b['date'])}</BILLDATE><BILLREF>{escape(b['ref'])}</BILLREF>"
             f"<BILLPARTY>{escape(b['party'])}</BILLPARTY></BILLFIXED>"
             f"<BILLCL>{sign * b['pending']:.2f}</BILLCL><BILLDUE>{tally_report_date(b['due_date'])}</BILLDUE>"
-            f"<BILLOVERDUE>{b.get('overdue_days', 0)}</BILLOVERDUE>"
         )
     return f"<ENVELOPE>{''.join(parts)}</ENVELOPE>"
 
@@ -78,8 +118,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8")
         request_id = between(body, "ID")
-        if request_id == "SyncLedgers":
-            out = ledgers_xml()
+        if request_id == "SyncCompany":
+            out = company_xml()
+        elif request_id == "SyncGroups":
+            out = groups_xml()
+        elif request_id == "SyncVoucherTypes":
+            out = voucher_types_xml()
+        elif request_id == "SyncLedgers":
+            out = ledgers_xml(between(body, "SVFROMDATE"), between(body, "SVTODATE"))
         elif request_id == "SyncVouchers":
             out = vouchers_xml(between(body, "SVFROMDATE"), between(body, "SVTODATE"))
         elif request_id == "Bills Receivable":

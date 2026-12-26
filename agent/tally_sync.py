@@ -2,22 +2,29 @@
 
 Runs on the PC (or LAN) where TallyPrime is open, pulls ledgers and vouchers
 over Tally's XML port, and pushes them as JSON to your own HTTPS endpoint.
+Every push is a complete snapshot of the period, so edits, deletions and
+back-dated entries of any age come through, and a lost server refills itself.
 Only outbound calls are made, so nothing on the office network is exposed.
 
-Standard library only (Python 3.9+). Configure with environment variables:
+Standard library only (Python 3.9+). Settings live in khata.ini next to this file
+(see khata.example.ini). The names there are the ones
+below in lower case. An environment variable of the same name wins over the file:
 
     TALLY_URL       Tally's HTTP port         default http://localhost:9000
     TALLY_COMPANY   company name as in Tally  required
     SYNC_URL        your API endpoint         required, e.g. https://api.example.com/tally/sync
     SYNC_TOKEN      bearer token for your API required
     SYNC_EVERY      seconds between runs      default 300
-    SYNC_DAYS_BACK  first run: days to fetch  default: back to 1 April (start of the financial year)
-    STATE_FILE      where last sync is kept   default tally_sync_state.json
+    SYNC_FROM       first date to send        default 1 April, the start of the financial year (YYYY-MM-DD)
 
 In TallyPrime, turn the HTTP server on (act as Server or Both, port 9000) and
-keep the company loaded. Run:  python tally_sync.py   (or --once for one run)
+keep the company loaded. Run:  python tally_sync.py
+
+    --check   read Tally and print totals to compare with Tally's own reports; sends nothing
+    --once    sync one time and stop
 """
 
+import configparser
 import json
 import os
 import re
@@ -25,16 +32,44 @@ import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from xml.sax.saxutils import escape
 
-TALLY_URL = os.environ.get("TALLY_URL", "http://localhost:9000")
-COMPANY = os.environ.get("TALLY_COMPANY", "")
-SYNC_URL = os.environ.get("SYNC_URL", "")
-SYNC_TOKEN = os.environ.get("SYNC_TOKEN", "")
-SYNC_EVERY = int(os.environ.get("SYNC_EVERY", "300"))
-DAYS_BACK = os.environ.get("SYNC_DAYS_BACK")  # None = from the start of the financial year
-STATE_FILE = os.environ.get("STATE_FILE", "tally_sync_state.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_FILE = os.path.join(HERE, "khata.ini")
+LOG_FILE = os.path.join(HERE, "khata.log")
+
+
+def read_config(path: str) -> dict:
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.read(path, encoding="utf-8-sig")  # Notepad and PowerShell may add a BOM
+    return dict(parser["khata"]) if parser.has_section("khata") else {}
+
+
+_file = read_config(CONFIG_FILE)
+
+
+def setting(name: str, default: str = "") -> str:
+    return os.environ.get(name) or _file.get(name.lower()) or default
+
+
+TALLY_URL = setting("TALLY_URL", "http://localhost:9000")
+COMPANY = setting("TALLY_COMPANY")
+SYNC_URL = setting("SYNC_URL")
+SYNC_TOKEN = setting("SYNC_TOKEN")
+SYNC_EVERY = int(setting("SYNC_EVERY", "300"))
+SYNC_FROM = setting("SYNC_FROM")
+
+# Between full reads the agent only asks Tally whether anything changed, which is
+# quick. A full read still happens this often, in case a change goes unnoticed.
+FULL_READ_EVERY = 3600
+
+# Voucher types that never touch the accounts, by Tally's built-in names.
+NOT_ACCOUNTING = {
+    "sales order", "purchase order", "delivery note", "receipt note", "rejections in", "rejections out",
+    "stock journal", "physical stock", "memorandum", "reversing journal", "material in", "material out",
+    "job work in order", "job work out order", "attendance",
+}
 
 # Tally sometimes emits control characters as &#4; etc., which break XML parsers.
 _BAD_REFS = re.compile(r"&#(?:x0*[0-8bcef]|x0*1[0-9a-f]|0*[0-8]|0*1[1-9]|0*2[0-9]|0*3[01]);", re.I)
@@ -61,6 +96,13 @@ def collection_request(name: str, tally_type: str, fields: str, extra_vars: str 
 </ENVELOPE>"""
 
 
+def period_vars(start: date, end: date) -> str:
+    return (
+        f"\n   <SVFROMDATE>{tally_date(start)}</SVFROMDATE>"
+        f"\n   <SVTODATE>{tally_date(end)}</SVTODATE>"
+    )
+
+
 def ask_tally(xml_request: str) -> ET.Element:
     req = urllib.request.Request(
         TALLY_URL,
@@ -77,53 +119,113 @@ def ask_tally(xml_request: str) -> ET.Element:
     error = root.findtext(".//LINEERROR")
     if error:
         raise RuntimeError(f"Tally error: {error}")
+    if (root.findtext("./HEADER/STATUS") or "1").strip() == "0":
+        raise RuntimeError("Tally refused the request")
     return root
 
 
+def fetch_collection(name: str, tally_type: str, fields: str, extra_vars: str = "", allow_empty: bool = False) -> list:
+    """Rows of a collection. An unexpectedly empty answer is an error, never "there is nothing"."""
+    root = ask_tally(collection_request(name, tally_type, fields, extra_vars))
+    collection = root.find(".//COLLECTION")
+    if collection is None:
+        raise RuntimeError(f"Tally sent no {tally_type} collection. Is the company open?")
+    rows = collection.findall(tally_type.upper())
+    if not rows and not allow_empty:
+        raise RuntimeError(f"Tally sent an empty {tally_type} list. Is the company open?")
+    return rows
+
+
+def row_name(el: ET.Element) -> str:
+    return (el.get("NAME") or el.findtext("NAME") or "").strip()
+
+
+def text_of(el: ET.Element, tag: str) -> str:
+    return (el.findtext(tag) or "").strip()
+
+
+def fetch_parents(name: str, tally_type: str) -> dict:
+    return {row_name(el): text_of(el, "PARENT") for el in fetch_collection(name, tally_type, "Name, Parent")}
+
+
+def ancestors(name: str, parents: dict) -> list:
+    """The name itself, then each parent up to the top."""
+    chain = []
+    while name and name not in chain and name.lower() != "primary":
+        chain.append(name)
+        name = parents.get(name, "")
+    return chain
+
+
 def amount(value) -> float:
-    """Tally amounts are plain numbers; negative means debit for ledgers."""
+    """Tally amounts are plain numbers; negative means debit. Blank is zero, anything else is an error."""
+    value = (value or "").replace(",", "").strip()
     try:
-        return float((value or "0").replace(",", "").strip())
+        return float(value or 0)
     except ValueError:
-        return 0.0
+        raise RuntimeError(f"Could not read the amount {value!r} from Tally") from None
 
 
 def tally_date(d: date) -> str:
     return d.strftime("%Y%m%d")
 
 
-def fetch_ledgers() -> list:
-    root = ask_tally(collection_request("SyncLedgers", "Ledger", "Name, Parent, ClosingBalance"))
+def fetch_change_marker() -> tuple:
+    """Counters Tally raises on every master or voucher change. Also proves the company is open."""
+    rows = fetch_collection("SyncCompany", "Company", "Name, AltMstId, AltVchId")
+    for el in rows:
+        if row_name(el).casefold() == COMPANY.casefold():
+            return text_of(el, "ALTMSTID"), text_of(el, "ALTVCHID")
+    raise RuntimeError(f"{COMPANY!r} is not open in Tally. Open now: {', '.join(row_name(el) for el in rows)}")
+
+
+def fetch_ledgers(start: date, end: date) -> list:
+    parents = fetch_parents("SyncGroups", "Group")
+    rows = fetch_collection("SyncLedgers", "Ledger", "Name, Parent, OpeningBalance, ClosingBalance", period_vars(start, end))
     return [
         {
-            "name": led.get("NAME") or led.findtext("NAME", ""),
-            "group": led.findtext("PARENT", ""),
+            "name": row_name(led),
+            "groups": ancestors(text_of(led, "PARENT"), parents),
+            "opening_balance": amount(led.findtext("OPENINGBALANCE")),
             "closing_balance": amount(led.findtext("CLOSINGBALANCE")),
         }
-        for led in root.iter("LEDGER")
+        for led in rows
     ]
 
 
 def fetch_vouchers(start: date, end: date) -> list:
-    period = (
-        f"\n   <SVFROMDATE>{tally_date(start)}</SVFROMDATE>"
-        f"\n   <SVTODATE>{tally_date(end)}</SVTODATE>"
-    )
-    fields = "Date, VoucherTypeName, VoucherNumber, PartyLedgerName, Amount, Narration, GUID, AlterID"
-    root = ask_tally(collection_request("SyncVouchers", "Voucher", fields, period))
+    """Accounting vouchers in the period, each with every ledger line it touches."""
+    type_parents = fetch_parents("SyncVoucherTypes", "VoucherType")
+    fields = "Date, VoucherTypeName, VoucherNumber, Narration, GUID, IsCancelled, IsOptional, AllLedgerEntries"
+    rows = fetch_collection("SyncVouchers", "Voucher", fields, period_vars(start, end), allow_empty=True)
     vouchers = []
-    for v in root.iter("VOUCHER"):
-        raw_date = v.findtext("DATE", "")
+    for v in rows:
+        if "yes" in (text_of(v, "ISCANCELLED").lower(), text_of(v, "ISOPTIONAL").lower()):
+            continue
+        type_name = text_of(v, "VOUCHERTYPENAME")
+        base_type = (ancestors(type_name, type_parents) or [type_name])[-1]
+        if base_type.lower() in NOT_ACCOUNTING:
+            continue
+        day = datetime.strptime(text_of(v, "DATE"), "%Y%m%d").date()
+        if not start <= day <= end:  # some Tally exports ignore the requested period
+            continue
+        lines = v.findall("ALLLEDGERENTRIES.LIST") or v.findall("LEDGERENTRIES.LIST")
+        totals: dict = {}
+        for line in lines:
+            ledger = text_of(line, "LEDGERNAME")
+            if ledger:
+                totals[ledger] = totals.get(ledger, 0.0) + amount(line.findtext("AMOUNT"))
         vouchers.append({
-            "guid": v.findtext("GUID", ""),
-            "alter_id": v.findtext("ALTERID", ""),
-            "date": datetime.strptime(raw_date, "%Y%m%d").date().isoformat() if raw_date else None,
-            "type": v.findtext("VOUCHERTYPENAME", ""),
-            "number": v.findtext("VOUCHERNUMBER", ""),
-            "party": v.findtext("PARTYLEDGERNAME", ""),
-            "amount": amount(v.findtext("AMOUNT")),
-            "narration": v.findtext("NARRATION", ""),
+            "guid": text_of(v, "GUID"),
+            "date": day.isoformat(),
+            "type": type_name,
+            "base_type": base_type,
+            "number": text_of(v, "VOUCHERNUMBER"),
+            "narration": text_of(v, "NARRATION"),
+            "entries": [{"ledger": name, "amount": round(total, 2)} for name, total in totals.items()],
         })
+    if vouchers and not any(v["entries"] for v in vouchers):
+        raise RuntimeError("Tally sent vouchers without their ledger lines")
     return vouchers
 
 
@@ -165,20 +267,25 @@ def fetch_bills(report: str, kind: str, as_of: date) -> list:
                 "ref": el.findtext("BILLREF", ""),
                 "date": tally_text_date(el.findtext("BILLDATE", "")),
                 "due_date": None,
-                "pending": 0.0,
-                "overdue_days": 0,
+                "pending": None,
             }
             bills.append(current)
         elif current is not None and el.tag == "BILLCL":
-            current["pending"] = abs(amount(el.text))
+            current["pending"] = amount(el.text)
         elif current is not None and el.tag == "BILLDUE":
             current["due_date"] = tally_text_date(el.text)
-        elif current is not None and el.tag == "BILLOVERDUE":
-            try:
-                current["overdue_days"] = max(0, int(float(el.text or 0)))
-            except ValueError:
-                pass
-    return [b for b in bills if b["party"] and b["pending"]]
+
+    unreadable = [b for b in bills if not b["party"] or b["pending"] is None]
+    if unreadable:
+        raise RuntimeError(f"{len(unreadable)} of {len(bills)} rows in {report} could not be read")
+    if bills and not any(b["due_date"] for b in bills):
+        raise RuntimeError(f"No due dates could be read in {report}")
+    # Make "pending" positive for money owed the usual way round. A bill with the
+    # opposite sign to the rest is an advance, and must stay negative.
+    if sum(b["pending"] for b in bills) < 0:
+        for b in bills:
+            b["pending"] = -b["pending"]
+    return [b for b in bills if b["pending"]]
 
 
 def push(payload: dict) -> None:
@@ -193,65 +300,128 @@ def push(payload: dict) -> None:
             raise RuntimeError(f"Push failed with HTTP {resp.status}")
 
 
-def load_state() -> dict:
-    try:
-        with open(STATE_FILE, encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+def period_start(today: date) -> date:
+    if SYNC_FROM:
+        return date.fromisoformat(SYNC_FROM)
+    return date(today.year if today.month >= 4 else today.year - 1, 4, 1)
 
 
-def save_state(state: dict) -> None:
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f)
-
-
-def run_once() -> None:
-    state = load_state()
+def read_books() -> dict:
     today = date.today()
-    # Re-read the last few days each run, since entries can be back-dated or edited.
-    if state.get("last_synced"):
-        start = date.fromisoformat(state["last_synced"]) - timedelta(days=3)
-    elif DAYS_BACK:
-        start = today - timedelta(days=int(DAYS_BACK))
-    else:
-        start = date(today.year if today.month >= 4 else today.year - 1, 4, 1)
-
+    start = period_start(today)
     payload = {
+        "format": 2,
         "company": COMPANY,
-        "synced_at": datetime.now().isoformat(timespec="seconds"),
+        "synced_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "period": {"from": start.isoformat(), "to": today.isoformat()},
-        "ledgers": fetch_ledgers(),
+        "ledgers": fetch_ledgers(start, today),
         "vouchers": fetch_vouchers(start, today),
+        "bills": None,
     }
     # Bill-wise outstanding gives the dashboard Tally's own due dates and lateness.
-    # If the report isn't available, the dashboard works it out from vouchers instead.
+    # Without it the dashboard works bills out from vouchers, and says so.
     try:
         payload["bills"] = (
             fetch_bills("Bills Receivable", "receivable", today)
             + fetch_bills("Bills Payable", "payable", today)
         )
     except Exception as exc:  # noqa: BLE001
-        print(f"Skipping bill-wise outstanding: {exc}", file=sys.stderr)
-    push(payload)
-    save_state({"last_synced": today.isoformat()})
-    print(f"Pushed {len(payload['ledgers'])} ledgers, {len(payload['vouchers'])} vouchers "
-          f"and {len(payload.get('bills', []))} open bills ({start} to {today})")
+        print(f"Could not read bill-wise outstanding, sending without it: {exc}", file=sys.stderr)
+    return payload
+
+
+def summary(books: dict) -> str:
+    bills = "no bill-wise data" if books["bills"] is None else f"{len(books['bills'])} open bills"
+    return (f"{len(books['ledgers'])} ledgers, {len(books['vouchers'])} vouchers and {bills} "
+            f"({books['period']['from']} to {books['period']['to']})")
+
+
+def check() -> None:
+    """Print what was read, in a form that is easy to hold against Tally's own reports."""
+    fetch_change_marker()
+    books = read_books()
+    print(f"{COMPANY}: {summary(books)}\n")
+
+    moved: dict = {}
+    types: dict = {}
+    for v in books["vouchers"]:
+        key = (v["type"], v["base_type"])
+        types[key] = types.get(key, 0) + 1
+        for e in v["entries"]:
+            moved[e["ledger"]] = moved.get(e["ledger"], 0.0) + e["amount"]
+
+    print("Voucher types (name, treated as, how many):")
+    for (name, base), count in sorted(types.items()):
+        print(f"  {name} -> {base}: {count}")
+
+    print("\nClosing balance by group (compare with Group Summary; Dr = they owe you):")
+    groups: dict = {}
+    for led in books["ledgers"]:
+        group = " < ".join(led["groups"][:2])
+        groups[group] = groups.get(group, 0.0) + led["closing_balance"]
+    for group, total in sorted(groups.items()):
+        if abs(total) > 0.5:
+            print(f"  {group}: {abs(total):,.2f} {'Dr' if total < 0 else 'Cr'}")
+
+    for kind in ("receivable", "payable"):
+        if books["bills"] is not None:
+            rows = [b for b in books["bills"] if b["kind"] == kind]
+            print(f"\nBills {kind}: {len(rows)} open, {sum(b['pending'] for b in rows):,.2f} pending")
+
+    off = [
+        (led["name"], led["opening_balance"] + moved.get(led["name"], 0.0), led["closing_balance"])
+        for led in books["ledgers"]
+        if abs(led["opening_balance"] + moved.get(led["name"], 0.0) - led["closing_balance"]) > 1
+    ]
+    print(f"\nLedgers where opening + entries does not equal closing: {len(off)}")
+    for name, worked_out, closing in off[:20]:
+        print(f"  {name}: entries give {worked_out:,.2f}, Tally says {closing:,.2f}")
+    print("\nNothing was sent.")
+
+
+def log_to_file() -> None:
+    """Under pythonw (the scheduled task) there is no console, so keep a small log instead."""
+    try:
+        if os.path.getsize(LOG_FILE) > 1_000_000:
+            os.replace(LOG_FILE, LOG_FILE + ".old")
+    except FileNotFoundError:
+        pass
+    sys.stdout = sys.stderr = open(LOG_FILE, "a", encoding="utf-8", buffering=1)
+    print(f"--- started {datetime.now():%Y-%m-%d %H:%M}")
 
 
 def main() -> None:
-    missing = [n for n, v in (("TALLY_COMPANY", COMPANY), ("SYNC_URL", SYNC_URL), ("SYNC_TOKEN", SYNC_TOKEN)) if not v]
+    if sys.stdout is None:
+        log_to_file()
+    checking = "--check" in sys.argv
+    needed = [("TALLY_COMPANY", COMPANY)]
+    if not checking:
+        needed += [("SYNC_URL", SYNC_URL), ("SYNC_TOKEN", SYNC_TOKEN)]
+    missing = [n for n, v in needed if not v]
     if missing:
-        sys.exit(f"Set these environment variables first: {', '.join(missing)}")
+        sys.exit(f"Set these in {CONFIG_FILE} first: {', '.join(n.lower() for n in missing)}")
+    if checking:
+        check()
+        return
     if not SYNC_URL.startswith("https://"):
         print("Warning: SYNC_URL is not HTTPS, so data travels unencrypted.", file=sys.stderr)
 
+    once = "--once" in sys.argv
+    sent_marker, sent_at = None, 0.0
     while True:
         try:
-            run_once()
+            marker = (date.today(), *fetch_change_marker())
+            unchanged = all(marker) and marker == sent_marker
+            if not unchanged or time.monotonic() - sent_at >= FULL_READ_EVERY:
+                books = read_books()
+                push(books)
+                sent_marker, sent_at = marker, time.monotonic()
+                print(f"{datetime.now():%Y-%m-%d %H:%M} Pushed {summary(books)}")
         except Exception as exc:  # Tally closed, company not loaded, network down...
-            print(f"Sync failed, will retry: {exc}", file=sys.stderr)
-        if "--once" in sys.argv:
+            print(f"{datetime.now():%Y-%m-%d %H:%M} Sync failed{'' if once else ', will retry'}: {exc}", file=sys.stderr)
+            if once:
+                sys.exit(1)
+        if once:
             break
         time.sleep(SYNC_EVERY)
 

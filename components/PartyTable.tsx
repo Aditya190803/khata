@@ -125,7 +125,9 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
                     </div>
                   </td>
                   <td>
-                    {r.outstanding <= 0.5 ? (
+                    {r.outstanding < -0.5 ? (
+                      <span className="chip">In advance</span>
+                    ) : r.outstanding <= 0.5 ? (
                       <span className="chip good">
                         <CheckIcon /> Settled
                       </span>
