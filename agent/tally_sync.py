@@ -24,6 +24,8 @@ keep the company loaded. Run:  python tally_sync.py
     --once    sync one time and stop
 """
 
+from __future__ import annotations
+
 import configparser
 import json
 import os
@@ -46,19 +48,37 @@ def read_config(path: str) -> dict:
     return dict(parser["khata"]) if parser.has_section("khata") else {}
 
 
-_file = read_config(CONFIG_FILE)
+_file: dict = {}
 
 
 def setting(name: str, default: str = "") -> str:
     return os.environ.get(name) or _file.get(name.lower()) or default
 
 
-TALLY_URL = setting("TALLY_URL", "http://localhost:9000")
-COMPANY = setting("TALLY_COMPANY")
-SYNC_URL = setting("SYNC_URL")
-SYNC_TOKEN = setting("SYNC_TOKEN")
-SYNC_EVERY = int(setting("SYNC_EVERY", "300"))
-SYNC_FROM = setting("SYNC_FROM")
+TALLY_URL = "http://localhost:9000"
+COMPANY = ""
+SYNC_URL = ""
+SYNC_TOKEN = ""
+SYNC_EVERY = 300
+SYNC_FROM = ""
+
+
+def load_settings(config_path: str | None = None) -> dict:
+    """Load or reload settings from khata.ini; environment variables still win."""
+    global CONFIG_FILE, _file, TALLY_URL, COMPANY, SYNC_URL, SYNC_TOKEN, SYNC_EVERY, SYNC_FROM
+    if config_path is not None:
+        CONFIG_FILE = config_path
+    _file = read_config(CONFIG_FILE)
+    TALLY_URL = setting("TALLY_URL", "http://localhost:9000")
+    COMPANY = setting("TALLY_COMPANY")
+    SYNC_URL = setting("SYNC_URL")
+    SYNC_TOKEN = setting("SYNC_TOKEN")
+    SYNC_EVERY = int(setting("SYNC_EVERY", "300"))
+    SYNC_FROM = setting("SYNC_FROM")
+    return dict(_file)
+
+
+load_settings()
 
 # Between full reads the agent only asks Tally whether anything changed, which is
 # quick. A full read still happens this often, in case a change goes unnoticed.
@@ -336,11 +356,26 @@ def summary(books: dict) -> str:
             f"({books['period']['from']} to {books['period']['to']})")
 
 
-def check() -> None:
-    """Print what was read, in a form that is easy to hold against Tally's own reports."""
+def sync_step(sent_marker=None, sent_at: float = 0.0, force: bool = False, now: float | None = None) -> tuple:
+    """Ask Tally for its change marker, push a full read if changed or due, and report whether anything was sent.
+
+    Returns (pushed, sent_marker, sent_at, summary_text).
+    """
+    current_time = time.monotonic() if now is None else now
+    marker = (date.today(), *fetch_change_marker())
+    unchanged = all(marker) and marker == sent_marker
+    if force or not unchanged or current_time - sent_at >= FULL_READ_EVERY:
+        books = read_books()
+        push(books)
+        return True, marker, current_time, summary(books)
+    return False, sent_marker, sent_at, ""
+
+
+def check(print_output: bool = True) -> str:
+    """Read Tally and return (and optionally print) totals to hold against Tally's own reports."""
     fetch_change_marker()
     books = read_books()
-    print(f"{COMPANY}: {summary(books)}\n")
+    lines = [f"{COMPANY}: {summary(books)}", ""]
 
     moved: dict = {}
     types: dict = {}
@@ -350,33 +385,38 @@ def check() -> None:
         for e in v["entries"]:
             moved[e["ledger"]] = moved.get(e["ledger"], 0.0) + e["amount"]
 
-    print("Voucher types (name, treated as, how many):")
+    lines.append("Voucher types (name, treated as, how many):")
     for (name, base), count in sorted(types.items()):
-        print(f"  {name} -> {base}: {count}")
+        lines.append(f"  {name} -> {base}: {count}")
 
-    print("\nClosing balance by group (compare with Group Summary; Dr = they owe you):")
+    lines.append("\nClosing balance by group (compare with Group Summary; Dr = they owe you):")
     groups: dict = {}
     for led in books["ledgers"]:
         group = " < ".join(led["groups"][:2])
         groups[group] = groups.get(group, 0.0) + led["closing_balance"]
     for group, total in sorted(groups.items()):
         if abs(total) > 0.5:
-            print(f"  {group}: {abs(total):,.2f} {'Dr' if total < 0 else 'Cr'}")
+            lines.append(f"  {group}: {abs(total):,.2f} {'Dr' if total < 0 else 'Cr'}")
 
     for kind in ("receivable", "payable"):
         if books["bills"] is not None:
             rows = [b for b in books["bills"] if b["kind"] == kind]
-            print(f"\nBills {kind}: {len(rows)} open, {sum(b['pending'] for b in rows):,.2f} pending")
+            lines.append(f"\nBills {kind}: {len(rows)} open, {sum(b['pending'] for b in rows):,.2f} pending")
 
     off = [
         (led["name"], led["opening_balance"] + moved.get(led["name"], 0.0), led["closing_balance"])
         for led in books["ledgers"]
         if abs(led["opening_balance"] + moved.get(led["name"], 0.0) - led["closing_balance"]) > 1
     ]
-    print(f"\nLedgers where opening + entries does not equal closing: {len(off)}")
+    lines.append(f"\nLedgers where opening + entries does not equal closing: {len(off)}")
     for name, worked_out, closing in off[:20]:
-        print(f"  {name}: entries give {worked_out:,.2f}, Tally says {closing:,.2f}")
-    print("\nNothing was sent.")
+        lines.append(f"  {name}: entries give {worked_out:,.2f}, Tally says {closing:,.2f}")
+    lines.append("\nNothing was sent.")
+
+    text = "\n".join(lines)
+    if print_output:
+        print(text)
+    return text
 
 
 def log_to_file() -> None:
@@ -410,13 +450,9 @@ def main() -> None:
     sent_marker, sent_at = None, 0.0
     while True:
         try:
-            marker = (date.today(), *fetch_change_marker())
-            unchanged = all(marker) and marker == sent_marker
-            if not unchanged or time.monotonic() - sent_at >= FULL_READ_EVERY:
-                books = read_books()
-                push(books)
-                sent_marker, sent_at = marker, time.monotonic()
-                print(f"{datetime.now():%Y-%m-%d %H:%M} Pushed {summary(books)}")
+            pushed, sent_marker, sent_at, info = sync_step(sent_marker, sent_at)
+            if pushed:
+                print(f"{datetime.now():%Y-%m-%d %H:%M} Pushed {info}")
         except Exception as exc:  # Tally closed, company not loaded, network down...
             print(f"{datetime.now():%Y-%m-%d %H:%M} Sync failed{'' if once else ', will retry'}: {exc}", file=sys.stderr)
             if once:

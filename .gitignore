@@ -9,3 +9,7 @@ agent/khata.ini
 agent/khata.log*
 __pycache__/
 *.pyc
+.venv/
+build/
+dist/
+*.spec

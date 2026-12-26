@@ -67,20 +67,35 @@ npm run build
 SYNC_TOKEN=some-long-secret DASHBOARD_PASSWORD=another-secret npm start
 ```
 
-On the Tally PC (Windows, Python 3, no extra packages), copy the `agent` folder over, open the
-company in Tally, and run this from inside the folder:
+### Syncing from the Tally PC
+
+Download `KhataSync.exe` from the [releases page](https://github.com/Aditya190803/khata-tally-dashboard/releases) on
+the Windows PC where TallyPrime runs. It needs no Python install.
+
+1. Open your company in TallyPrime with its HTTP server on (port 9000).
+2. Double-click `KhataSync.exe`. Windows SmartScreen may warn because the exe is unsigned; click **More info**, then **Run anyway**.
+3. Enter the exact company name from Tally, your dashboard address (for example `https://your-dashboard`), and the sync token. Click **Save**.
+4. Compare the totals shown with Tally's Group Summary and Bills Receivable / Payable. Nothing is sent until you click **Totals match, start syncing**.
+
+Once approved, Khata Sync sits in the Windows tray (green when synced, amber while waiting, red on error) and starts automatically when you sign in. Settings and logs live in `%APPDATA%\Khata\`. Right-click the tray icon to sync now, check totals again, open the dashboard, edit settings, or view the log.
+
+#### Building `KhataSync.exe`
+
+On Windows with Python 3.9+, run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1
+powershell -ExecutionPolicy Bypass -File agent/build_exe.ps1
 ```
 
-It asks for the company name, dashboard address and sync token, saves them in `khata.ini`, and prints
-totals to hold against Tally's Group Summary and Bills Receivable / Payable. If you say they match, it
-sets the sync to start whenever you sign in to Windows. Run it again at any time to change something.
+It creates a local virtual environment at `agent/.venv`, installs pinned dependencies, and writes `dist/KhataSync.exe`.
 
-- `python tally_sync.py --check` prints those totals again and sends nothing.
-- `khata.log` shows what the background sync has been doing.
-- `powershell -ExecutionPolicy Bypass -File setup.ps1 -Remove` stops the sync and removes the task.
+#### Running the Python script directly (alternative)
+
+If you prefer a terminal over the tray app, `agent/tally_sync.py` uses only the Python standard library:
+
+- Copy `agent/khata.example.ini` to `agent/khata.ini` and fill in the company name, dashboard URL, and sync token.
+- `python agent/tally_sync.py --check` prints totals to compare with Tally and sends nothing.
+- `python agent/tally_sync.py --once` pushes once; `python agent/tally_sync.py` runs in a loop every 5 minutes.
 
 `khata.ini` holds the token, so keep it private; git ignores it. Every setting is listed in
 [`agent/khata.example.ini`](agent/khata.example.ini). Environment variables of the same name in
