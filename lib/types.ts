@@ -2,20 +2,22 @@
 
 export type Ledger = {
   name: string;
-  group: string;
+  /** The ledger's group, then each parent group up to the top. */
+  groups: string[];
   /** Tally's sign: negative = debit (they owe us), positive = credit (we owe them). */
+  opening_balance: number;
   closing_balance: number;
 };
 
 export type Voucher = {
   guid: string;
-  alter_id?: string;
-  date: string | null; // YYYY-MM-DD
-  type: string; // Tally voucher type name, e.g. "Sales", "Receipt", "Payment"
+  date: string; // YYYY-MM-DD
+  type: string; // the agency's own name for it, e.g. "Tax Invoice"
+  base_type: string; // Tally's built-in type behind it, e.g. "Sales"
   number: string;
-  party: string;
-  amount: number;
   narration?: string;
+  /** Every ledger the voucher touches. Same sign as ledger balances. */
+  entries: { ledger: string; amount: number }[];
 };
 
 export type Bill = {
@@ -24,25 +26,20 @@ export type Bill = {
   ref: string;
   date: string | null;
   due_date: string | null;
+  /** Positive when owed the usual way round, negative for an advance. */
   pending: number;
-  overdue_days?: number;
 };
 
+/** A complete picture of the period. Each push replaces the one before it. */
 export type SyncPayload = {
+  format: 2;
   company: string;
-  synced_at: string;
-  period?: { from: string; to: string };
+  synced_at: string; // with a UTC offset
+  period: { from: string; to: string };
   ledgers: Ledger[];
   vouchers: Voucher[];
-  /** Open bills from Tally's Bills Receivable / Bills Payable. Optional: worked out from vouchers if missing. */
-  bills?: Bill[];
-};
-
-export type Books = {
-  company: string;
-  syncedAt: string;
-  isSample: boolean;
-  ledgers: Ledger[];
-  vouchers: Voucher[];
+  /** Open bills from Tally's Bills Receivable / Bills Payable, or null if they couldn't be read. */
   bills: Bill[] | null;
 };
+
+export type Books = SyncPayload & { isSample: boolean };

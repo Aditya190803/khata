@@ -5,6 +5,7 @@ next-env.d.ts
 .env*
 data/books.json
 data/*.tmp
-agent/tally_sync_state.json
+agent/khata.ini
+agent/khata.log*
 __pycache__/
 *.pyc

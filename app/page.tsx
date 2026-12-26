@@ -30,6 +30,15 @@ export default async function Overview() {
         {r.isSample && <span className="sample-note">Made-up sample data. Connect the Tally sync to see real figures.</span>}
       </div>
 
+      {r.mismatched.length > 0 && (
+        <p className="notice" role="status">
+          Entries from Tally don&apos;t add up to the closing balance for {r.mismatched.length}{" "}
+          {r.mismatched.length === 1 ? "ledger" : "ledgers"} ({r.mismatched.slice(0, 3).join(", ")}
+          {r.mismatched.length > 3 && " and others"}). Balances are Tally&apos;s own, but monthly and yearly totals may be
+          wrong. Run the sync agent with --check for details.
+        </p>
+      )}
+
       <section className="grid grid-kpi" aria-label="Key figures">
         <div className="card hero">
           <p className="tile-label">Still to receive from clients</p>
@@ -60,6 +69,12 @@ export default async function Overview() {
               <span className="muted">Open invoices</span>
               <strong>{r.openReceivables.length}</strong>
             </div>
+            {t.advancesFromClients > 0.5 && (
+              <div>
+                <span className="muted">Advances held</span>
+                <strong>{rupees(t.advancesFromClients)}</strong>
+              </div>
+            )}
           </div>
         </div>
 
@@ -84,6 +99,7 @@ export default async function Overview() {
               <>Nothing overdue</>
             )}
             {t.dueThisWeekPay > 0 && <> · {compact(t.dueThisWeekPay)} due in 7 days</>}
+            {t.advancesToInfluencers > 0.5 && <> · {compact(t.advancesToInfluencers)} paid in advance</>}
           </p>
         </div>
 
@@ -247,10 +263,10 @@ export default async function Overview() {
         </ul>
       </section>
 
-      {!r.billsFromTally && (
+      {r.estimatedParties > 0 && (
         <p className="footnote">
-          Tally didn&apos;t send bill-wise outstanding, so open bills and lateness are worked out by matching payments
-          to the oldest invoices first.
+          Tally has no bill-wise details for {r.estimatedParties} {r.estimatedParties === 1 ? "party" : "parties"} with a
+          balance, so their open bills and lateness are worked out by matching payments to the oldest invoices first.
         </p>
       )}
     </>

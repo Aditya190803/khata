@@ -69,16 +69,23 @@ const fy = (d) => {
 };
 const guid = () => `ssm-${String(guidSeq++).padStart(6, "0")}`;
 
+// The other side of each entry. Tally's sign: negative = debit, positive = credit.
+const contra = { Sales: "Advertising Services", Purchase: "Influencer Fees", Receipt: "Current Account", Payment: "Current Account" };
+const partySign = { Sales: -1, Payment: -1, Receipt: 1, Purchase: 1 };
+
 function voucher(date, type, number, party, amount, narration) {
+  const signed = partySign[type] * Math.round(amount);
   vouchers.push({
     guid: guid(),
-    alter_id: String(guidSeq + 1000),
     date: iso(date),
     type,
+    base_type: type,
     number,
-    party,
-    amount: Math.round(amount),
     narration,
+    entries: [
+      { ledger: party, amount: signed },
+      { ledger: contra[type], amount: -signed },
+    ],
   });
 }
 
@@ -162,38 +169,34 @@ vouchers.sort((a, b) => a.date.localeCompare(b.date) || a.number.localeCompare(b
 const asOfIso = iso(AS_OF);
 const live = vouchers.filter((v) => v.date <= asOfIso);
 
-// Closing balances follow Tally's sign: negative = debit (they owe us), positive = credit (we owe them).
-const sum = (party, type) => live.filter((v) => v.party === party && v.type === type).reduce((s, v) => s + v.amount, 0);
-const ledgers = [
-  ...clients.map((c) => ({ name: c.name, group: "Sundry Debtors", closing_balance: -(sum(c.name, "Sales") - sum(c.name, "Receipt")) })),
-  ...influencers.map((i) => ({ name: i.name, group: "Influencers", closing_balance: sum(i.name, "Purchase") - sum(i.name, "Payment") })),
-  ...vendors.map((v) => ({ name: v, group: "Sundry Creditors", closing_balance: 0 })),
-];
-const totalIn = live.filter((v) => v.type === "Receipt").reduce((s, v) => s + v.amount, 0);
-const totalOut = live.filter((v) => v.type === "Payment").reduce((s, v) => s + v.amount, 0);
-ledgers.push(
-  { name: "Current Account", group: "Bank Accounts", closing_balance: -(7400000 + totalIn - totalOut) },
-  { name: "Advertising Services", group: "Sales Accounts", closing_balance: 0 },
-  { name: "Output IGST 18%", group: "Duties & Taxes", closing_balance: 0 },
-  { name: "Influencer Fees", group: "Purchase Accounts", closing_balance: 0 },
-  { name: "Salaries", group: "Indirect Expenses", closing_balance: 0 },
-  { name: "GST Payable", group: "Duties & Taxes", closing_balance: 0 },
-);
-
-const withOverdue = (b) => ({
-  ...b,
-  overdue_days: Math.max(0, Math.round((AS_OF - new Date(b.due_date + "T00:00:00Z")) / DAY)),
+const moved = (name) => live.flatMap((v) => v.entries).filter((e) => e.ledger === name).reduce((s, e) => s + e.amount, 0);
+const ledger = (name, groups, opening = 0) => ({
+  name,
+  groups,
+  opening_balance: opening,
+  closing_balance: opening + moved(name),
 });
+const ledgers = [
+  ...clients.map((c) => ledger(c.name, ["Sundry Debtors", "Current Assets"])),
+  ...influencers.map((i) => ledger(i.name, ["Influencers", "Sundry Creditors", "Current Liabilities"])),
+  ...vendors.map((v) => ledger(v, ["Sundry Creditors", "Current Liabilities"])),
+  ledger("Current Account", ["Bank Accounts", "Current Assets"], -7400000),
+  ledger("Advertising Services", ["Sales Accounts"]),
+  ledger("Influencer Fees", ["Purchase Accounts"]),
+  ledger("Salaries", ["Indirect Expenses"]),
+  ledger("GST Payable", ["Duties & Taxes", "Current Liabilities"]),
+];
 
 const payload = {
+  format: 2,
   company: "Saffron Street Media LLP",
-  synced_at: "2026-12-15T18:42:00",
+  synced_at: "2026-12-15T18:42:00+05:30",
   period: { from: iso(START), to: asOfIso },
   ledgers,
   vouchers: live,
   bills: [
-    ...receivableBills.map((b) => ({ kind: "receivable", ...withOverdue(b) })),
-    ...payableBills.map((b) => ({ kind: "payable", ...withOverdue(b) })),
+    ...receivableBills.map((b) => ({ kind: "receivable", ...b })),
+    ...payableBills.map((b) => ({ kind: "payable", ...b })),
   ],
 };
 

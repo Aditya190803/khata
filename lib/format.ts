@@ -52,4 +52,7 @@ export function ago(fromIso: string, now = new Date()): string {
   return `${Math.round(hours / 24)} days ago`;
 }
 
+/** The agent does a full read at least hourly, so a day's silence means something is wrong. */
+export const isStale = (fromIso: string, now = new Date()) => now.getTime() - Date.parse(fromIso) > 86400000;
+
 export const slug = (name: string) => encodeURIComponent(name);

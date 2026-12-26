@@ -819,6 +819,15 @@ table.data tfoot td {
   color: var(--ink);
 }
 
+.notice {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--warning-wash);
+  color: var(--warning-ink);
+  font-size: 13.5px;
+}
+
 .footnote {
   margin-top: 28px;
   color: var(--ink-3);

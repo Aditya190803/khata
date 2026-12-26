@@ -13,15 +13,26 @@ function authorised(header: string | null) {
   return given.length === want.length && timingSafeEqual(given, want);
 }
 
+const isNumber = (n: unknown) => typeof n === "number" && Number.isFinite(n);
+
 function valid(p: unknown): p is SyncPayload {
   const x = p as SyncPayload;
   return (
     !!x &&
+    x.format === 2 &&
     typeof x.company === "string" &&
     typeof x.synced_at === "string" &&
+    !Number.isNaN(Date.parse(x.synced_at)) &&
+    typeof x.period?.from === "string" &&
+    // A real company always has ledgers. An empty list means the read went wrong.
     Array.isArray(x.ledgers) &&
+    x.ledgers.length > 0 &&
+    x.ledgers.every((l) => Array.isArray(l.groups) && isNumber(l.opening_balance) && isNumber(l.closing_balance)) &&
     Array.isArray(x.vouchers) &&
-    (x.bills === undefined || Array.isArray(x.bills))
+    x.vouchers.every(
+      (v) => typeof v.date === "string" && Array.isArray(v.entries) && v.entries.every((e) => isNumber(e.amount)),
+    ) &&
+    (x.bills === null || (Array.isArray(x.bills) && x.bills.every((b) => isNumber(b.pending))))
   );
 }
 
@@ -39,14 +50,13 @@ export async function POST(req: Request) {
     return Response.json({ error: "body is not JSON" }, { status: 400 });
   }
   if (!valid(payload)) {
-    return Response.json({ error: "expected company, synced_at, ledgers[] and vouchers[]" }, { status: 422 });
+    return Response.json({ error: "not a format 2 snapshot with ledgers; update agent/tally_sync.py to match this server" }, { status: 422 });
   }
-  const result = await saveSync(payload);
+  await saveSync(payload);
   return Response.json({
     ok: true,
     ledgers: payload.ledgers.length,
-    vouchers_received: payload.vouchers.length,
-    vouchers_stored: result.vouchers,
+    vouchers: payload.vouchers.length,
     bills: payload.bills?.length ?? null,
   });
 }

@@ -32,18 +32,26 @@ TallyPrime (port 9000)  ->  agent/tally_sync.py  ->  POST /api/tally/sync  ->  d
 ```
 
 The sync agent runs on the machine that has the agency's TallyPrime company open. It asks Tally for
-ledgers, vouchers and the Bills Receivable / Bills Payable reports over Tally's XML interface and
+groups, ledgers, vouchers with all their ledger lines, and the Bills Receivable / Bills Payable reports over Tally's XML interface and
 pushes them as JSON to the dashboard with a bearer token. Until the first sync, the dashboard shows
 the sample data with a banner saying so.
+
+Every push is a complete snapshot from 1 April (or `SYNC_FROM`), so edits, deletions and back-dated
+entries always come through, and a server that loses its data refills on the next push. Between
+pushes the agent only asks Tally whether anything changed, with a full read at least every hour.
+
+The agent refuses to send anything if Tally's answer is empty or the company isn't open. The
+dashboard warns when entries don't add up to Tally's closing balances, and when nothing has arrived
+for a day.
 
 ### What the books need in Tally
 
 - **Bill-wise details on** for client and influencer ledgers, so every receipt and payment is matched to an invoice.
 - **One ledger per influencer**, under a group called `Influencers` (itself under Sundry Creditors).
-- Clients under `Sundry Debtors`. Bank and cash under `Bank Accounts` / `Cash-in-Hand`.
+- Clients under `Sundry Debtors`. Bank and cash under `Bank Accounts` / `Cash-in-Hand`. Subgroups of these count too.
 
-If Tally sends no bill-wise data, the dashboard falls back to matching payments to the oldest
-invoices first, and says so in a footnote.
+Where Tally has no bill-wise data for a party with a balance, the dashboard falls back to matching
+payments to the oldest invoices first, and says so in a footnote.
 
 ## Running it
 
@@ -59,39 +67,50 @@ npm run build
 SYNC_TOKEN=some-long-secret DASHBOARD_PASSWORD=another-secret npm start
 ```
 
-On the Tally machine (Python 3, no extra packages):
+On the Tally PC (Windows, Python 3, no extra packages), copy the `agent` folder over, open the
+company in Tally, and run this from inside the folder:
 
-```bash
-SYNC_URL=https://your-dashboard/api/tally/sync SYNC_TOKEN=some-long-secret \
-  TALLY_COMPANY="Your Company" python agent/tally_sync.py
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
-It syncs every 5 minutes (`SYNC_EVERY`, in seconds) and reads Tally at `TALLY_URL`
-(default `http://localhost:9000`).
+It asks for the company name, dashboard address and sync token, saves them in `khata.ini`, and prints
+totals to hold against Tally's Group Summary and Bills Receivable / Payable. If you say they match, it
+sets the sync to start whenever you sign in to Windows. Run it again at any time to change something.
+
+- `python tally_sync.py --check` prints those totals again and sends nothing.
+- `khata.log` shows what the background sync has been doing.
+- `powershell -ExecutionPolicy Bypass -File setup.ps1 -Remove` stops the sync and removes the task.
+
+`khata.ini` holds the token, so keep it private; git ignores it. Every setting is listed in
+[`agent/khata.example.ini`](agent/khata.example.ini). Environment variables of the same name in
+capitals (`SYNC_TOKEN`) win over the file.
 
 To try the whole chain without Tally, run `python agent/mock_tally.py` (a stand-in that serves the
 sample data on port 9000) and point the agent at your local dashboard.
 
-### Settings
+### Server settings
+
+These are environment variables on the machine that runs the dashboard.
 
 | Variable | What it does | Default |
 |---|---|---|
 | `SYNC_TOKEN` | Bearer token the sync agent must send. Sync is off when unset. | unset |
-| `DASHBOARD_PASSWORD` | Turns on a browser password for the dashboard (the sync endpoint is exempt). | unset |
+| `DASHBOARD_PASSWORD` | Browser password for the dashboard (the sync endpoint is exempt). In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
 | `DASHBOARD_USER` | User name for that password. | `agency` |
 | `DATA_DIR` | Where synced books are stored. | `data` |
 | `CLIENT_GROUPS` | Comma-separated Tally groups that hold clients. | `Sundry Debtors` |
 | `INFLUENCER_GROUPS` | Groups that hold influencers. | `Influencers` |
-| `BANK_GROUPS` | Groups counted as money in the bank. | `Bank Accounts,Cash-in-Hand` |
+| `BANK_GROUPS` | Groups counted as money in the bank. Add `Bank OD A/c` if you run on an overdraft. | `Bank Accounts,Cash-in-Hand` |
 | `CLIENT_CREDIT_DAYS`, `INFLUENCER_CREDIT_DAYS` | Due date for a bill that has none (fallback matching only). | `30`, `15` |
 
-`npm run sample` regenerates the made-up sample data.
+`npm test` runs the tests. `npm run sample` regenerates the made-up sample data.
 
 ## Status
 
 - The dashboard, sync endpoint and agent were tested end to end against the stand-in Tally server.
-- The Bills Receivable / Bills Payable export has **not yet been tried against a real TallyPrime**;
-  field names may need a small adjustment on first run.
+- It has **not yet been tried against a real TallyPrime**. Run `--check` there first and compare the
+  totals; field names may need a small adjustment.
 
 ## Stack
 

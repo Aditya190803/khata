@@ -58,7 +58,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
           <p className="tile-label">Open bills</p>
           <p className="tile-value">{bills.length}</p>
           <p className="tile-foot">
-            {row.unmatched !== 0 ? `${rupees(row.unmatched)} not linked to a bill in Tally` : "All linked to bills in Tally"}
+            {row.billsEstimated ? "Worked out, no bill-wise details in Tally" : row.unmatched !== 0 ? `${rupees(row.unmatched)} not linked to a bill in Tally` : "All linked to bills in Tally"}
           </p>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
             </thead>
             <tbody>
               {bills.map((b) => (
-                <tr key={b.ref}>
+                <tr key={`${b.ref}-${b.date}`}>
                   <td className="mono">{b.ref}</td>
                   <td className="muted">{shortDate(b.date)}</td>
                   <td className="muted">{shortDate(b.due_date)}</td>
