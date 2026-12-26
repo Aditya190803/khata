@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {stale && (
             <p className="notice" role="status">
               Nothing has arrived from Tally for over a day, so these figures are from {shortDate(books.synced_at)}. Check
-              that Tally and the sync agent are running on the office PC.
+              that Tally and Khata Sync are running on the office PC, or <a href="/download">set it up again</a>.
             </p>
           )}
           {children}
