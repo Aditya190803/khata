@@ -37,7 +37,9 @@ pushes them as JSON to the dashboard with a bearer token. Until the first sync, 
 the sample data with a banner saying so.
 
 Every push is a complete snapshot from 1 April (or `SYNC_FROM`), so edits, deletions and back-dated
-entries always come through, and a server that loses its data refills on the next push. Between
+entries always come through, and a server that loses its data refills on the next push. One copy per
+day is kept for the last 30 days on the **History** page (`/history`), where you can restore a past
+copy (and undo a restore); the next sync from Tally replaces a restored copy. Between
 pushes the agent only asks Tally whether anything changed, with a full read at least every hour.
 
 The agent refuses to send anything if Tally's answer is empty or the company isn't open. The

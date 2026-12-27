@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowDownToLine } from "runeicons-react/icons/ArrowDownToLine";
 import { Contact } from "runeicons-react/icons/Contact";
+import { History } from "runeicons-react/icons/History";
 import { House } from "runeicons-react/icons/House";
 import { Clapperboard } from "runeicons-react/icons/Clapperboard";
 
@@ -11,6 +12,7 @@ const links = [
   { href: "/overview", label: "Overview", Icon: House },
   { href: "/clients", label: "Clients", Icon: Contact },
   { href: "/influencers", label: "Influencers", Icon: Clapperboard },
+  { href: "/history", label: "History", Icon: History },
   { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine },
 ];
 
