@@ -42,6 +42,35 @@ def bills(rows):
 
 
 class Agent(unittest.TestCase):
+    def test_dates_are_always_typed(self):
+        """TallyPrime 7.1 freezes on ledger balances when these dates have no type."""
+        sent = []
+
+        def reply(request):
+            sent.append(request)
+            raise RuntimeError("stop")
+
+        with mock.patch.object(agent, "ask_tally", reply):
+            for read in (lambda: agent.fetch_bills("Bills Receivable", "receivable", END),
+                         lambda: agent.fetch_collection("L", "Ledger", "Name", agent.period_vars(START, END))):
+                with self.assertRaises(RuntimeError):
+                    read()
+        for request in sent:
+            dates = [el for el in ET.fromstring(request).iter() if el.tag in ("SVFROMDATE", "SVTODATE")]
+            self.assertTrue(dates)
+            self.assertTrue(all(el.get("TYPE") == "Date" for el in dates))
+
+    def test_profit_and_loss_is_not_reported_as_missing_entries(self):
+        books = {"ledgers": [
+            {"name": "Profit & Loss A/c", "groups": [], "opening_balance": 0.0, "closing_balance": 500.0},
+            {"name": "Bank", "groups": ["Bank Accounts"], "opening_balance": 0.0, "closing_balance": 70.0},
+        ], "vouchers": [], "bills": None, "period": {"from": "2026-04-01", "to": "2026-12-15"}}
+        with mock.patch.object(agent, "fetch_change_marker", lambda: ("1", "1")), \
+                mock.patch.object(agent, "read_books", lambda: books):
+            report = agent.check(print_output=False)
+        self.assertIn("does not equal closing: 1", report)
+        self.assertIn("Bank: entries give", report)
+
     def test_settings_file(self):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "khata.ini")

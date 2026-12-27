@@ -10,7 +10,7 @@ Standard library only (Python 3.9+). Settings live in khata.ini next to this fil
 (see khata.example.ini). The names there are the ones
 below in lower case. An environment variable of the same name wins over the file:
 
-    TALLY_URL       Tally's HTTP port         default http://localhost:9000
+    TALLY_URL       Tally's HTTP port         default http://127.0.0.1:9000
     TALLY_COMPANY   company name as in Tally  required
     SYNC_URL        your API endpoint         required, e.g. https://api.example.com/tally/sync
     SYNC_TOKEN      bearer token for your API required
@@ -55,7 +55,7 @@ def setting(name: str, default: str = "") -> str:
     return os.environ.get(name) or _file.get(name.lower()) or default
 
 
-TALLY_URL = "http://localhost:9000"
+TALLY_URL = "http://127.0.0.1:9000"
 COMPANY = ""
 SYNC_URL = ""
 SYNC_TOKEN = ""
@@ -69,7 +69,7 @@ def load_settings(config_path: str | None = None) -> dict:
     if config_path is not None:
         CONFIG_FILE = config_path
     _file = read_config(CONFIG_FILE)
-    TALLY_URL = setting("TALLY_URL", "http://localhost:9000")
+    TALLY_URL = setting("TALLY_URL", "http://127.0.0.1:9000")
     COMPANY = setting("TALLY_COMPANY")
     SYNC_URL = setting("SYNC_URL")
     SYNC_TOKEN = setting("SYNC_TOKEN")
@@ -117,9 +117,10 @@ def collection_request(name: str, tally_type: str, fields: str, extra_vars: str 
 
 
 def period_vars(start: date, end: date) -> str:
+    # Keep TYPE="Date". Without it TallyPrime 7.1 freezes on the ledger balances until it is killed.
     return (
-        f"\n   <SVFROMDATE>{tally_date(start)}</SVFROMDATE>"
-        f"\n   <SVTODATE>{tally_date(end)}</SVTODATE>"
+        f'\n   <SVFROMDATE TYPE="Date">{tally_date(start)}</SVFROMDATE>'
+        f'\n   <SVTODATE TYPE="Date">{tally_date(end)}</SVTODATE>'
     )
 
 
@@ -273,7 +274,7 @@ def fetch_bills(report: str, kind: str, as_of: date) -> list:
   <STATICVARIABLES>
    <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
    <SVCURRENTCOMPANY>{escape(COMPANY)}</SVCURRENTCOMPANY>
-   <SVTODATE>{tally_date(as_of)}</SVTODATE>
+   <SVTODATE TYPE="Date">{tally_date(as_of)}</SVTODATE>
   </STATICVARIABLES>
  </DESC></BODY>
 </ENVELOPE>"""
@@ -392,7 +393,7 @@ def check(print_output: bool = True) -> str:
     lines.append("\nClosing balance by group (compare with Group Summary; Dr = they owe you):")
     groups: dict = {}
     for led in books["ledgers"]:
-        group = " < ".join(led["groups"][:2])
+        group = " < ".join(led["groups"][:2]) or led["name"]
         groups[group] = groups.get(group, 0.0) + led["closing_balance"]
     for group, total in sorted(groups.items()):
         if abs(total) > 0.5:
@@ -406,7 +407,8 @@ def check(print_output: bool = True) -> str:
     off = [
         (led["name"], led["opening_balance"] + moved.get(led["name"], 0.0), led["closing_balance"])
         for led in books["ledgers"]
-        if abs(led["opening_balance"] + moved.get(led["name"], 0.0) - led["closing_balance"]) > 1
+        if led["groups"]  # Profit & Loss A/c has none: Tally works it out instead of posting to it
+        and abs(led["opening_balance"] + moved.get(led["name"], 0.0) - led["closing_balance"]) > 1
     ]
     lines.append(f"\nLedgers where opening + entries does not equal closing: {len(off)}")
     for name, worked_out, closing in off[:20]:
