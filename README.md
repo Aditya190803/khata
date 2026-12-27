@@ -78,6 +78,7 @@ The books are one file in the `khata-data` volume, so the host must keep its dis
 
 On Vercel, connect a **private** Blob store to the project and set `SYNC_TOKEN` and
 `DASHBOARD_PASSWORD`. The books are then kept in the store. Vercel refuses a sync over 4.5 MB.
+Set these for Production only, so preview deployments show sample data and never the real books.
 
 ### Syncing from the Tally PC
 
