@@ -8,7 +8,7 @@ import { buildCostCentreReport } from "../lib/cost-centres.ts";
 import { redirectWithQuery } from "../lib/redirect.ts";
 import { indefinite, resolveWords } from "../lib/words.ts";
 
-const sampleAgency = { ...JSON.parse(readFileSync("data/sample.json", "utf8")), isSample: true };
+const sampleAgency = { ...JSON.parse(readFileSync("tests/fixtures/agency.json", "utf8")), isSample: true };
 const generalFixture = { ...JSON.parse(readFileSync("tests/fixtures/general-business.json", "utf8")), isSample: false };
 
 test("general business books default to Sundry Creditors and customer/supplier/cost centre words", () => {

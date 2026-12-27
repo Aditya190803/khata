@@ -5,7 +5,7 @@ import { Brand } from "@/components/Brand";
 // Public, so it must never read the books. The pictures are of the made-up sample books.
 export const dynamic = "force-static";
 
-const REPO = "https://github.com/Aditya190803/khata-tally-dashboard";
+const REPO = "https://github.com/Aditya190803/khata";
 
 const DARK = "(prefers-color-scheme: dark)";
 const PHONE = "(max-width: 620px)";
@@ -38,7 +38,7 @@ export default function Landing() {
       <main>
         <section className="hero">
           <h1>Know who owes you, and who to pay next</h1>
-          <p>Khata turns your TallyPrime books into one clear page for agencies that work with influencers.</p>
+          <p>Khata turns your TallyPrime books into a clear dashboard of what to collect, what to pay and what is late.</p>
           <Link href="/login" className="button">
             Sign in <ArrowRight size={17} />
           </Link>
@@ -52,14 +52,40 @@ export default function Landing() {
         </section>
 
         <section className="site-block">
-          <h2>Every client and influencer in one list</h2>
-          <p>See the balance, what is late and by how long. Open a name for its bills and the full statement from Tally.</p>
+          <h2>Every customer and supplier in one list</h2>
+          <p>
+            See the balance, what is late and by how long. Open a name for its bills and the full statement. It works from
+            the groups already in your Tally, whatever your business sells.
+          </p>
           <Shot
-            name="clients"
+            name="customers"
             width={1280}
             height={600}
-            alt="The clients page: each client with invoiced, received, outstanding and late amounts and the oldest open bill"
+            alt="The customers page: each customer with invoiced, received, outstanding and late amounts and the oldest open bill"
           />
+        </section>
+
+        <section className="site-block duo">
+          <div>
+            <h2>Reminders already written</h2>
+            <p>Each late customer has a message listing their bills. Open it in WhatsApp or email and send it yourself.</p>
+            <Shot
+              name="reminder"
+              width={588}
+              height={566}
+              alt="A payment reminder listing the late invoices, with buttons to open it in WhatsApp or email"
+            />
+          </div>
+          <div>
+            <h2>GST and TDS added up</h2>
+            <p>What you charged, what you paid and what is still to pay, month by month. Handy before a call with your CA.</p>
+            <Shot
+              name="tax"
+              width={728}
+              height={500}
+              alt="The GST and TDS page: tax charged on sales, paid on purchases, paid to the government and still to pay"
+            />
+          </div>
         </section>
 
         <section className="site-block facts">

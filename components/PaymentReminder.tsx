@@ -38,11 +38,11 @@ export function PaymentReminder({
     <section className="block no-print">
       <h2>Payment reminder</h2>
       <p className="sub">
-        Edit the message if needed, then copy it or open WhatsApp or email. Nothing is sent automatically.
-        {!validPhone && !validEmail && " No phone or email in Tally; choose the contact when the app opens."}
+        Change the wording if you like. Nothing is sent until you send it yourself.
+        {!validPhone && !validEmail && " Tally has no phone or email for them, so you pick the contact."}
       </p>
 
-      <div style={{ display: "grid", gap: "12px", marginTop: "12px", maxWidth: "68ch" }}>
+      <div className="reminder">
         <div className="field">
           <label htmlFor="reminder-subject">Email subject</label>
           <input
@@ -56,36 +56,22 @@ export function PaymentReminder({
           <label htmlFor="reminder-body">Message</label>
           <textarea
             id="reminder-body"
-            rows={10}
+            rows={initialBody.split("\n").length + 1}
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "10px 12px",
-              border: "1px solid var(--field)",
-              borderRadius: "var(--radius)",
-              background: "var(--surface)",
-              color: "var(--ink)",
-              font: "inherit",
-            }}
           />
         </div>
 
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
-          <button type="button" className="button" onClick={copy} aria-live="polite">
-            <Copy size={15} /> {copied ? "Copied" : "Copy"}
-          </button>
-          <a
-            className="button"
-            href={whatsappHref(body, phone)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <div className="actions">
+          <a className="button small" href={whatsappHref(body, phone)} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={15} /> Open in WhatsApp
           </a>
-          <a className="button" href={mailtoHref(subject, body, email)}>
+          <a className="button quiet" href={mailtoHref(subject, body, email)}>
             <Mail size={15} /> Open in email
           </a>
+          <button type="button" className="button quiet" onClick={copy} aria-live="polite">
+            <Copy size={15} /> {copied ? "Copied" : "Copy message"}
+          </button>
         </div>
       </div>
     </section>

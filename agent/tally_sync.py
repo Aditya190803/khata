@@ -64,6 +64,7 @@ SYNC_TOKEN = ""
 SYNC_EVERY = 300
 SYNC_FROM = ""
 SYNC_PRIOR_YEAR = True
+_prior_year: dict = {}  # last year's vouchers, read once a day because they rarely change
 
 
 def _truthy(value: str, default: bool = True) -> bool:
@@ -370,6 +371,9 @@ def push(payload: dict) -> None:
                 raise RuntimeError(f"Push failed with HTTP {resp.status}")
         return
     except urllib.error.HTTPError as exc:
+        # Better this year's books without last year's than nothing at all.
+        if exc.code == 413 and "prior_vouchers" in payload:
+            return push({k: v for k, v in payload.items() if k != "prior_vouchers"})
         # Older servers reject gzipped bodies with 400 ("body is not JSON") or 415/501.
         if exc.code not in (400, 415, 501):
             raise
@@ -399,6 +403,15 @@ def prior_year_range(start: date) -> tuple[date, date]:
     return prev_start, start - timedelta(days=1)
 
 
+def fetch_prior_year(start: date, today: date) -> list:
+    key = (COMPANY, start, today)
+    if key not in _prior_year:
+        vouchers = fetch_vouchers(*prior_year_range(start))
+        _prior_year.clear()
+        _prior_year[key] = vouchers
+    return _prior_year[key]
+
+
 def read_books() -> dict:
     today = date.today()
     start = period_start(today)
@@ -411,17 +424,6 @@ def read_books() -> dict:
         "vouchers": fetch_vouchers(start, today),
         "bills": None,
     }
-    # Optional previous-year vouchers for year-on-year comparisons. Kept separate so
-    # opening balances and the current-year totals check are never disturbed, and any
-    # failure here never breaks the main sync.
-    if SYNC_PRIOR_YEAR:
-        try:
-            prev_start, prev_end = prior_year_range(start)
-            prior = fetch_vouchers(prev_start, prev_end)
-            if prior:
-                payload["prior_vouchers"] = prior
-        except Exception as exc:  # noqa: BLE001
-            print(f"Could not read previous-year vouchers, continuing without them: {exc}", file=sys.stderr)
     # Bill-wise outstanding gives the dashboard Tally's own due dates and lateness.
     # Without it the dashboard works bills out from vouchers, and says so.
     try:
@@ -431,6 +433,15 @@ def read_books() -> dict:
         )
     except Exception as exc:  # noqa: BLE001
         print(f"Could not read bill-wise outstanding, sending without it: {exc}", file=sys.stderr)
+    # Last year's vouchers, for comparisons only. They come last and stay separate, so they can
+    # disturb neither the balances nor the totals check, and a failure here never stops the sync.
+    if SYNC_PRIOR_YEAR:
+        try:
+            prior = fetch_prior_year(start, today)
+            if prior:
+                payload["prior_vouchers"] = prior
+        except Exception as exc:  # noqa: BLE001
+            print(f"Could not read previous-year vouchers, continuing without them: {exc}", file=sys.stderr)
     return payload
 
 

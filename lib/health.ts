@@ -27,7 +27,7 @@ export type HealthReport = {
  * Returns only status and threshold, never company names or figures.
  */
 export function evaluateHealth(
-  books: SyncPayload | Books | null,
+  books: Pick<SyncPayload | Books, "synced_at"> | null,
   now = new Date(),
   maxHours = staleAfterHours(),
 ): HealthReport {

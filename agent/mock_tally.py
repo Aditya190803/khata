@@ -4,7 +4,7 @@ Serves data/sample.json in the XML shapes tally_sync.py asks for:
 company, group, ledger, voucher type and voucher collections, and the Bills Receivable / Bills Payable reports.
 
     python agent/mock_tally.py            # listens on http://localhost:9000
-    TALLY_COMPANY="Saffron Street Media LLP" SYNC_URL=http://localhost:3000/api/tally/sync \\
+    TALLY_COMPANY="Nilgiri Homeware LLP" SYNC_URL=http://localhost:3000/api/tally/sync \\
       SYNC_TOKEN=dev-token python agent/tally_sync.py --once
 
 It answers like Tally but is not Tally: test against a real copy before relying on it.

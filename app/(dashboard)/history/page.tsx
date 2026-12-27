@@ -16,16 +16,13 @@ export default async function HistoryPage() {
         <div>
           <h1>History</h1>
           <p className="sub">
-            One copy of the books is kept per day for the last {MAX_HISTORY_DAYS} days.
+            The last copy of each day is kept for {MAX_HISTORY_DAYS} days.{" "}
+            {isOwner
+              ? "Restoring one shows it on the dashboard until the next sync from Tally."
+              : "Only the owner can restore one."}
           </p>
         </div>
       </header>
-
-      <p className="notice" role="note">
-        {isOwner
-          ? "Restoring a copy replaces what the dashboard shows now. You can undo a restore from this page, and the next sync from Tally will replace the restored copy."
-          : "You are signed in as an accountant. Only the owner can restore a past copy."}
-      </p>
 
       <HistoryList entries={entries} undo={undo} canRestore={isOwner} />
     </>

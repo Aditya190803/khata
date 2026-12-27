@@ -28,12 +28,13 @@ test("clientAddress uses Vercel header on Vercel and resists spoofed x-forwarded
   });
   assert.equal(clientAddress(selfHostedHeaders, {}), "198.51.100.42");
 
-  // x-real-ip wins over x-forwarded-for outside Vercel.
+  // The proxy adds the last x-forwarded-for entry itself; a visitor could have sent x-real-ip.
   const nginxHeaders = new Headers({
     "x-real-ip": "198.51.100.7",
     "x-forwarded-for": "1.1.1.1, 198.51.100.42",
   });
-  assert.equal(clientAddress(nginxHeaders, {}), "198.51.100.7");
+  assert.equal(clientAddress(nginxHeaders, {}), "198.51.100.42");
+  assert.equal(clientAddress(new Headers({ "x-real-ip": "198.51.100.7" }), {}), "198.51.100.7");
 
   assert.equal(clientAddress(new Headers(), {}), "unknown");
 });

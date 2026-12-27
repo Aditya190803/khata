@@ -112,7 +112,8 @@ h2 {
 
 .sub a,
 .notice a,
-.block-head a {
+.steps p a,
+.block-head a:not(.button) {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
@@ -120,7 +121,8 @@ h2 {
 
 .sub a:hover,
 .notice a:hover,
-.block-head a:hover {
+.steps p a:hover,
+.block-head a:not(.button):hover {
   text-decoration-color: currentColor;
 }
 
@@ -171,9 +173,14 @@ h2 {
   color: var(--page);
 }
 
-.nav {
+.nav,
+.nav-group {
   display: grid;
   gap: 2px;
+}
+
+.nav {
+  gap: 24px;
 }
 
 .nav a {
@@ -246,6 +253,27 @@ h2 {
   background: var(--surface);
 }
 
+.notice.with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.with-action p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.notice.token {
+  padding: 18px 20px;
+}
+
+.notice.token h2 {
+  margin: 0;
+}
+
 .footnote {
   margin: 40px 0 0;
   max-width: 76ch;
@@ -261,6 +289,25 @@ h2 {
   margin: 0;
   padding: 18px 0;
   border-block: 1px solid var(--line-strong);
+}
+
+.figures.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.figures.period {
+  margin-top: 16px;
+  border-top-color: var(--line);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.figures.period dd:not(.note) {
+  font-size: 20px;
+}
+
+.over-figures {
+  margin-bottom: 12px;
 }
 
 .figures > div {
@@ -311,13 +358,26 @@ h2 {
   gap: 16px;
 }
 
-.block-head a {
+.block-head a:not(.button) {
   color: var(--ink-2);
   font-size: 13px;
 }
 
 .block table.data {
   margin-top: 12px;
+}
+
+.block h3 {
+  font-size: 14px;
+}
+
+.block-head:has(.button, .picker) {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sub-block {
+  margin-top: 32px;
 }
 
 .after {
@@ -370,7 +430,7 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 12px 8px 0;
+  padding: 16px 12px 8px 0;
   color: var(--ink-2);
   font-size: 13px;
 }
@@ -733,6 +793,7 @@ table.data .empty {
 }
 
 .button {
+  border: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -754,6 +815,76 @@ table.data .empty {
 .button:active,
 .copy button:active {
   transform: translateY(1px);
+}
+
+/* The everyday button: exports, print, cancel. One solid button per task at most. */
+.button.quiet,
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.button.quiet {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  background: var(--hover);
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+td.r .actions {
+  justify-content: flex-end;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dates {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dates label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.dates input {
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.reminder {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 16px;
 }
 
 .steps {
@@ -933,6 +1064,24 @@ table.data .empty {
   font-size: 16px;
 }
 
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.reminder .field input {
+  height: 38px;
+  font-size: inherit;
+}
+
+.field textarea:focus-visible,
 .field input:focus-visible {
   outline-offset: 0;
   border-radius: var(--radius);
@@ -977,7 +1126,6 @@ table.data .empty {
 }
 
 button.button {
-  border: 0;
   font-family: inherit;
   cursor: pointer;
 }
@@ -1079,6 +1227,34 @@ button.button:disabled {
   text-wrap: pretty;
 }
 
+/* Two pictures side by side, each under its own words. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+
+.duo > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.duo h2 {
+  font-size: 22px;
+}
+
+.duo p {
+  max-width: 46ch;
+  margin: 10px 0 28px;
+  color: var(--ink-2);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.duo figure {
+  margin-top: auto;
+}
+
 .facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -1123,11 +1299,11 @@ button.button:disabled {
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1100px) {
-  .figures {
+  .figures:not(.three) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 20px;
   }
-  .figures > div:nth-child(odd) {
+  .figures:not(.three) > div:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
   }
@@ -1163,7 +1339,11 @@ button.button:disabled {
     padding: 0 8px;
     display: flex;
     overflow-x: auto;
+    gap: 0;
     scrollbar-width: none;
+  }
+  .nav-group {
+    display: contents;
   }
   .nav a {
     min-height: 40px;
@@ -1205,6 +1385,7 @@ button.button:disabled {
   .site-block {
     padding-top: 64px;
   }
+  .duo,
   .facts,
   .facts dl {
     grid-template-columns: minmax(0, 1fr);
@@ -1228,11 +1409,42 @@ button.button:disabled {
   .figures > div {
     padding: 0 0 0 14px;
   }
-  .figures > div:nth-child(odd) {
+  .figures:not(.three) > div:nth-child(odd) {
     padding-right: 10px;
   }
-  .optional {
+  .figures.period dd:not(.note) {
+    font-size: 19px;
+  }
+  .figures.three {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .figures.three > div {
+    padding: 0;
+    border-left: 0;
+  }
+  .picker .seg-control {
+    width: 100%;
+  }
+  .picker .seg-control button {
+    flex: 1;
+    padding: 0 4px;
+    line-height: 1.2;
+  }
+  .picker,
+  .dates {
+    width: 100%;
+  }
+  .reminder .field :is(input, textarea),
+  .dates input {
+    font-size: 16px;
+  }
+  .optional,
+  .button.print {
     display: none;
+  }
+  .entry .mono {
+    display: block;
   }
   .due {
     --unit: 88px;

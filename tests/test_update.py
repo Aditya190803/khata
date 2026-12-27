@@ -7,6 +7,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent"))
@@ -54,6 +55,11 @@ class _FakeReleaseServer:
 
 
 class AppUpdateTests(unittest.TestCase):
+    def test_new_exe_unpacks_itself_instead_of_using_the_old_ones_files(self):
+        with mock.patch.object(upd.subprocess, "Popen") as popen:
+            upd._start_fresh(["KhataSync.exe"])
+        self.assertEqual(popen.call_args.kwargs["env"]["PYINSTALLER_RESET_ENVIRONMENT"], "1")
+
     def test_repo_constant_and_https_github_host_policy(self):
         self.assertEqual(upd.GITHUB_REPO, "Aditya190803/khata")
         self.assertIn(upd.GITHUB_REPO, upd.releases_api_url())

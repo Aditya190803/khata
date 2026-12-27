@@ -145,3 +145,16 @@ test("prior_vouchers enables YoY comparison without disturbing totals check or c
   assert.equal(r.comparison.receivedChangePct, 50);
   assert.equal(r.comparison.paidChangePct, 50);
 });
+
+test("no comparison when last year is only partly synced", () => {
+  const v = (guid, date) => ({
+    guid, date, type: "Sales", base_type: "Sales", number: guid,
+    entries: [{ ledger: "Haldi Foods", amount: -100 }, { ledger: "Sales", amount: 100 }],
+  });
+  const books = makeBooks([v("a", "2026-06-01")], [v("b", "2025-06-01")]);
+  const report = (from, to) =>
+    buildReport(books, resolvePeriod({ range: "custom", from, to }, books.synced_at.slice(0, 10), "2026-04-01"));
+  assert.ok(report("2026-04-01", "2026-12-01").comparison);
+  assert.equal(report("2025-04-01", "2026-12-01").comparison, null);
+  assert.equal(report("2025-04-01", "2026-12-01").entriesFrom, "2025-04-01");
+});

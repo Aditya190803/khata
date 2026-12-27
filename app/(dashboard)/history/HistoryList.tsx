@@ -29,40 +29,36 @@ export function HistoryList({
 
   return (
     <>
-      {feedback && (
+      {/* After a restore, the undo box below already says what happened. */}
+      {feedback && !(feedback.status === "ok" && undo) && (
         <p className="notice" role="status">
           {feedback.message}
         </p>
       )}
 
       {canRestore && undo && (
-        <section className="block">
-          <div className="notice">
-            <p style={{ margin: "0 0 10px" }}>
-              You restored the copy from {shortDate(undo.restoredDay)}. You can undo this and go back to{" "}
-              {undo.company} ({shortDate(undo.syncedAt)}).
-            </p>
-            <form action={undoAction}>
-              <button type="submit" className="button" disabled={undoPending}>
-                {undoPending ? "Undoing" : "Undo restore"}
-              </button>
-            </form>
-          </div>
-        </section>
+        <form action={undoAction} className="notice with-action">
+          <p>
+            The dashboard is showing the copy from {shortDate(undo.restoredDay)}. Undo to go back to the books synced on{" "}
+            {shortDate(undo.syncedAt)}.
+          </p>
+          <button type="submit" className="button quiet" disabled={undoPending}>
+            {undoPending ? "Undoing" : "Undo restore"}
+          </button>
+        </form>
       )}
 
-      <section className="block">
-        <h2>Saved daily copies</h2>
+      <section>
         <div className="table-scroll">
           <table className="data">
             <thead>
               <tr>
                 <th>Date</th>
-                <th>Company</th>
-                <th className="r">Ledgers</th>
-                <th className="r">Vouchers</th>
-                <th className="r">Open bills</th>
-                {canRestore && <th className="r">Action</th>}
+                <th className="optional">Company</th>
+                <th className="r optional">Ledgers</th>
+                <th className="r optional">Entries</th>
+                <th className="r optional">Open bills</th>
+                {canRestore && <th className="r"><span className="sr">Restore</span></th>}
               </tr>
             </thead>
             <tbody>
@@ -71,13 +67,13 @@ export function HistoryList({
                 return (
                   <tr key={entry.day}>
                     <td>
-                      <strong>{shortDate(entry.day)}</strong>
-                      <span className="under mono">{entry.syncedAt}</span>
+                      <span className="strong">{shortDate(entry.day)}</span>
+                      <span className="under">Last sync at {entry.syncedAt.slice(11, 16)}</span>
                     </td>
-                    <td>{entry.company}</td>
-                    <td className="r">{entry.ledgers}</td>
-                    <td className="r">{entry.vouchers}</td>
-                    <td className="r">{entry.bills === null ? "-" : entry.bills}</td>
+                    <td className="wrap optional">{entry.company}</td>
+                    <td className="r optional">{entry.ledgers}</td>
+                    <td className="r optional">{entry.vouchers}</td>
+                    <td className="r optional">{entry.bills === null ? "-" : entry.bills}</td>
                     {canRestore && (
                       <td className="r">
                         {confirming ? (
@@ -86,15 +82,15 @@ export function HistoryList({
                               setConfirmDay(null);
                               await restoreAction(fd);
                             }}
-                            style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}
+                            className="actions"
                           >
                             <input type="hidden" name="day" value={entry.day} />
-                            <span className="muted">Replace current copy?</span>
-                            <button type="submit" className="button" disabled={restorePending}>
-                              {restorePending ? "Restoring" : "Confirm restore"}
+                                                        <button type="submit" className="button small" disabled={restorePending}>
+                              Show this copy
                             </button>
                             <button
                               type="button"
+                              className="button quiet"
                               onClick={() => setConfirmDay(null)}
                               disabled={restorePending}
                             >
@@ -104,6 +100,8 @@ export function HistoryList({
                         ) : (
                           <button
                             type="button"
+                            className="button quiet"
+                            aria-label={`Restore ${shortDate(entry.day)}`}
                             onClick={() => setConfirmDay(entry.day)}
                             disabled={restorePending}
                           >
@@ -118,7 +116,7 @@ export function HistoryList({
               {entries.length === 0 && (
                 <tr>
                   <td colSpan={canRestore ? 6 : 5} className="empty">
-                    No daily copies saved yet. One copy is saved each day when Tally syncs.
+                    No copies yet. The first is saved the next time Tally syncs.
                   </td>
                 </tr>
               )}

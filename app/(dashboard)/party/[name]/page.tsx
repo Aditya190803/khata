@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "runeicons-react/icons/ArrowLeft";
+import { DownloadCsv } from "@/components/DownloadCsv";
 import { PaymentReminder } from "@/components/PaymentReminder";
 import { PrintButton } from "@/components/PrintButton";
 import { DueStatus } from "@/components/Status";
@@ -43,8 +44,8 @@ export default async function Party({ params }: { params: Promise<{ name: string
             {isCustomer ? words.Customer : words.Supplier}, {report.fyLabel}
           </p>
         </div>
-        <div className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
-          <a href={`/api/export?what=statement&party=${slug(row.name)}`}>Download statement CSV</a>
+        <div className="actions">
+          <DownloadCsv href={`/api/export?what=statement&party=${slug(row.name)}`} label="Statement CSV" />
           <PrintButton />
         </div>
       </div>
@@ -93,8 +94,8 @@ export default async function Party({ params }: { params: Promise<{ name: string
             <thead>
               <tr>
                 <th>Bill</th>
-                <th>Date</th>
-                <th>Due</th>
+                <th className="optional">Date</th>
+                <th className="optional">Due</th>
                 <th>Status</th>
                 <th className="r">Pending</th>
               </tr>
@@ -103,8 +104,8 @@ export default async function Party({ params }: { params: Promise<{ name: string
               {bills.map((b) => (
                 <tr key={`${b.ref}-${b.date}`}>
                   <td className="mono">{b.ref}</td>
-                  <td className="muted">{shortDate(b.date)}</td>
-                  <td className="muted">{shortDate(b.due_date)}</td>
+                  <td className="muted optional">{shortDate(b.date)}</td>
+                  <td className="muted optional">{shortDate(b.due_date)}</td>
                   <td>
                     <DueStatus overdueDays={b.overdueDays} dueIn={b.dueIn} />
                   </td>
@@ -141,7 +142,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
               <tr>
                 <th>Date</th>
                 <th>Entry</th>
-                <th>Narration</th>
+                <th className="optional">Narration</th>
                 <th className="r">{w.up}</th>
                 <th className="r">{w.down}</th>
                 <th className="r">Balance</th>
@@ -151,12 +152,10 @@ export default async function Party({ params }: { params: Promise<{ name: string
               {lines.map((l, i) => (
                 <tr key={`${l.number}-${i}`}>
                   <td className="muted">{shortDate(l.date)}</td>
-                  <td>
+                  <td className="entry">
                     {l.type} <span className="mono faint">{l.number}</span>
                   </td>
-                  <td className="muted wrap">
-                    {l.narration}
-                  </td>
+                  <td className="muted wrap optional">{l.narration}</td>
                   <td className="r">{l.raises ? rupees(l.raises) : ""}</td>
                   <td className="r">{l.settles ? rupees(l.settles) : ""}</td>
                   <td className="r">{rupees(l.balance)}</td>
@@ -165,8 +164,9 @@ export default async function Party({ params }: { params: Promise<{ name: string
             </tbody>
             <tfoot>
               <tr>
-                <td colSpan={5}>Opening balance</td>
-                <td className="r">{rupees(opening)}</td>
+                <td colSpan={2}>Opening balance</td>
+                <td className="optional" />
+                <td colSpan={3} className="r">{rupees(opening)}</td>
               </tr>
             </tfoot>
           </table>

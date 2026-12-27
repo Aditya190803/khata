@@ -102,3 +102,18 @@ test("a failed history write does not fail the sync", async () => {
   const ok = await recordHistorySafe(makeSnapshot("2026-12-15"), brokenStore);
   assert.equal(ok, false);
 });
+
+test("the history list opens the index, not every copy", async () => {
+  const files = new Map();
+  const reads = [];
+  const store = {
+    read: async (k) => (reads.push(k), files.get(k) ?? null),
+    write: async (k, v) => void files.set(k, v),
+    del: async (k) => void files.delete(k),
+    list: async (p) => [...files.keys()].filter((k) => k.startsWith(p)),
+  };
+  for (const day of ["2026-12-01", "2026-12-02"]) await saveDailyHistory(makeSnapshot(day), store);
+  reads.length = 0;
+  assert.equal((await listHistory(store)).entries.length, 2);
+  assert.ok(!reads.some((k) => /\d{4}-\d{2}-\d{2}/.test(k)), reads.join());
+});

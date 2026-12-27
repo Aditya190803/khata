@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth";
+import { hasLogin } from "@/lib/session";
 import { rotateSyncToken } from "@/lib/sync-token";
 
 export type SyncTokenActionState = {
@@ -18,13 +19,22 @@ export async function createSyncTokenAction(
   if (!auth.ok) {
     return { status: "error", message: auth.error, token: null, createdAt: null };
   }
+  // Without a password anyone could open the dashboard, so it must not start taking real books.
+  if (process.env.NODE_ENV === "production" && !hasLogin()) {
+    return {
+      status: "error",
+      message: "Set DASHBOARD_PASSWORD on the server first, so that only you can see the books.",
+      token: null,
+      createdAt: null,
+    };
+  }
   try {
     const { token, createdAt } = await rotateSyncToken();
     revalidatePath("/sync-token");
     return {
       status: "ok",
       message:
-        "New sync token created. Copy it now because it will not be shown again, and update the token in Khata Sync.",
+        "New sync token created.",
       token,
       createdAt,
     };

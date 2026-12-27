@@ -50,3 +50,8 @@ test("WhatsApp and mailto links use optional contact details safely and fall bac
   );
   assert.equal(mailtoHref("Sub", "Body", undefined), "mailto:?subject=Sub&body=Body");
 });
+
+test("a leading 0 is dropped and landlines are left out of WhatsApp", () => {
+  assert.equal(normalizeWhatsAppPhone("098200 00000"), "919820000000");
+  assert.equal(normalizeWhatsAppPhone("022-2555 0100"), null);
+});

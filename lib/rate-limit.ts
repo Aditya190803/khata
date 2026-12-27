@@ -46,8 +46,8 @@ function lastIp(header: string | null): string | null {
  * Determine the visitor's IP address without trusting spoofable client headers
  * more than needed.
  * - On Vercel: trust platform-set x-vercel-forwarded-for / x-real-ip.
- * - Elsewhere (Docker / reverse proxy): prefer x-real-ip, then the rightmost
- *   x-forwarded-for entry (appended by the proxy rather than prepended by client).
+ * - Elsewhere (Docker / reverse proxy): the rightmost x-forwarded-for entry, which the
+ *   proxy adds itself. x-real-ip is a fallback, because not every proxy overwrites it.
  */
 export function clientAddress(
   headers: Pick<Headers, "get">,
@@ -57,10 +57,10 @@ export function clientAddress(
     const platformIp = firstIp(headers.get("x-vercel-forwarded-for")) ?? firstIp(headers.get("x-real-ip"));
     if (platformIp) return platformIp;
   }
-  const realIp = firstIp(headers.get("x-real-ip"));
-  if (realIp) return realIp;
   const forwarded = lastIp(headers.get("x-forwarded-for"));
   if (forwarded) return forwarded;
+  const realIp = firstIp(headers.get("x-real-ip"));
+  if (realIp) return realIp;
   return "unknown";
 }
 

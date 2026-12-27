@@ -59,8 +59,9 @@ export function buildReminder({
  */
 export function normalizeWhatsAppPhone(raw: string | undefined | null): string | null {
   if (!raw) return null;
-  const digits = raw.replace(/\D/g, "");
-  if (digits.length === 10) return `91${digits}`;
+  // Indian numbers are often written with a leading 0. Landlines have no WhatsApp.
+  const digits = raw.replace(/\D/g, "").replace(/^0+/, "");
+  if (digits.length === 10) return /^[6-9]/.test(digits) ? `91${digits}` : null;
   if (digits.length >= 11 && digits.length <= 15) return digits;
   return null;
 }

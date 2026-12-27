@@ -26,64 +26,51 @@ export function SyncTokenPanel({ status }: { status: SyncTokenStatus }) {
       )}
 
       {state.status === "ok" && state.token && (
-        <section className="block">
-          <div className="notice" role="status">
-            <p style={{ margin: "0 0 8px" }}>
-              <strong>Save this sync token now. It is shown only once.</strong>
-            </p>
-            <CopyText text={state.token} />
-            <p className="sub">
-              The previous token has stopped working immediately. Open Khata Sync on the Tally PC (right-click the tray
-              icon, choose Settings, paste this token into Sync token, and click Save) or update{" "}
-              <code className="mono">sync_token</code> in <code className="mono">khata.ini</code>.
-            </p>
-          </div>
-        </section>
+        <div className="notice token" role="status">
+          <h2>Copy your new token now</h2>
+          <p className="sub">It is shown only once, and the old one has stopped working.</p>
+          <CopyText text={state.token} />
+          <p className="sub">
+            On the Tally PC, right-click the Khata icon by the clock, choose Settings, paste it into Sync token and save.
+          </p>
+        </div>
       )}
 
-      <section className="block">
-        <h2>Current token</h2>
-        <p className="sub">
+      <section>
+        <p>
           {status.source === "stored" && status.createdAt
-            ? `Active token created on ${shortDate(status.createdAt)} (stored only as a hash; SYNC_TOKEN environment variable is no longer used).`
+            ? `The current token was created on ${shortDate(status.createdAt)}.`
             : status.source === "env"
-              ? "Using the SYNC_TOKEN environment variable on the server. Creating a token here replaces it immediately."
-              : "No sync token is set yet. Create one below to let Khata Sync push books here."}
+              ? "The current token is the SYNC_TOKEN set on the server. A new one made here replaces it."
+              : "There is no token yet, so Tally can't sync to this dashboard."}
         </p>
 
-        <div style={{ marginTop: "16px" }}>
-          {status.configured && !confirming ? (
-            <button type="button" className="button" onClick={() => setConfirming(true)}>
-              Create new sync token
-            </button>
-          ) : (
-            <form
-              action={async () => {
-                setConfirming(false);
-                await action();
-              }}
-              style={{ display: "inline-flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}
-            >
-              {status.configured && (
-                <span className="muted">
-                  The current token will stop working right away and Khata Sync will need the new one.
-                </span>
-              )}
-              <button type="submit" className="button" disabled={pending}>
-                {pending
-                  ? "Creating"
-                  : status.configured
-                    ? "Confirm and replace token"
-                    : "Create sync token"}
+        {status.configured && !confirming ? (
+          <button type="button" className="button quiet" onClick={() => setConfirming(true)}>
+            Replace token
+          </button>
+        ) : (
+          <form
+            action={async () => {
+              setConfirming(false);
+              await action();
+            }}
+          >
+            {status.configured && (
+              <p>Syncing stops until you paste the new token into Khata Sync on the Tally PC.</p>
+            )}
+            <div className="actions">
+              <button type="submit" className="button small" disabled={pending}>
+                {pending ? "Creating" : status.configured ? "Replace it now" : "Create token"}
               </button>
               {status.configured && (
-                <button type="button" onClick={() => setConfirming(false)} disabled={pending}>
+                <button type="button" className="button quiet" onClick={() => setConfirming(false)} disabled={pending}>
                   Cancel
                 </button>
               )}
-            </form>
-          )}
-        </div>
+            </div>
+          </form>
+        )}
       </section>
     </>
   );

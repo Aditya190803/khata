@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { ArrowDownToLine } from "runeicons-react/icons/ArrowDownToLine";
 import { Contact } from "runeicons-react/icons/Contact";
 import { History } from "runeicons-react/icons/History";
@@ -22,29 +23,40 @@ export function Nav({
   words?: Words;
 }) {
   const path = usePathname();
-  const links = [
-    { href: "/overview", label: "Overview", Icon: House, show: true },
-    { href: "/customers", label: words.Customers, Icon: Contact, show: true },
-    { href: "/suppliers", label: words.Suppliers, Icon: Users, show: true },
-    { href: "/cost-centres", label: words.CostCentres, Icon: Layers2, show: showCostCentres },
-    { href: "/tax", label: "GST & TDS", Icon: Receipt, show: true },
-    { href: "/history", label: "History", Icon: History, show: true },
-    { href: "/sync-token", label: "Sync token", Icon: Lock, show: isOwner },
-    { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine, show: true },
+  const nav = useRef<HTMLElement>(null);
+
+  // On a phone the links scroll sideways, so bring the current one into view.
+  useEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    if (nav.current && current) nav.current.scrollLeft = current.offsetLeft - nav.current.offsetLeft - 16;
+  }, [path]);
+
+  const groups = [
+    [
+      { href: "/overview", label: "Overview", Icon: House },
+      { href: "/customers", label: words.Customers, Icon: Contact },
+      { href: "/suppliers", label: words.Suppliers, Icon: Users },
+      ...(showCostCentres ? [{ href: "/cost-centres", label: words.CostCentres, Icon: Layers2 }] : []),
+      { href: "/tax", label: "GST and TDS", Icon: Receipt },
+    ],
+    [
+      { href: "/history", label: "History", Icon: History },
+      ...(isOwner ? [{ href: "/sync-token", label: "Sync token", Icon: Lock }] : []),
+      { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine },
+    ],
   ];
   return (
-    <nav className="nav" aria-label="Sections">
-      {links
-        .filter((l) => l.show)
-        .map(({ href, label, Icon }) => {
-          const active = path.startsWith(href);
-          return (
-            <Link key={href} href={href} aria-current={active ? "page" : undefined}>
+    <nav className="nav" aria-label="Sections" ref={nav}>
+      {groups.map((links, i) => (
+        <div key={i} className="nav-group">
+          {links.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
               <Icon size={17} />
               <span>{label}</span>
             </Link>
-          );
-        })}
+          ))}
+        </div>
+      ))}
     </nav>
   );
 }

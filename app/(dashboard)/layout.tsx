@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ClockAlert } from "runeicons-react/icons/ClockAlert";
 import { LogOut } from "runeicons-react/icons/LogOut";
 import { RotateCw } from "runeicons-react/icons/RotateCw";
@@ -38,7 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             {hasLogin() && role === "accountant" && (
               <>
                 <br />
-                Accountant (view only)
+                Signed in as accountant
               </>
             )}
           </span>
@@ -54,10 +55,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <main className="page">
         {stale && (
           <p className="notice" role="status">
-            Books are out of date. Nothing has arrived from Tally for over{" "}
-            {staleThresholdLabel(health.staleAfterHours)} (last synced {ago(books.synced_at)},{" "}
-            {shortDate(books.synced_at)}). Check that Tally and Khata Sync are running on the office PC, or{" "}
-            <a href="/download">set it up again</a>.
+            Nothing has arrived from Tally for over {staleThresholdLabel(health.staleAfterHours)}. The last sync was{" "}
+            {ago(books.synced_at)}, on {shortDate(books.synced_at)}. Check that Tally and Khata Sync are running on the office PC, or{" "}
+            <Link href="/download">set it up again</Link>.
           </p>
         )}
         {children}

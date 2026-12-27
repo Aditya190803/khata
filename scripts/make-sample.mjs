@@ -1,4 +1,4 @@
-// Builds data/sample.json: a made-up ad agency's books in the same JSON shape
+// Builds data/sample.json: a made-up homeware wholesaler's books in the same JSON shape
 // that agent/tally_sync.py pushes. Every name and figure here is invented.
 //
 //   node scripts/make-sample.mjs
@@ -11,7 +11,9 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AS_OF = new Date("2026-12-15T00:00:00Z");
-const START = new Date("2026-01-05T00:00:00Z");
+const START = new Date("2025-04-03T00:00:00Z");
+/** The year the dashboard shows. Entries before it are sent apart, as the real app does. */
+const YEAR_START = "2026-04-01";
 
 // Small seeded PRNG (mulberry32) so the sample is stable between runs.
 let seed = 190803;
@@ -31,35 +33,36 @@ const DAY = 86400000;
 const addDays = (d, n) => new Date(d.getTime() + n * DAY);
 const iso = (d) => d.toISOString().slice(0, 10);
 
-// payDelay: days after the due date the brand usually pays (can be negative).
-const clients = [
-  { name: "Kesar Naturals Pvt Ltd", credit: 30, delay: [-6, 8], size: [2.2e5, 6.5e5], cadence: 1.6 },
-  { name: "Bluefin Fintech Pvt Ltd", credit: 45, delay: [0, 22], size: [4.5e5, 1.25e6], cadence: 1.0 },
-  { name: "Doodh Daily Foods LLP", credit: 30, delay: [10, 70], size: [1.4e5, 3.8e5], cadence: 1.4, stuck: ["2026-08"] },
-  { name: "Monsoon Footwear Co", credit: 45, delay: [-4, 12], size: [3.0e5, 9.0e5], cadence: 1.1 },
-  { name: "Tiffin Theory Hospitality", credit: 30, delay: [20, 90], size: [0.9e5, 2.4e5], cadence: 1.2, stuck: ["2026-07", "2026-09"] },
-  { name: "Pixelpine Games Studio", credit: 60, delay: [-10, 15], size: [5.0e5, 1.6e6], cadence: 0.7 },
-  { name: "Haldi House Skincare", credit: 30, delay: [0, 18], size: [1.8e5, 5.2e5], cadence: 1.3 },
-  { name: "UrbanRide EV Mobility", credit: 45, delay: [5, 35], size: [3.5e5, 1.1e6], cadence: 0.8 },
+// delay: days after the due date the customer usually pays (can be negative).
+const customers = [
+  { name: "Lakshmi Home Stores", credit: 30, delay: [-6, 8], size: [2.2e5, 6.5e5], cadence: 1.6 },
+  { name: "Urban Nest Interiors", credit: 45, delay: [0, 22], size: [4.5e5, 1.25e6], cadence: 1.0 },
+  { name: "Sharma Crockery House", credit: 30, delay: [10, 70], size: [1.4e5, 3.8e5], cadence: 1.4, stuck: ["2026-08"], phone: "98000 00001" },
+  { name: "Casa Verde Hotels Pvt Ltd", credit: 45, delay: [-4, 12], size: [3.0e5, 9.0e5], cadence: 1.1 },
+  { name: "Tiffin Theory Hospitality", credit: 30, delay: [20, 90], size: [0.9e5, 2.4e5], cadence: 1.2, stuck: ["2026-07", "2026-09"], email: "accounts@example.com" },
+  { name: "Northern Lights Retail LLP", credit: 60, delay: [-10, 15], size: [5.0e5, 1.6e6], cadence: 0.7 },
+  { name: "Haveli Gifts & Decor", credit: 30, delay: [0, 18], size: [1.8e5, 5.2e5], cadence: 1.3 },
+  { name: "Meridian Corporate Gifting", credit: 45, delay: [5, 35], size: [3.5e5, 1.1e6], cadence: 0.8 },
 ];
 
-const influencers = [
-  "Meera Wanders", "Kabir Codes", "The Chai Critic", "Zoya Fits",
-  "Arjun On Wheels", "Nimmi Bakes", "Pixel Pandit", "Sana Styles",
-  "Ishaan Explains", "Tara Talks Money", "Vikram Vlogs", "Lola Loves Food",
+const suppliers = [
+  "Moradabad Brass Works", "Khurja Pottery Co-op", "Channapatna Toys & Craft", "Sivakasi Print & Pack",
+  "Jaipur Block Textiles", "Anand Steel Utensils", "Firozabad Glass Udyog", "Kutch Weavers Guild",
+  "Coir House Alappuzha", "Pune Cartons Pvt Ltd", "Saharanpur Woodcraft", "Ambika Ceramics",
 ].map((name) => ({ name, credit: pick([15, 15, 30]), speed: between(0.2, 1) }));
 
-const campaignWords = [
-  "Diwali reels", "Monsoon drop", "App install push", "Festive gifting", "Summer launch",
-  "Creator meetup", "Product seeding", "Year-end sale", "Brand film cut-downs", "Instagram Live series",
-  "YouTube integration", "Republic Day offer", "Back to college", "Holi collab", "IPL tie-in",
+const lines = [
+  "Brass serveware", "Stoneware dinner sets", "Cotton table linen", "Glass tumblers", "Steel storage jars",
+  "Festive gift boxes", "Wooden trays", "Coir doormats", "Copper bottles", "Ceramic planters",
 ];
+/** Each one is a cost centre in Tally. */
+const channels = ["Retail shops", "Hotels and cafes", "Corporate gifting", "Online orders", "Exhibitions"];
 
 const vouchers = [];
 const receivableBills = [];
 const payableBills = [];
 let guidSeq = 1;
-let invoiceSeq = { "25-26": 412, "26-27": 1 };
+let invoiceSeq = { "25-26": 1, "26-27": 1 };
 let billSeq = 1;
 
 const fy = (d) => {
@@ -67,18 +70,17 @@ const fy = (d) => {
   const start = d.getUTCMonth() >= 3 ? y : y - 1;
   return `${String(start).slice(2)}-${String(start + 1).slice(2)}`;
 };
-const guid = () => `ssm-${String(guidSeq++).padStart(6, "0")}`;
+const guid = () => `nlg-${String(guidSeq++).padStart(6, "0")}`;
 
-// The other side of each entry. Tally's sign: negative = debit, positive = credit.
-const contra = { Sales: "Advertising Services", Purchase: "Influencer Fees", Receipt: "Current Account", Payment: "Current Account" };
+// Tally's sign: negative = debit, positive = credit. GST and TDS go to their own ledgers.
+const contra = { Sales: "Homeware Sales", Purchase: "Stock Purchases", Receipt: "Current Account", Payment: "Current Account" };
 const partySign = { Sales: -1, Payment: -1, Receipt: 1, Purchase: 1 };
 
-function voucher(date, type, number, party, amount, narration, costCentre = null) {
+function voucher(date, type, number, party, amount, narration, { costCentre = null, taxes = [] } = {}) {
   const signed = partySign[type] * Math.round(amount);
-  const counterEntry = { ledger: contra[type], amount: -signed };
-  if (costCentre) {
-    counterEntry.cost_centres = [{ name: costCentre, amount: -signed }];
-  }
+  // taxes: [ledger, amount in Tally's sign]
+  const other = { ledger: contra[type], amount: -signed - taxes.reduce((s, [, a]) => s + a, 0) };
+  if (costCentre) other.cost_centres = [{ name: costCentre, amount: other.amount }];
   vouchers.push({
     guid: guid(),
     date: iso(date),
@@ -86,29 +88,34 @@ function voucher(date, type, number, party, amount, narration, costCentre = null
     base_type: type,
     number,
     narration,
-    entries: [
-      { ledger: party, amount: signed },
-      counterEntry,
-    ],
+    entries: [{ ledger: party, amount: signed }, other, ...taxes.map(([ledger, a]) => ({ ledger, amount: a }))],
   });
 }
 
-for (const c of clients) {
+/** Half central and half state GST, at 18% in all. */
+const gst = (net, side) => {
+  const half = Math.round(net * 0.09);
+  const sign = side === "Output" ? 1 : -1;
+  return { total: half * 2, taxes: [[`${side} CGST`, sign * half], [`${side} SGST`, sign * half]] };
+};
+
+for (const c of customers) {
   let d = addDays(START, int(0, 20));
   while (d < addDays(AS_OF, -2)) {
-    const campaign = pick(campaignWords);
+    const line = pick(lines);
     const net = round(between(...c.size), 1000);
-    const gross = Math.round(net * 1.18); // 18% GST on ad services
+    const tax = gst(net, "Output");
+    const gross = net + tax.total;
     const f = fy(d);
     const seqNum = invoiceSeq[f]++;
-    const number = `SSM/${f}/${String(seqNum).padStart(4, "0")}`;
+    const number = `NH/${f}/${String(seqNum).padStart(4, "0")}`;
     const due = addDays(d, c.credit);
-    // Assign Tally cost centres to most campaigns, leaving every 7th unallocated so
-    // unallocated amounts show up openly in the sample books too.
-    const costCentre = seqNum % 7 === 0 ? null : `${c.name.split(" ")[0]}: ${campaign}`;
-    voucher(d, "Sales", number, c.name, gross, `${campaign}, ${c.name.split(" ")[0]}`, costCentre);
+    // Every 7th invoice has no cost centre, as happens in real books.
+    const costCentre = seqNum % 7 === 0 ? null : c.name.includes("Hotels") || c.name.includes("Hospitality") ? channels[1]
+      : c.name.includes("Corporate") ? channels[2] : pick([channels[0], channels[0], channels[3], channels[4]]);
+    voucher(d, "Sales", number, c.name, gross, line, { costCentre, taxes: tax.taxes });
 
-    // When does the brand pay? Sometimes in two parts.
+    // When does the customer pay? Sometimes in two parts.
     const payDay = addDays(due, int(...c.delay));
     const split = rand() < 0.22 || (c.stuck || []).includes(iso(d).slice(0, 7));
     const parts = split ? [round(gross * between(0.4, 0.6), 1000), null] : [gross];
@@ -126,26 +133,25 @@ for (const c of clients) {
       receivableBills.push({ party: c.name, ref: number, date: iso(d), due_date: iso(due), pending: gross - paid });
     }
 
-    // Influencers on this campaign bill the agency for their share.
-    const crew = [...influencers].sort(() => rand() - 0.5).slice(0, int(1, 3));
-    const pool = net * between(0.45, 0.62);
-    crew.forEach((inf, i) => {
-      const share = round(pool / crew.length * between(0.8, 1.2), 500);
+    // The goods come from one to three suppliers.
+    const crew = [...suppliers].sort(() => rand() - 0.5).slice(0, int(1, 3));
+    const pool = net * between(0.5, 0.66);
+    crew.forEach((sup) => {
+      const cost = round((pool / crew.length) * between(0.8, 1.2), 500);
+      const input = gst(cost, "Input");
+      const share = cost + input.total;
       const billDate = addDays(d, int(2, 12));
       if (billDate > AS_OF) return;
-      const ref = `INF/${f}/${String(billSeq++).padStart(4, "0")}`;
-      const billDue = addDays(billDate, inf.credit);
-      voucher(billDate, "Purchase", ref, inf.name, share, `${campaign} for ${c.name.split(" ")[0]}`, costCentre);
-      // Agencies tend to pay creators after the brand pays, but not always.
-      const clientPaid = paid >= gross ? payDay : null;
-      let payWhen = clientPaid && rand() < 0.7
-        ? addDays(clientPaid, int(1, 6))
-        : addDays(billDue, Math.round((1 - inf.speed) * int(0, 30)));
+      const bf = fy(billDate);
+      const ref = `PB/${bf}/${String(billSeq++).padStart(4, "0")}`;
+      const billDue = addDays(billDate, sup.credit);
+      voucher(billDate, "Purchase", ref, sup.name, share, line, { costCentre, taxes: input.taxes });
+      let payWhen = addDays(billDue, Math.round((1 - sup.speed) * int(0, 30)) - int(0, 4));
       if (payWhen < billDate) payWhen = addDays(billDate, 3);
       if (payWhen <= AS_OF) {
-        voucher(payWhen, "Payment", `PMT/${f}/${String(int(100, 999))}`, inf.name, share, `Against ${ref}, UPI`);
+        voucher(payWhen, "Payment", `PMT/${bf}/${String(int(100, 999))}`, sup.name, share, `Against ${ref}, UPI`);
       } else {
-        payableBills.push({ party: inf.name, ref, date: iso(billDate), due_date: iso(billDue), pending: share });
+        payableBills.push({ party: sup.name, ref, date: iso(billDate), due_date: iso(billDue), pending: share });
       }
     });
 
@@ -153,63 +159,82 @@ for (const c of clients) {
   }
 }
 
-// A couple of ordinary supplier bills so the Influencers filter has something to filter out.
-const vendors = ["Studio Lightbox Rentals", "CloudNine Hosting"];
-for (const v of vendors) {
-  for (let m = 0; m < 11; m++) {
-    const d = new Date(Date.UTC(2026, m, int(3, 10)));
-    if (d > AS_OF) break;
-    const amt = round(between(18000, 65000), 500);
-    voucher(d, "Purchase", `V/${m + 1}/${int(10, 99)}`, v, amt, "Monthly bill");
-    voucher(addDays(d, 20), "Payment", `PMT/${int(100, 999)}`, v, amt, "Bank transfer");
+// Transport is a service, so tax is deducted from each bill and paid to the government a month later.
+const FREIGHT = "Deccan Freight Carriers";
+const TDS = "TDS on Contractors (194C)";
+const months = [];
+for (let d = new Date("2025-04-01T00:00:00Z"); d <= AS_OF; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) months.push(d);
+const dutyDue = (names, before) =>
+  names.map((name) => [
+    name,
+    vouchers.filter((v) => v.date < iso(before)).flatMap((v) => v.entries).filter((e) => e.ledger === name).reduce((s, e) => s + e.amount, 0),
+  ]);
+for (const m of months) {
+  const day = addDays(m, int(3, 10));
+  if (day <= AS_OF) {
+    const net = round(between(38000, 85000), 500);
+    const tds = Math.round(net * 0.02);
+    voucher(day, "Purchase", `DFC/${int(1000, 9999)}`, FREIGHT, net - tds, "Freight for the month", { taxes: [[TDS, tds]] });
+    const paid = addDays(day, 20);
+    if (paid <= AS_OF) voucher(paid, "Payment", `PMT/${int(100, 999)}`, FREIGHT, net - tds, "Bank transfer");
+    else payableBills.push({ party: FREIGHT, ref: "Freight, December", date: iso(day), due_date: iso(addDays(day, 30)), pending: net - tds });
   }
+  voucher(m, "Payment", `SAL/${iso(m).slice(0, 7)}`, "Salaries", round(between(7.5e5, 9.5e5), 1000), "Monthly payroll");
 }
-
-// Running costs, so the bank balance looks like a real agency's.
-for (let m = 0; m < 12; m++) {
-  const d = new Date(Date.UTC(2026, m, 1));
-  if (d > AS_OF) break;
-  voucher(d, "Payment", `SAL/${m + 1}`, "Salaries", round(between(1.5e6, 1.9e6), 1000), "Monthly payroll");
-  voucher(addDays(d, 19), "Payment", `GST/${m + 1}`, "GST Payable", round(between(4.5e5, 7.5e5), 1000), "GST challan");
+vouchers.sort((a, b) => a.date.localeCompare(b.date));
+// On the 20th, last month's GST (what was charged less what was paid on purchases) and TDS go to the government.
+for (const m of months.slice(1)) {
+  const day = addDays(m, 19);
+  if (day > AS_OF) continue;
+  const due = dutyDue(["Output CGST", "Output SGST", "Input CGST", "Input SGST", TDS], m).filter(([, a]) => a);
+  const total = due.reduce((s, [, a]) => s + a, 0);
+  if (total <= 0) continue;
+  vouchers.push({
+    guid: guid(), date: iso(day), type: "Payment", base_type: "Payment", number: `TAX/${iso(m).slice(0, 7)}`,
+    narration: "GST and TDS for last month",
+    entries: [...due.map(([ledger, a]) => ({ ledger, amount: -a })), { ledger: "Current Account", amount: total }],
+  });
 }
 
 vouchers.sort((a, b) => a.date.localeCompare(b.date) || a.number.localeCompare(b.number));
 const asOfIso = iso(AS_OF);
-const live = vouchers.filter((v) => v.date <= asOfIso);
+const known = vouchers.filter((v) => v.date <= asOfIso);
+const live = known.filter((v) => v.date >= YEAR_START);
+const prior = known.filter((v) => v.date < YEAR_START);
 
-const moved = (name) => live.flatMap((v) => v.entries).filter((e) => e.ledger === name).reduce((s, e) => s + e.amount, 0);
-const ledger = (name, groups, opening = 0) => ({
-  name,
-  groups,
-  opening_balance: opening,
-  closing_balance: opening + moved(name),
-});
+const moved = (name, list) => list.flatMap((v) => v.entries).filter((e) => e.ledger === name).reduce((s, e) => s + e.amount, 0);
+const ledger = (name, groups, { opening = 0, ...contact } = {}) => {
+  const start = opening + moved(name, prior);
+  return { name, groups, opening_balance: start, closing_balance: start + moved(name, live), ...contact };
+};
+const contactOf = ({ phone, email }) => ({ ...(phone && { phone }), ...(email && { email }) });
+const duties = ["Duties & Taxes", "Current Liabilities"];
 const ledgers = [
-  ...clients.map((c) => ledger(c.name, ["Sundry Debtors", "Current Assets"])),
-  ...influencers.map((i) => ledger(i.name, ["Influencers", "Sundry Creditors", "Current Liabilities"])),
-  ...vendors.map((v) => ledger(v, ["Sundry Creditors", "Current Liabilities"])),
-  ledger("Current Account", ["Bank Accounts", "Current Assets"], -7400000),
-  ledger("Advertising Services", ["Sales Accounts"]),
-  ledger("Influencer Fees", ["Purchase Accounts"]),
+  ...customers.map((c) => ledger(c.name, ["Sundry Debtors", "Current Assets"], contactOf(c))),
+  ...[...suppliers.map((x) => x.name), FREIGHT].map((name) => ledger(name, ["Sundry Creditors", "Current Liabilities"])),
+  ledger("Current Account", ["Bank Accounts", "Current Assets"], { opening: -2400000 }),
+  ledger("Homeware Sales", ["Sales Accounts"]),
+  ledger("Stock Purchases", ["Purchase Accounts"]),
   ledger("Salaries", ["Indirect Expenses"]),
-  ledger("GST Payable", ["Duties & Taxes", "Current Liabilities"]),
+  ...["Output CGST", "Output SGST", "Input CGST", "Input SGST", TDS].map((name) => ledger(name, duties)),
 ];
 
 const payload = {
   format: 2,
-  company: "Saffron Street Media LLP",
+  company: "Nilgiri Homeware LLP",
   synced_at: "2026-12-15T18:42:00+05:30",
-  period: { from: iso(START), to: asOfIso },
+  period: { from: YEAR_START, to: asOfIso },
   ledgers,
   vouchers: live,
   bills: [
     ...receivableBills.map((b) => ({ kind: "receivable", ...b })),
     ...payableBills.map((b) => ({ kind: "payable", ...b })),
   ],
+  prior_vouchers: prior,
 };
 
 mkdirSync(join(root, "data"), { recursive: true });
-writeFileSync(join(root, "data", "sample.json"), JSON.stringify(payload, null, 1) + "\n");
+writeFileSync(join(root, "data", "sample.json"), JSON.stringify(payload) + "\n");
 console.log(
-  `Wrote data/sample.json: ${ledgers.length} ledgers, ${live.length} vouchers, ${payload.bills.length} open bills`,
+  `Wrote data/sample.json: ${ledgers.length} ledgers, ${live.length} vouchers and ${prior.length} from last year, ${payload.bills.length} open bills`,
 );
