@@ -27,11 +27,13 @@ keep the company loaded. Run:  python tally_sync.py
 from __future__ import annotations
 
 import configparser
+import gzip
 import json
 import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
@@ -310,13 +312,30 @@ def fetch_bills(report: str, kind: str, as_of: date) -> list:
 
 
 def push(payload: dict) -> None:
-    req = urllib.request.Request(
-        SYNC_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {SYNC_TOKEN}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    body = gzip.compress(raw, compresslevel=6)
+    headers = {
+        "Content-Type": "application/json",
+        "Content-Encoding": "gzip",
+        "Authorization": f"Bearer {SYNC_TOKEN}",
+    }
+    req = urllib.request.Request(SYNC_URL, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            if resp.status >= 300:
+                raise RuntimeError(f"Push failed with HTTP {resp.status}")
+        return
+    except urllib.error.HTTPError as exc:
+        # Older servers reject gzipped bodies with 400 ("body is not JSON") or 415/501.
+        if exc.code not in (400, 415, 501):
+            raise
+
+    plain_headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {SYNC_TOKEN}",
+    }
+    plain_req = urllib.request.Request(SYNC_URL, data=raw, headers=plain_headers, method="POST")
+    with urllib.request.urlopen(plain_req, timeout=60) as resp:
         if resp.status >= 300:
             raise RuntimeError(f"Push failed with HTTP {resp.status}")
 

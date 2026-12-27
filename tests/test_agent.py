@@ -1,8 +1,12 @@
 """Tests for agent/tally_sync.py against hand-written Tally answers. Run: npm test"""
+import gzip
+import io
+import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import date
 from unittest import mock
@@ -122,6 +126,71 @@ class Agent(unittest.TestCase):
         body = bills([("A", -100)]).replace("BILLCL", "BILLCLOSING")
         with answers(BillsReceivable=body), self.assertRaises(RuntimeError):
             agent.fetch_bills("Bills Receivable", "receivable", END)
+
+    def test_push_sends_gzip_and_falls_back_to_plain_on_old_server(self):
+        payload = {"format": 2, "company": "Demo", "ledgers": [], "vouchers": [], "bills": None}
+        seen = []
+
+        class _OkResp:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+
+        def fake_urlopen(req, timeout=60):
+            seen.append((dict(req.header_items()), req.data))
+            return _OkResp()
+
+        with (
+            mock.patch.object(agent, "SYNC_URL", "https://dash.example.com/api/tally/sync"),
+            mock.patch.object(agent, "SYNC_TOKEN", "tok-123"),
+            mock.patch("urllib.request.urlopen", side_effect=fake_urlopen),
+        ):
+            agent.push(payload)
+
+        self.assertEqual(len(seen), 1)
+        headers, body = seen[0]
+        self.assertEqual(headers.get("Content-encoding"), "gzip")
+        self.assertEqual(headers.get("Authorization"), "Bearer tok-123")
+        self.assertEqual(json.loads(gzip.decompress(body).decode("utf-8")), payload)
+
+        # When an older server rejects gzip with 400 or 415, push retries once with plain JSON.
+        for reject_code in (400, 415):
+            attempts = []
+
+            def reject_gzip_then_ok(req, timeout=60):
+                hdrs = dict(req.header_items())
+                attempts.append((hdrs, req.data))
+                if hdrs.get("Content-encoding") == "gzip":
+                    raise urllib.error.HTTPError(req.full_url, reject_code, "Bad", {}, io.BytesIO(b""))
+                return _OkResp()
+
+            with (
+                mock.patch.object(agent, "SYNC_URL", "https://dash.example.com/api/tally/sync"),
+                mock.patch.object(agent, "SYNC_TOKEN", "tok-123"),
+                mock.patch("urllib.request.urlopen", side_effect=reject_gzip_then_ok),
+            ):
+                agent.push(payload)
+
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[0][0].get("Content-encoding"), "gzip")
+            self.assertNotIn("Content-encoding", attempts[1][0])
+            self.assertEqual(json.loads(attempts[1][1].decode("utf-8")), payload)
+
+        # On 401, push must NOT retry plain.
+        auth_attempts = []
+
+        def reject_401(req, timeout=60):
+            auth_attempts.append(req)
+            raise urllib.error.HTTPError(req.full_url, 401, "Unauthorised", {}, io.BytesIO(b""))
+
+        with (
+            mock.patch.object(agent, "SYNC_URL", "https://dash.example.com/api/tally/sync"),
+            mock.patch.object(agent, "SYNC_TOKEN", "bad"),
+            mock.patch("urllib.request.urlopen", side_effect=reject_401),
+            self.assertRaises(urllib.error.HTTPError),
+        ):
+            agent.push(payload)
+        self.assertEqual(len(auth_attempts), 1)
 
 
 if __name__ == "__main__":
