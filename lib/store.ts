@@ -1,5 +1,6 @@
 import path from "node:path";
 import { cache } from "react";
+import { recordHistorySafe } from "./history.ts";
 import { readJsonFile, readStateJson, writeStateJson } from "./state-store.ts";
 import type { Books, SyncPayload } from "./types.ts";
 
@@ -25,7 +26,9 @@ export const loadBooks = cache(async (): Promise<Books> => {
   return { ...sample, isSample: true };
 });
 
-/** Each push is a complete snapshot, so it simply replaces the last one. */
+/** Each push is a complete snapshot, so it simply replaces the last one, and records a daily copy. */
 export async function saveSync(payload: SyncPayload): Promise<void> {
   await writeStateJson(BOOKS_KEY, payload);
+  // A failed history write must never fail the sync.
+  await recordHistorySafe(payload);
 }
