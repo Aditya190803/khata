@@ -12,6 +12,18 @@ export type Ledger = {
   email?: string;
 };
 
+export type CostAllocation = {
+  name: string;
+  amount: number;
+};
+
+export type VoucherEntry = {
+  ledger: string;
+  amount: number;
+  /** Optional Tally cost centre allocations on this ledger line. */
+  cost_centres?: CostAllocation[];
+};
+
 export type Voucher = {
   guid: string;
   date: string; // YYYY-MM-DD
@@ -20,7 +32,7 @@ export type Voucher = {
   number: string;
   narration?: string;
   /** Every ledger the voucher touches. Same sign as ledger balances. */
-  entries: { ledger: string; amount: number }[];
+  entries: VoucherEntry[];
 };
 
 export type Bill = {

@@ -249,6 +249,26 @@ class Agent(unittest.TestCase):
         self.assertNotIn("phone", got["Plain"])
         self.assertNotIn("email", got["Plain"])
 
+    def test_fetch_vouchers_extracts_optional_cost_centres(self):
+        xml_row = (
+            "<VOUCHER><GUID>cc-1</GUID><DATE>20261015</DATE><VOUCHERTYPENAME>Sales</VOUCHERTYPENAME>"
+            "<ALLLEDGERENTRIES.LIST><LEDGERNAME>Client A</LEDGERNAME><AMOUNT>-100000</AMOUNT></ALLLEDGERENTRIES.LIST>"
+            "<ALLLEDGERENTRIES.LIST><LEDGERNAME>Advertising Services</LEDGERNAME><AMOUNT>100000</AMOUNT>"
+            "<CATEGORYALLOCATIONS.LIST><CATEGORY>Primary Cost Category</CATEGORY>"
+            "<COSTCENTREALLOCATIONS.LIST><NAME>Diwali Launch</NAME><AMOUNT>60000</AMOUNT></COSTCENTREALLOCATIONS.LIST>"
+            "<COSTCENTREALLOCATIONS.LIST><NAME>Monsoon Drop</NAME><AMOUNT>40000</AMOUNT></COSTCENTREALLOCATIONS.LIST>"
+            "</CATEGORYALLOCATIONS.LIST></ALLLEDGERENTRIES.LIST></VOUCHER>"
+        )
+        with answers(SyncVoucherTypes=TYPES, SyncVouchers=collection(xml_row)):
+            got = agent.fetch_vouchers(START, END)
+        self.assertEqual(len(got), 1)
+        by_ledger = {e["ledger"]: e for e in got[0]["entries"]}
+        self.assertNotIn("cost_centres", by_ledger["Client A"])
+        self.assertEqual(
+            by_ledger["Advertising Services"]["cost_centres"],
+            [{"name": "Diwali Launch", "amount": 60000.0}, {"name": "Monsoon Drop", "amount": 40000.0}],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

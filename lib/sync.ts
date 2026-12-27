@@ -33,14 +33,21 @@ export function isAuthorisedSync(header: string | null, expectedToken = process.
 
 const isNumber = (n: unknown) => typeof n === "number" && Number.isFinite(n);
 
+const isValidEntry = (e: unknown): boolean => {
+  const x = e as { amount?: unknown; cost_centres?: unknown };
+  if (!x || !isNumber(x.amount)) return false;
+  if (x.cost_centres === undefined) return true;
+  return (
+    Array.isArray(x.cost_centres) &&
+    x.cost_centres.every(
+      (c) => !!c && typeof (c as { name?: unknown }).name === "string" && isNumber((c as { amount?: unknown }).amount),
+    )
+  );
+};
+
 const isValidVoucher = (v: unknown): boolean => {
   const x = v as { date?: unknown; entries?: unknown };
-  return (
-    !!x &&
-    typeof x.date === "string" &&
-    Array.isArray(x.entries) &&
-    x.entries.every((e) => e && isNumber((e as { amount?: unknown }).amount))
-  );
+  return !!x && typeof x.date === "string" && Array.isArray(x.entries) && x.entries.every(isValidEntry);
 };
 
 export function isValidSyncPayload(p: unknown): p is SyncPayload {

@@ -6,6 +6,7 @@ import { signOut } from "@/app/login/actions";
 import { Brand } from "@/components/Brand";
 import { Nav } from "@/components/Nav";
 import { currentRole } from "@/lib/auth";
+import { hasCostCentres } from "@/lib/cost-centres";
 import { ago, shortDate } from "@/lib/format";
 import { evaluateHealth, staleThresholdLabel } from "@/lib/health";
 import { canManage, hasLogin } from "@/lib/session";
@@ -20,11 +21,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const health = evaluateHealth(books);
   const stale = health.stale;
   const isOwner = canManage(role);
+  const showCostCentres = hasCostCentres(books);
   return (
     <div className="shell">
       <header className="side">
         <Brand href="/overview" />
-        <Nav isOwner={isOwner} />
+        <Nav isOwner={isOwner} showCostCentres={showCostCentres} />
         <p className={stale ? "sync late" : "sync"} title={`Last pushed from Tally at ${books.synced_at}`}>
           {stale ? <ClockAlert size={15} /> : <RotateCw size={15} />}
           <span>

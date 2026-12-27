@@ -87,11 +87,24 @@ def vouchers_xml(start: str, end: str) -> str:
     for v in all_vouchers:
         d = v["date"].replace("-", "")
         if start <= d <= end:
-            lines = "".join(
-                f'<ALLLEDGERENTRIES.LIST><LEDGERNAME>{escape(e["ledger"])}</LEDGERNAME>'
-                f'<AMOUNT>{e["amount"]:.2f}</AMOUNT></ALLLEDGERENTRIES.LIST>'
-                for e in v["entries"]
-            )
+            entry_parts = []
+            for e in v["entries"]:
+                cc_xml = ""
+                if e.get("cost_centres"):
+                    cc_items = "".join(
+                        f'<COSTCENTREALLOCATIONS.LIST><NAME>{escape(c["name"])}</NAME>'
+                        f'<AMOUNT>{c["amount"]:.2f}</AMOUNT></COSTCENTREALLOCATIONS.LIST>'
+                        for c in e["cost_centres"]
+                    )
+                    cc_xml = (
+                        "<CATEGORYALLOCATIONS.LIST><CATEGORY>Primary Cost Category</CATEGORY>"
+                        f"{cc_items}</CATEGORYALLOCATIONS.LIST>"
+                    )
+                entry_parts.append(
+                    f'<ALLLEDGERENTRIES.LIST><LEDGERNAME>{escape(e["ledger"])}</LEDGERNAME>'
+                    f'<AMOUNT>{e["amount"]:.2f}</AMOUNT>{cc_xml}</ALLLEDGERENTRIES.LIST>'
+                )
+            lines = "".join(entry_parts)
             rows.append(
                 f'<VOUCHER><DATE>{d}</DATE><GUID>{v["guid"]}</GUID>'
                 f'<VOUCHERTYPENAME>{escape(v["type"])}</VOUCHERTYPENAME><VOUCHERNUMBER>{escape(v["number"])}</VOUCHERNUMBER>'

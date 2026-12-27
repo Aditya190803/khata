@@ -259,10 +259,29 @@ def fetch_vouchers(start: date, end: date) -> list:
             continue
         lines = v.findall("ALLLEDGERENTRIES.LIST") or v.findall("LEDGERENTRIES.LIST")
         totals: dict = {}
+        cost_centres_by_ledger: dict = {}
         for line in lines:
             ledger = text_of(line, "LEDGERNAME")
             if ledger:
                 totals[ledger] = totals.get(ledger, 0.0) + amount(line.findtext("AMOUNT"))
+                for cc in line.findall(".//COSTCENTREALLOCATIONS.LIST"):
+                    cc_name = text_of(cc, "NAME")
+                    if cc_name:
+                        cc_map = cost_centres_by_ledger.setdefault(ledger, {})
+                        cc_map[cc_name] = cc_map.get(cc_name, 0.0) + amount(cc.findtext("AMOUNT"))
+        entries = []
+        for name, total in totals.items():
+            entry: dict = {"ledger": name, "amount": round(total, 2)}
+            cc_map = cost_centres_by_ledger.get(name)
+            if cc_map:
+                allocs = [
+                    {"name": cc_name, "amount": round(cc_amt, 2)}
+                    for cc_name, cc_amt in cc_map.items()
+                    if abs(cc_amt) > 0.005
+                ]
+                if allocs:
+                    entry["cost_centres"] = allocs
+            entries.append(entry)
         vouchers.append({
             "guid": text_of(v, "GUID"),
             "date": day.isoformat(),
@@ -270,7 +289,7 @@ def fetch_vouchers(start: date, end: date) -> list:
             "base_type": base_type,
             "number": text_of(v, "VOUCHERNUMBER"),
             "narration": text_of(v, "NARRATION"),
-            "entries": [{"ledger": name, "amount": round(total, 2)} for name, total in totals.items()],
+            "entries": entries,
         })
     if vouchers and not any(v["entries"] for v in vouchers):
         raise RuntimeError("Tally sent vouchers without their ledger lines")

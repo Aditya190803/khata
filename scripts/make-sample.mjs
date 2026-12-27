@@ -73,8 +73,12 @@ const guid = () => `ssm-${String(guidSeq++).padStart(6, "0")}`;
 const contra = { Sales: "Advertising Services", Purchase: "Influencer Fees", Receipt: "Current Account", Payment: "Current Account" };
 const partySign = { Sales: -1, Payment: -1, Receipt: 1, Purchase: 1 };
 
-function voucher(date, type, number, party, amount, narration) {
+function voucher(date, type, number, party, amount, narration, costCentre = null) {
   const signed = partySign[type] * Math.round(amount);
+  const counterEntry = { ledger: contra[type], amount: -signed };
+  if (costCentre) {
+    counterEntry.cost_centres = [{ name: costCentre, amount: -signed }];
+  }
   vouchers.push({
     guid: guid(),
     date: iso(date),
@@ -84,7 +88,7 @@ function voucher(date, type, number, party, amount, narration) {
     narration,
     entries: [
       { ledger: party, amount: signed },
-      { ledger: contra[type], amount: -signed },
+      counterEntry,
     ],
   });
 }
@@ -96,9 +100,13 @@ for (const c of clients) {
     const net = round(between(...c.size), 1000);
     const gross = Math.round(net * 1.18); // 18% GST on ad services
     const f = fy(d);
-    const number = `SSM/${f}/${String(invoiceSeq[f]++).padStart(4, "0")}`;
+    const seqNum = invoiceSeq[f]++;
+    const number = `SSM/${f}/${String(seqNum).padStart(4, "0")}`;
     const due = addDays(d, c.credit);
-    voucher(d, "Sales", number, c.name, gross, `${campaign}, ${c.name.split(" ")[0]}`);
+    // Assign Tally cost centres to most campaigns, leaving every 7th unallocated so
+    // unallocated amounts show up openly in the sample books too.
+    const costCentre = seqNum % 7 === 0 ? null : `${c.name.split(" ")[0]}: ${campaign}`;
+    voucher(d, "Sales", number, c.name, gross, `${campaign}, ${c.name.split(" ")[0]}`, costCentre);
 
     // When does the brand pay? Sometimes in two parts.
     const payDay = addDays(due, int(...c.delay));
@@ -127,7 +135,7 @@ for (const c of clients) {
       if (billDate > AS_OF) return;
       const ref = `INF/${f}/${String(billSeq++).padStart(4, "0")}`;
       const billDue = addDays(billDate, inf.credit);
-      voucher(billDate, "Purchase", ref, inf.name, share, `${campaign} for ${c.name.split(" ")[0]}`);
+      voucher(billDate, "Purchase", ref, inf.name, share, `${campaign} for ${c.name.split(" ")[0]}`, costCentre);
       // Agencies tend to pay creators after the brand pays, but not always.
       const clientPaid = paid >= gross ? payDay : null;
       let payWhen = clientPaid && rand() < 0.7
