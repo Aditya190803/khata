@@ -403,13 +403,13 @@ export function buildReport(
     key, label, late, receive: 0, receiveCount: 0, pay: 0, payCount: 0,
   });
   const timeline = [
-    slot("late-60+", "60+ days", true),
-    slot("late-60", "31-60 days", true),
-    slot("late-30", "1-30 days", true),
-    slot("week", "7 days", false),
-    slot("month", "8-30 days", false),
-    slot("two-months", "31-60 days", false),
-    slot("later", "Later", false),
+    slot("late-60+", "Over 60 days late", true),
+    slot("late-60", "31-60 days late", true),
+    slot("late-30", "1-30 days late", true),
+    slot("week", "Due within 7 days", false),
+    slot("month", "Due in 8-30 days", false),
+    slot("two-months", "Due in 31-60 days", false),
+    slot("later", "Due later", false),
   ];
   const openReceivables: (Bill & { overdueDays: number; dueIn: number | null })[] = [];
   const openPayables: (Bill & { overdueDays: number; dueIn: number | null })[] = [];
