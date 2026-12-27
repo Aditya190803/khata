@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkLoginLimit, clientAddress, recordLoginFailure } from "@/lib/rate-limit";
-import { checkLogin, COOKIE, createSession, safeNext, SESSION_SECONDS } from "@/lib/session";
+import { authenticate, COOKIE, createSession, safeNext, SESSION_SECONDS } from "@/lib/session";
 
 export type LoginState = { error: string; name: string };
 
@@ -19,7 +19,8 @@ export async function signIn(_: LoginState, form: FormData): Promise<LoginState>
     return { error: limit.message, name };
   }
 
-  if (!checkLogin(name, password)) {
+  const role = authenticate(name, password);
+  if (!role) {
     const recorded = await recordLoginFailure(address, Date.now(), limit.record);
     // Slows down guessing without getting in the way of a typo.
     await new Promise((r) => setTimeout(r, 800));
@@ -30,7 +31,7 @@ export async function signIn(_: LoginState, form: FormData): Promise<LoginState>
   }
   // The office server is reached over plain HTTP inside Tailscale, where a secure cookie would be dropped.
   const secure = reqHeaders.get("x-forwarded-proto") === "https";
-  (await cookies()).set(COOKIE, createSession(), {
+  (await cookies()).set(COOKIE, createSession(role), {
     httpOnly: true,
     sameSite: "lax",
     secure,

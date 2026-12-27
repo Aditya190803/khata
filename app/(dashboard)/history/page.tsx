@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { currentRole } from "@/lib/auth";
 import { listHistory, MAX_HISTORY_DAYS } from "@/lib/history";
+import { canManage } from "@/lib/session";
 import { HistoryList } from "./HistoryList";
 
 export const metadata: Metadata = { title: "History, Khata" };
 export const dynamic = "force-dynamic";
 
 export default async function HistoryPage() {
-  const { entries, undo } = await listHistory();
+  const [{ entries, undo }, role] = await Promise.all([listHistory(), currentRole()]);
+  const isOwner = canManage(role);
   return (
     <>
       <header className="page-head">
@@ -19,11 +22,12 @@ export default async function HistoryPage() {
       </header>
 
       <p className="notice" role="note">
-        Restoring a copy replaces what the dashboard shows now. You can undo a restore from this page, and the next
-        sync from Tally will replace the restored copy.
+        {isOwner
+          ? "Restoring a copy replaces what the dashboard shows now. You can undo a restore from this page, and the next sync from Tally will replace the restored copy."
+          : "You are signed in as an accountant. Only the owner can restore a past copy."}
       </p>
 
-      <HistoryList entries={entries} undo={undo} />
+      <HistoryList entries={entries} undo={undo} canRestore={isOwner} />
     </>
   );
 }

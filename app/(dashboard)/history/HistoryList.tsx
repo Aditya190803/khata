@@ -7,7 +7,15 @@ import { restoreSnapshotAction, undoRestoreAction, type HistoryActionState } fro
 
 const initial: HistoryActionState = { status: "idle", message: "" };
 
-export function HistoryList({ entries, undo }: { entries: HistoryEntry[]; undo: UndoInfo | null }) {
+export function HistoryList({
+  entries,
+  undo,
+  canRestore,
+}: {
+  entries: HistoryEntry[];
+  undo: UndoInfo | null;
+  canRestore: boolean;
+}) {
   const [confirmDay, setConfirmDay] = useState<string | null>(null);
   const [restoreState, restoreAction, restorePending] = useActionState(restoreSnapshotAction, initial);
   const [undoState, undoAction, undoPending] = useActionState(undoRestoreAction, initial);
@@ -27,7 +35,7 @@ export function HistoryList({ entries, undo }: { entries: HistoryEntry[]; undo: 
         </p>
       )}
 
-      {undo && (
+      {canRestore && undo && (
         <section className="block">
           <div className="notice">
             <p style={{ margin: "0 0 10px" }}>
@@ -54,7 +62,7 @@ export function HistoryList({ entries, undo }: { entries: HistoryEntry[]; undo: 
                 <th className="r">Ledgers</th>
                 <th className="r">Vouchers</th>
                 <th className="r">Open bills</th>
-                <th className="r">Action</th>
+                {canRestore && <th className="r">Action</th>}
               </tr>
             </thead>
             <tbody>
@@ -70,44 +78,46 @@ export function HistoryList({ entries, undo }: { entries: HistoryEntry[]; undo: 
                     <td className="r">{entry.ledgers}</td>
                     <td className="r">{entry.vouchers}</td>
                     <td className="r">{entry.bills === null ? "-" : entry.bills}</td>
-                    <td className="r">
-                      {confirming ? (
-                        <form
-                          action={async (fd) => {
-                            setConfirmDay(null);
-                            await restoreAction(fd);
-                          }}
-                          style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}
-                        >
-                          <input type="hidden" name="day" value={entry.day} />
-                          <span className="muted">Replace current copy?</span>
-                          <button type="submit" className="button" disabled={restorePending}>
-                            {restorePending ? "Restoring" : "Confirm restore"}
-                          </button>
+                    {canRestore && (
+                      <td className="r">
+                        {confirming ? (
+                          <form
+                            action={async (fd) => {
+                              setConfirmDay(null);
+                              await restoreAction(fd);
+                            }}
+                            style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}
+                          >
+                            <input type="hidden" name="day" value={entry.day} />
+                            <span className="muted">Replace current copy?</span>
+                            <button type="submit" className="button" disabled={restorePending}>
+                              {restorePending ? "Restoring" : "Confirm restore"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDay(null)}
+                              disabled={restorePending}
+                            >
+                              Cancel
+                            </button>
+                          </form>
+                        ) : (
                           <button
                             type="button"
-                            onClick={() => setConfirmDay(null)}
+                            onClick={() => setConfirmDay(entry.day)}
                             disabled={restorePending}
                           >
-                            Cancel
+                            Restore
                           </button>
-                        </form>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDay(entry.day)}
-                          disabled={restorePending}
-                        >
-                          Restore
-                        </button>
-                      )}
-                    </td>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
               {entries.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="empty">
+                  <td colSpan={canRestore ? 6 : 5} className="empty">
                     No daily copies saved yet. One copy is saved each day when Tally syncs.
                   </td>
                 </tr>
