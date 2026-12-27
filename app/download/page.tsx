@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const REPO = "https://github.com/Aditya190803/khata-tally-dashboard";
 /** The app version that matches this server's sync format. Change it with each app release. */
-const VERSION = "v0.2.0-beta.1";
+const VERSION = "v0.2.0-beta.2";
 
 const states = [
   { tone: "good", name: "Green", meaning: "Synced. Nothing to do." },

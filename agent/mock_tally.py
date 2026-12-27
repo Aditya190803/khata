@@ -10,6 +10,7 @@ company, group, ledger, voucher type and voucher collections, and the Bills Rece
 It answers like Tally but is not Tally: test against a real copy before relying on it.
 """
 
+import re
 import json
 import os
 import sys
@@ -109,16 +110,18 @@ def bills_xml(kind: str) -> str:
 
 
 def between(text: str, tag: str) -> str:
-    start = text.find(f"<{tag}>")
-    end = text.find(f"</{tag}>")
-    return text[start + len(tag) + 2 : end] if start >= 0 and end > start else ""
+    found = re.search(rf"<{tag}(?: [^>]*)?>(.*?)</{tag}>", text, re.S)
+    return found.group(1) if found else ""
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8")
         request_id = between(body, "ID")
-        if request_id == "SyncCompany":
+        if re.search(r"<SV(FROM|TO)DATE>", body):
+            # The real TallyPrime 7.1 freezes on this.
+            out = '<ENVELOPE><LINEERROR>Date without TYPE="Date"</LINEERROR></ENVELOPE>'
+        elif request_id == "SyncCompany":
             out = company_xml()
         elif request_id == "SyncGroups":
             out = groups_xml()

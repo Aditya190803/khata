@@ -12,6 +12,7 @@
     "test": "node --test tests/analytics.test.mjs && python tests/test_agent.py && python tests/test_tray.py"
   },
   "dependencies": {
+    "@vercel/blob": "3.0.1",
     "geist": "^1.5.0",
     "next": "^16.0.0",
     "react": "^19.2.0",

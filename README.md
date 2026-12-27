@@ -74,8 +74,10 @@ docker build -t khata .
 docker run -d --name khata --restart unless-stopped --env-file khata.env -v khata-data:/data -p 3000:3000 khata
 ```
 
-The books are one file in the `khata-data` volume, so the host must keep its disk. Hosts with a
-temporary disk, such as Vercel, won't work.
+The books are one file in the `khata-data` volume, so the host must keep its disk.
+
+On Vercel, connect a **private** Blob store to the project and set `SYNC_TOKEN` and
+`DASHBOARD_PASSWORD`. The books are then kept in the store. Vercel refuses a sync over 4.5 MB.
 
 ### Syncing from the Tally PC
 
@@ -138,11 +140,12 @@ paste into the app. After releasing a new app version, update `VERSION` in `app/
 
 ## Status
 
-- The dashboard, sync endpoint and agent were tested end to end against the stand-in Tally server.
-- It has **not yet been tried against a real TallyPrime**. Run `--check` there first and compare the
-  totals; field names may need a small adjustment.
+- The app, sync endpoint and dashboard were tested end to end with TallyPrime 7.1 in Educational Mode
+  on a small set of dummy books. Every total matched.
+- It has not been run on a full year of real books or on other Tally versions. Compare the totals the
+  app shows with Tally before you start syncing.
 
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript, plain CSS, hand-drawn SVG charts. No database: synced
-books are kept in one JSON file.
+books are kept in one JSON file or a private Vercel Blob store.
