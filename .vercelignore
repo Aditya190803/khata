@@ -1,0 +1,10 @@
+/agent
+/build
+/dist
+/docs
+/tests
+/node_modules
+/.next
+.env*
+*.env
+/data/books.json
