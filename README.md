@@ -57,7 +57,7 @@ payments to the oldest invoices first, and says so in a footnote.
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000, shows sample data
+npm run dev            # http://localhost:3000/overview, shows sample data
 ```
 
 Production:
@@ -124,8 +124,8 @@ These are environment variables on the machine that runs the dashboard.
 | Variable | What it does | Default |
 |---|---|---|
 | `SYNC_TOKEN` | Bearer token the sync agent must send. Sync is off when unset. | unset |
-| `DASHBOARD_PASSWORD` | Browser password for the dashboard (the sync endpoint is exempt). In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
-| `DASHBOARD_USER` | User name for that password. | `agency` |
+| `DASHBOARD_PASSWORD` | Password for the sign-in page (the sync endpoint is exempt). `/` is a public page that never shows your books. Changing the password signs everyone out. In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
+| `DASHBOARD_USER` | Username for that password. | `agency` |
 | `DATA_DIR` | Where synced books are stored. | `data` |
 | `CLIENT_GROUPS` | Comma-separated Tally groups that hold clients. | `Sundry Debtors` |
 | `INFLUENCER_GROUPS` | Groups that hold influencers. | `Influencers` |
