@@ -8,6 +8,7 @@ data/books.json
 data/*.tmp
 data/rate-limit/
 data/history/
+data/sync-token.json
 agent/khata.ini
 agent/khata.log*
 __pycache__/
