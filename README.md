@@ -94,7 +94,7 @@ the Windows PC where TallyPrime runs. It needs no Python install.
 3. Enter the exact company name from Tally, your dashboard address (for example `https://your-dashboard`), and the sync token. Click **Save**.
 4. Compare the totals shown with Tally's Group Summary and Bills Receivable / Payable. Nothing is sent until you click **Totals match, start syncing**.
 
-Once approved, Khata Sync sits in the Windows tray (green when synced, amber while waiting, red on error) and starts automatically when you sign in. Settings and logs live in `%APPDATA%\Khata\`. Right-click the tray icon to sync now, check totals again, open the dashboard, edit settings, or view the log.
+Once approved, Khata Sync sits in the Windows tray (green when synced, amber while waiting, red on error) and starts automatically when you sign in. Settings and logs live in `%APPDATA%\Khata\`. Right-click the tray icon to sync now, check totals again, open the dashboard, edit settings, view the log, or install an update. When running as `KhataSync.exe`, it checks GitHub releases at most once a day (never installing without a click, verifying the published SHA-256 digest before replacing itself), and the check can be turned off in the tray menu or with `check_updates = no` in `khata.ini`.
 
 #### Building `KhataSync.exe`
 

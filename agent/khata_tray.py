@@ -24,6 +24,7 @@ if not getattr(sys, "frozen", False):
     if _SCRIPT_DIR not in sys.path:
         sys.path.insert(0, _SCRIPT_DIR)
 
+import app_update
 import tally_sync
 
 APP_NAME = "Khata Sync"
@@ -158,6 +159,26 @@ def set_approved(path: str, approved: bool = True) -> dict:
 
 def is_approved(cfg: dict) -> bool:
     return (cfg.get("approved") or "").strip().lower() == "yes"
+
+
+def set_update_check_enabled(path: str, enabled: bool) -> dict:
+    """Persist ``check_updates = yes/no`` in khata.ini without touching other keys."""
+    parser = _read_parser(path)
+    if not parser.has_section("khata"):
+        parser.add_section("khata")
+    parser["khata"]["check_updates"] = "yes" if enabled else "no"
+    _write_parser_atomic(path, parser)
+    return dict(parser["khata"])
+
+
+def record_update_check(path: str, timestamp: float | None = None) -> dict:
+    """Persist the last update-check epoch time in khata.ini."""
+    parser = _read_parser(path)
+    if not parser.has_section("khata"):
+        parser.add_section("khata")
+    parser["khata"]["last_update_check"] = str(int(time.time() if timestamp is None else timestamp))
+    _write_parser_atomic(path, parser)
+    return dict(parser["khata"])
 
 
 def read_config_safe(path: str) -> dict:
@@ -455,13 +476,16 @@ def _make_tray_icon(state: str):
 
 
 class KhataTrayApp:
-    def __init__(self) -> None:
+    def __init__(self, mutex: SingleInstanceMutex | None = None) -> None:
         import pystray
         import tkinter as tk
 
         self._pystray = pystray
         self._tk = tk
         self._frozen = is_frozen()
+        self._mutex = mutex
+        if self._frozen:
+            app_update.cleanup_old_backup(sys.executable)
 
         folder = data_dir(frozen=self._frozen)
         os.makedirs(folder, exist_ok=True)
@@ -486,6 +510,9 @@ class KhataTrayApp:
         self._can_sync = False
         self._dashboard_url = ""
         self._autostart_on = is_autostart_enabled(frozen=self._frozen)
+        self._update_check_on = app_update.is_update_check_enabled(read_config_safe(self.config_path))
+        self._available_update: app_update.ReleaseUpdate | None = None
+        self._update_installing = False
         self._tray_ready = False
 
         # Tkinter owns the main thread.
@@ -533,6 +560,22 @@ class KhataTrayApp:
                 lambda icon, item: self._post("toggle_autostart"),
                 checked=lambda item: self._autostart_on,
                 enabled=lambda item: self._frozen,
+            ),
+            pystray.MenuItem(
+                "Check for updates",
+                lambda icon, item: self._post("toggle_update_check"),
+                checked=lambda item: self._update_check_on,
+                enabled=lambda item: self._frozen,
+            ),
+            pystray.MenuItem(
+                lambda item: (
+                    f"Install update ({self._available_update.tag})"
+                    if self._available_update
+                    else "Up to date"
+                ),
+                lambda icon, item: self._post("install_update"),
+                visible=lambda item: bool(self._frozen and self._available_update),
+                enabled=lambda item: bool(self._frozen and self._available_update and not self._update_installing),
             ),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Quit", lambda icon, item: self._post("quit")),
@@ -643,6 +686,41 @@ class KhataTrayApp:
                 except OSError as exc:
                     self.log.write(f"Could not update Start with Windows: {exc}")
                 self._update_tray(self.status_state, self.status_menu_text)
+        elif event == "toggle_update_check":
+            if self._frozen:
+                try:
+                    next_on = not self._update_check_on
+                    set_update_check_enabled(self.config_path, next_on)
+                    self._update_check_on = next_on
+                    if not next_on:
+                        self._available_update = None
+                    self.log.write(
+                        f"Daily update check {'enabled' if next_on else 'disabled'}."
+                    )
+                except (OSError, configparser.Error) as exc:
+                    self.log.write(f"Could not update check_updates setting: {exc}")
+                self._update_tray(self.status_state, self.status_menu_text)
+        elif event == "update_available":
+            self._available_update = payload
+            self._update_tray(self.status_state, self.status_menu_text)
+            if payload and self._tray_ready:
+                try:
+                    self.icon.notify(
+                        f"Khata Sync {payload.tag} is available. Open the tray menu to install it.",
+                        APP_NAME,
+                    )
+                except Exception:  # noqa: BLE001
+                    pass
+        elif event == "install_update":
+            self._start_update_install()
+        elif event == "update_failed":
+            self._update_installing = False
+            self._update_tray(self.status_state, self.status_menu_text)
+            if self._tray_ready:
+                try:
+                    self.icon.notify(f"Update failed (kept current version): {payload}", APP_NAME)
+                except Exception:  # noqa: BLE001
+                    pass
         elif event == "syncing":
             self._update_tray("syncing", "Syncing...")
         elif event == "sync_result":
@@ -936,6 +1014,47 @@ class KhataTrayApp:
         except Exception:  # noqa: BLE001
             pass
 
+    def _update_check_worker(self) -> None:
+        if not self._frozen:
+            return
+        cfg = read_config_safe(self.config_path)
+        if not app_update.should_check_now(cfg):
+            return
+        try:
+            record_update_check(self.config_path)
+        except OSError:
+            pass
+        try:
+            found = app_update.check_for_update()
+            if found:
+                self.log.write(f"Update available: {found.tag} ({found.html_url})")
+                self._post("update_available", found)
+        except Exception as exc:  # noqa: BLE001
+            self.log.write(f"Update check failed: {exc}")
+
+    def _start_update_install(self) -> None:
+        if not self._frozen or not self._available_update or self._update_installing:
+            return
+        update = self._available_update
+        self._update_installing = True
+        self._update_tray("waiting", f"Installing {update.tag}...")
+
+        def worker() -> None:
+            try:
+                self.log.write(f"Downloading update {update.tag}...")
+                app_update.install_update_and_restart(
+                    update,
+                    frozen=self._frozen,
+                    before_spawn=lambda: self._mutex.release() if self._mutex else None,
+                )
+                self.log.write(f"Installed {update.tag}; restarting.")
+                self._post("quit")
+            except Exception as exc:  # noqa: BLE001
+                self.log.write(f"Update install failed: {exc}")
+                self._post("update_failed", str(exc))
+
+        threading.Thread(target=worker, daemon=True).start()
+
     def run(self) -> None:
         def setup_tray(icon) -> None:
             icon.visible = True
@@ -943,6 +1062,8 @@ class KhataTrayApp:
 
         self.icon.run_detached(setup=setup_tray)
         threading.Thread(target=self._sync_worker, daemon=True).start()
+        if self._frozen:
+            threading.Thread(target=self._update_check_worker, daemon=True).start()
 
         cfg = read_config_safe(self.config_path)
         if missing_settings(cfg):
@@ -970,7 +1091,7 @@ def main() -> None:
         _show_already_running()
         return
     try:
-        app = KhataTrayApp()
+        app = KhataTrayApp(mutex=mutex)
         app.run()
     finally:
         mutex.release()
