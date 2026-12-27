@@ -329,7 +329,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 585280
+     "amount": 585280,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Summer launch",
+       "amount": 585280
+      }
+     ]
     }
    ]
   },
@@ -347,7 +353,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1436060
+     "amount": 1436060,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: App install push",
+       "amount": 1436060
+      }
+     ]
     }
    ]
   },
@@ -365,7 +377,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -75000
+     "amount": -75000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Summer launch",
+       "amount": -75000
+      }
+     ]
     }
    ]
   },
@@ -383,7 +401,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -68500
+     "amount": -68500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Summer launch",
+       "amount": -68500
+      }
+     ]
     }
    ]
   },
@@ -401,7 +425,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 547520
+     "amount": 547520,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": 547520
+      }
+     ]
     }
    ]
   },
@@ -419,7 +449,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 254880
+     "amount": 254880,
+     "cost_centres": [
+      {
+       "name": "Haldi: Creator meetup",
+       "amount": 254880
+      }
+     ]
     }
    ]
   },
@@ -437,7 +473,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -65000
+     "amount": -65000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -65000
+      }
+     ]
     }
    ]
   },
@@ -455,7 +497,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -67500
+     "amount": -67500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Summer launch",
+       "amount": -67500
+      }
+     ]
     }
    ]
   },
@@ -527,7 +575,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -58000
+     "amount": -58000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -58000
+      }
+     ]
     }
    ]
   },
@@ -545,7 +599,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -789500
+     "amount": -789500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: App install push",
+       "amount": -789500
+      }
+     ]
     }
    ]
   },
@@ -563,7 +623,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 573480
+     "amount": 573480,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Back to college",
+       "amount": 573480
+      }
+     ]
     }
    ]
   },
@@ -581,7 +647,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 772900
+     "amount": 772900,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Monsoon drop",
+       "amount": 772900
+      }
+     ]
     }
    ]
   },
@@ -599,7 +671,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -77500
+     "amount": -77500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -77500
+      }
+     ]
     }
    ]
   },
@@ -617,7 +695,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -121000
+     "amount": -121000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Back to college",
+       "amount": -121000
+      }
+     ]
     }
    ]
   },
@@ -671,7 +755,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -135500
+     "amount": -135500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Creator meetup",
+       "amount": -135500
+      }
+     ]
     }
    ]
   },
@@ -725,7 +815,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -144000
+     "amount": -144000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Back to college",
+       "amount": -144000
+      }
+     ]
     }
    ]
   },
@@ -743,7 +839,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -147000
+     "amount": -147000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Monsoon drop",
+       "amount": -147000
+      }
+     ]
     }
    ]
   },
@@ -779,7 +881,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -124000
+     "amount": -124000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Monsoon drop",
+       "amount": -124000
+      }
+     ]
     }
    ]
   },
@@ -815,7 +923,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 424800
+     "amount": 424800,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": 424800
+      }
+     ]
     }
    ]
   },
@@ -869,7 +983,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -54500
+     "amount": -54500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -54500
+      }
+     ]
     }
    ]
   },
@@ -887,7 +1007,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -58500
+     "amount": -58500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -58500
+      }
+     ]
     }
    ]
   },
@@ -923,7 +1049,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -67500
+     "amount": -67500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -67500
+      }
+     ]
     }
    ]
   },
@@ -1049,7 +1181,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 357540
+     "amount": 357540,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": 357540
+      }
+     ]
     }
    ]
   },
@@ -1085,7 +1223,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 106200
+     "amount": 106200,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Instagram Live series",
+       "amount": 106200
+      }
+     ]
     }
    ]
   },
@@ -1103,7 +1247,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 956980
+     "amount": 956980,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Creator meetup",
+       "amount": 956980
+      }
+     ]
     }
    ]
   },
@@ -1139,7 +1289,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -21500
+     "amount": -21500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Instagram Live series",
+       "amount": -21500
+      }
+     ]
     }
    ]
   },
@@ -1157,7 +1313,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 894440
+     "amount": 894440,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Creator meetup",
+       "amount": 894440
+      }
+     ]
     }
    ]
   },
@@ -1175,7 +1337,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -129500
+     "amount": -129500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Creator meetup",
+       "amount": -129500
+      }
+     ]
     }
    ]
   },
@@ -1193,7 +1361,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -64000
+     "amount": -64000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": -64000
+      }
+     ]
     }
    ]
   },
@@ -1229,7 +1403,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -184000
+     "amount": -184000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Creator meetup",
+       "amount": -184000
+      }
+     ]
     }
    ]
   },
@@ -1247,7 +1427,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -71000
+     "amount": -71000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": -71000
+      }
+     ]
     }
    ]
   },
@@ -1265,7 +1451,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1102120
+     "amount": 1102120,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Product seeding",
+       "amount": 1102120
+      }
+     ]
     }
    ]
   },
@@ -1283,7 +1475,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -23500
+     "amount": -23500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Instagram Live series",
+       "amount": -23500
+      }
+     ]
     }
    ]
   },
@@ -1337,7 +1535,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -362500
+     "amount": -362500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Creator meetup",
+       "amount": -362500
+      }
+     ]
     }
    ]
   },
@@ -1373,7 +1577,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1183540
+     "amount": 1183540,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": 1183540
+      }
+     ]
     }
    ]
   },
@@ -1391,7 +1601,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 410640
+     "amount": 410640,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": 410640
+      }
+     ]
     }
    ]
   },
@@ -1409,7 +1625,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -150000
+     "amount": -150000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Creator meetup",
+       "amount": -150000
+      }
+     ]
     }
    ]
   },
@@ -1445,7 +1667,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -279500
+     "amount": -279500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -279500
+      }
+     ]
     }
    ]
   },
@@ -1499,7 +1727,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -246500
+     "amount": -246500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -246500
+      }
+     ]
     }
    ]
   },
@@ -1589,7 +1823,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 250160
+     "amount": 250160,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Product seeding",
+       "amount": 250160
+      }
+     ]
     }
    ]
   },
@@ -1607,7 +1847,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -462000
+     "amount": -462000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Product seeding",
+       "amount": -462000
+      }
+     ]
     }
    ]
   },
@@ -1733,7 +1979,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -45500
+     "amount": -45500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Product seeding",
+       "amount": -45500
+      }
+     ]
     }
    ]
   },
@@ -1805,7 +2057,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 253700
+     "amount": 253700,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": 253700
+      }
+     ]
     }
    ]
   },
@@ -1823,7 +2081,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -154000
+     "amount": -154000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": -154000
+      }
+     ]
     }
    ]
   },
@@ -1877,7 +2141,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 370520
+     "amount": 370520,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": 370520
+      }
+     ]
     }
    ]
   },
@@ -1895,7 +2165,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -76000
+     "amount": -76000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": -76000
+      }
+     ]
     }
    ]
   },
@@ -1913,7 +2189,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 807120
+     "amount": 807120,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": 807120
+      }
+     ]
     }
    ]
   },
@@ -1931,7 +2213,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -46000
+     "amount": -46000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Product seeding",
+       "amount": -46000
+      }
+     ]
     }
    ]
   },
@@ -1949,7 +2237,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -37500
+     "amount": -37500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Product seeding",
+       "amount": -37500
+      }
+     ]
     }
    ]
   },
@@ -1967,7 +2261,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -64000
+     "amount": -64000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": -64000
+      }
+     ]
     }
    ]
   },
@@ -2003,7 +2303,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -50000
+     "amount": -50000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": -50000
+      }
+     ]
     }
    ]
   },
@@ -2039,7 +2345,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 847240
+     "amount": 847240,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Back to college",
+       "amount": 847240
+      }
+     ]
     }
    ]
   },
@@ -2057,7 +2369,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -65000
+     "amount": -65000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": -65000
+      }
+     ]
     }
    ]
   },
@@ -2075,7 +2393,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -196000
+     "amount": -196000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Back to college",
+       "amount": -196000
+      }
+     ]
     }
    ]
   },
@@ -2093,7 +2417,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -155500
+     "amount": -155500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -155500
+      }
+     ]
     }
    ]
   },
@@ -2129,7 +2459,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -148500
+     "amount": -148500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -148500
+      }
+     ]
     }
    ]
   },
@@ -2147,7 +2483,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -130500
+     "amount": -130500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -130500
+      }
+     ]
     }
    ]
   },
@@ -2237,7 +2579,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 416540
+     "amount": 416540,
+     "cost_centres": [
+      {
+       "name": "Haldi: App install push",
+       "amount": 416540
+      }
+     ]
     }
    ]
   },
@@ -2255,7 +2603,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -56000
+     "amount": -56000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Product seeding",
+       "amount": -56000
+      }
+     ]
     }
    ]
   },
@@ -2291,7 +2645,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 271400
+     "amount": 271400,
+     "cost_centres": [
+      {
+       "name": "Doodh: Brand film cut-downs",
+       "amount": 271400
+      }
+     ]
     }
    ]
   },
@@ -2309,7 +2669,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -192500
+     "amount": -192500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Back to college",
+       "amount": -192500
+      }
+     ]
     }
    ]
   },
@@ -2399,7 +2765,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -71500
+     "amount": -71500,
+     "cost_centres": [
+      {
+       "name": "Haldi: App install push",
+       "amount": -71500
+      }
+     ]
     }
    ]
   },
@@ -2471,7 +2843,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -65000
+     "amount": -65000,
+     "cost_centres": [
+      {
+       "name": "Haldi: App install push",
+       "amount": -65000
+      }
+     ]
     }
    ]
   },
@@ -2507,7 +2885,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 264320
+     "amount": 264320,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": 264320
+      }
+     ]
     }
    ]
   },
@@ -2525,7 +2909,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -141500
+     "amount": -141500,
+     "cost_centres": [
+      {
+       "name": "Doodh: Brand film cut-downs",
+       "amount": -141500
+      }
+     ]
     }
    ]
   },
@@ -2561,7 +2951,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -61500
+     "amount": -61500,
+     "cost_centres": [
+      {
+       "name": "Haldi: App install push",
+       "amount": -61500
+      }
+     ]
     }
    ]
   },
@@ -2615,7 +3011,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -75500
+     "amount": -75500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -75500
+      }
+     ]
     }
    ]
   },
@@ -2669,7 +3071,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -78000
+     "amount": -78000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -78000
+      }
+     ]
     }
    ]
   },
@@ -2741,7 +3149,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 207680
+     "amount": 207680,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": 207680
+      }
+     ]
     }
    ]
   },
@@ -2885,7 +3299,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -44000
+     "amount": -44000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": -44000
+      }
+     ]
     }
    ]
   },
@@ -2957,7 +3377,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 837800
+     "amount": 837800,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": 837800
+      }
+     ]
     }
    ]
   },
@@ -2975,7 +3401,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -39500
+     "amount": -39500,
+     "cost_centres": [
+      {
+       "name": "Doodh: Diwali reels",
+       "amount": -39500
+      }
+     ]
     }
    ]
   },
@@ -2993,7 +3425,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 633660
+     "amount": 633660,
+     "cost_centres": [
+      {
+       "name": "Kesar: Brand film cut-downs",
+       "amount": 633660
+      }
+     ]
     }
    ]
   },
@@ -3047,7 +3485,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 654900
+     "amount": 654900,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Holi collab",
+       "amount": 654900
+      }
+     ]
     }
    ]
   },
@@ -3065,7 +3509,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -150500
+     "amount": -150500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Brand film cut-downs",
+       "amount": -150500
+      }
+     ]
     }
    ]
   },
@@ -3101,7 +3551,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -116000
+     "amount": -116000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Holi collab",
+       "amount": -116000
+      }
+     ]
     }
    ]
   },
@@ -3119,7 +3575,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -192000
+     "amount": -192000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": -192000
+      }
+     ]
     }
    ]
   },
@@ -3191,7 +3653,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 925120
+     "amount": 925120,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Republic Day offer",
+       "amount": 925120
+      }
+     ]
     }
    ]
   },
@@ -3245,7 +3713,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -83500
+     "amount": -83500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Holi collab",
+       "amount": -83500
+      }
+     ]
     }
    ]
   },
@@ -3263,7 +3737,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -131500
+     "amount": -131500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Brand film cut-downs",
+       "amount": -131500
+      }
+     ]
     }
    ]
   },
@@ -3281,7 +3761,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -170000
+     "amount": -170000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": -170000
+      }
+     ]
     }
    ]
   },
@@ -3317,7 +3803,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 247800
+     "amount": 247800,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Creator meetup",
+       "amount": 247800
+      }
+     ]
     }
    ]
   },
@@ -3335,7 +3827,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 540440
+     "amount": 540440,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": 540440
+      }
+     ]
     }
    ]
   },
@@ -3389,7 +3887,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -483500
+     "amount": -483500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Republic Day offer",
+       "amount": -483500
+      }
+     ]
     }
    ]
   },
@@ -3461,7 +3965,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -33500
+     "amount": -33500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Creator meetup",
+       "amount": -33500
+      }
+     ]
     }
    ]
   },
@@ -3605,7 +4115,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -123000
+     "amount": -123000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Holi collab",
+       "amount": -123000
+      }
+     ]
     }
    ]
   },
@@ -3677,7 +4193,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 168740
+     "amount": 168740,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": 168740
+      }
+     ]
     }
    ]
   },
@@ -3695,7 +4217,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -29000
+     "amount": -29000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Creator meetup",
+       "amount": -29000
+      }
+     ]
     }
    ]
   },
@@ -3713,7 +4241,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -236500
+     "amount": -236500,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": -236500
+      }
+     ]
     }
    ]
   },
@@ -3803,7 +4337,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -67000
+     "amount": -67000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": -67000
+      }
+     ]
     }
    ]
   },
@@ -3821,7 +4361,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -33000
+     "amount": -33000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Creator meetup",
+       "amount": -33000
+      }
+     ]
     }
    ]
   },
@@ -3893,7 +4439,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 447220
+     "amount": 447220,
+     "cost_centres": [
+      {
+       "name": "Kesar: App install push",
+       "amount": 447220
+      }
+     ]
     }
    ]
   },
@@ -3911,7 +4463,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -99000
+     "amount": -99000,
+     "cost_centres": [
+      {
+       "name": "Kesar: App install push",
+       "amount": -99000
+      }
+     ]
     }
    ]
   },
@@ -3983,7 +4541,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 440140
+     "amount": 440140,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": 440140
+      }
+     ]
     }
    ]
   },
@@ -4019,7 +4583,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -96000
+     "amount": -96000,
+     "cost_centres": [
+      {
+       "name": "Kesar: App install push",
+       "amount": -96000
+      }
+     ]
     }
    ]
   },
@@ -4037,7 +4607,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -74000
+     "amount": -74000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -74000
+      }
+     ]
     }
    ]
   },
@@ -4109,7 +4685,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 165200
+     "amount": 165200,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": 165200
+      }
+     ]
     }
    ]
   },
@@ -4199,7 +4781,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -69500
+     "amount": -69500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -69500
+      }
+     ]
     }
    ]
   },
@@ -4217,7 +4805,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -72000
+     "amount": -72000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -72000
+      }
+     ]
     }
    ]
   },
@@ -4253,7 +4847,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -43000
+     "amount": -43000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": -43000
+      }
+     ]
     }
    ]
   },
@@ -4325,7 +4925,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 469640
+     "amount": 469640,
+     "cost_centres": [
+      {
+       "name": "Haldi: Holi collab",
+       "amount": 469640
+      }
+     ]
     }
    ]
   },
@@ -4343,7 +4949,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -37500
+     "amount": -37500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": -37500
+      }
+     ]
     }
    ]
   },
@@ -4361,7 +4973,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -146000
+     "amount": -146000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Holi collab",
+       "amount": -146000
+      }
+     ]
     }
    ]
   },
@@ -4379,7 +4997,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1128080
+     "amount": 1128080,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Product seeding",
+       "amount": 1128080
+      }
+     ]
     }
    ]
   },
@@ -4451,7 +5075,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 689120
+     "amount": 689120,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": 689120
+      }
+     ]
     }
    ]
   },
@@ -4487,7 +5117,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -486500
+     "amount": -486500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Product seeding",
+       "amount": -486500
+      }
+     ]
     }
    ]
   },
@@ -4505,7 +5141,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 421260
+     "amount": 421260,
+     "cost_centres": [
+      {
+       "name": "Doodh: Instagram Live series",
+       "amount": 421260
+      }
+     ]
     }
    ]
   },
@@ -4523,7 +5165,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -332500
+     "amount": -332500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -332500
+      }
+     ]
     }
    ]
   },
@@ -4559,7 +5207,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 879100
+     "amount": 879100,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": 879100
+      }
+     ]
     }
    ]
   },
@@ -4577,7 +5231,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -81000
+     "amount": -81000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Instagram Live series",
+       "amount": -81000
+      }
+     ]
     }
    ]
   },
@@ -4595,7 +5255,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -124000
+     "amount": -124000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -124000
+      }
+     ]
     }
    ]
   },
@@ -4631,7 +5297,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -132500
+     "amount": -132500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -132500
+      }
+     ]
     }
    ]
   },
@@ -4703,7 +5375,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 584100
+     "amount": 584100,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": 584100
+      }
+     ]
     }
    ]
   },
@@ -4757,7 +5435,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 469640
+     "amount": 469640,
+     "cost_centres": [
+      {
+       "name": "Kesar: Diwali reels",
+       "amount": 469640
+      }
+     ]
     }
    ]
   },
@@ -4775,7 +5459,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1319240
+     "amount": 1319240,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Instagram Live series",
+       "amount": 1319240
+      }
+     ]
     }
    ]
   },
@@ -4793,7 +5483,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -69000
+     "amount": -69000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Instagram Live series",
+       "amount": -69000
+      }
+     ]
     }
    ]
   },
@@ -4865,7 +5561,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -205500
+     "amount": -205500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Instagram Live series",
+       "amount": -205500
+      }
+     ]
     }
    ]
   },
@@ -4883,7 +5585,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -234500
+     "amount": -234500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Instagram Live series",
+       "amount": -234500
+      }
+     ]
     }
    ]
   },
@@ -4937,7 +5645,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 663160
+     "amount": 663160,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": 663160
+      }
+     ]
     }
    ]
   },
@@ -4973,7 +5687,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -244500
+     "amount": -244500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Instagram Live series",
+       "amount": -244500
+      }
+     ]
     }
    ]
   },
@@ -4991,7 +5711,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -95000
+     "amount": -95000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -95000
+      }
+     ]
     }
    ]
   },
@@ -5009,7 +5735,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -90000
+     "amount": -90000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -90000
+      }
+     ]
     }
    ]
   },
@@ -5027,7 +5759,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 631300
+     "amount": 631300,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Festive gifting",
+       "amount": 631300
+      }
+     ]
     }
    ]
   },
@@ -5045,7 +5783,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -201000
+     "amount": -201000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Diwali reels",
+       "amount": -201000
+      }
+     ]
     }
    ]
   },
@@ -5063,7 +5807,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -102000
+     "amount": -102000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -102000
+      }
+     ]
     }
    ]
   },
@@ -5081,7 +5831,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -79500
+     "amount": -79500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -79500
+      }
+     ]
     }
    ]
   },
@@ -5153,7 +5909,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 280840
+     "amount": 280840,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": 280840
+      }
+     ]
     }
    ]
   },
@@ -5189,7 +5951,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -79000
+     "amount": -79000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -79000
+      }
+     ]
     }
    ]
   },
@@ -5207,7 +5975,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -75000
+     "amount": -75000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Year-end sale",
+       "amount": -75000
+      }
+     ]
     }
    ]
   },
@@ -5261,7 +6035,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -102000
+     "amount": -102000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Product seeding",
+       "amount": -102000
+      }
+     ]
     }
    ]
   },
@@ -5315,7 +6095,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -139500
+     "amount": -139500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Festive gifting",
+       "amount": -139500
+      }
+     ]
     }
    ]
   },
@@ -5333,7 +6119,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -60000
+     "amount": -60000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": -60000
+      }
+     ]
     }
    ]
   },
@@ -5387,7 +6179,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -152500
+     "amount": -152500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Festive gifting",
+       "amount": -152500
+      }
+     ]
     }
    ]
   },
@@ -5423,7 +6221,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -66000
+     "amount": -66000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": -66000
+      }
+     ]
     }
    ]
   },
@@ -5477,7 +6281,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 293820
+     "amount": 293820,
+     "cost_centres": [
+      {
+       "name": "Kesar: App install push",
+       "amount": 293820
+      }
+     ]
     }
    ]
   },
@@ -5729,7 +6539,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 400020
+     "amount": 400020,
+     "cost_centres": [
+      {
+       "name": "Doodh: Monsoon drop",
+       "amount": 400020
+      }
+     ]
     }
    ]
   },
@@ -5783,7 +6599,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -133000
+     "amount": -133000,
+     "cost_centres": [
+      {
+       "name": "Kesar: App install push",
+       "amount": -133000
+      }
+     ]
     }
    ]
   },
@@ -5837,7 +6659,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -86000
+     "amount": -86000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Monsoon drop",
+       "amount": -86000
+      }
+     ]
     }
    ]
   },
@@ -5981,7 +6809,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -86000
+     "amount": -86000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Monsoon drop",
+       "amount": -86000
+      }
+     ]
     }
    ]
   },
@@ -6035,7 +6869,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 179360
+     "amount": 179360,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": 179360
+      }
+     ]
     }
    ]
   },
@@ -6125,7 +6965,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -33000
+     "amount": -33000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": -33000
+      }
+     ]
     }
    ]
   },
@@ -6215,7 +7061,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -27500
+     "amount": -27500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": -27500
+      }
+     ]
     }
    ]
   },
@@ -6233,7 +7085,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 532180
+     "amount": 532180,
+     "cost_centres": [
+      {
+       "name": "Bluefin: YouTube integration",
+       "amount": 532180
+      }
+     ]
     }
    ]
   },
@@ -6251,7 +7109,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 818920
+     "amount": 818920,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Summer launch",
+       "amount": 818920
+      }
+     ]
     }
    ]
   },
@@ -6269,7 +7133,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -27500
+     "amount": -27500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Year-end sale",
+       "amount": -27500
+      }
+     ]
     }
    ]
   },
@@ -6395,7 +7265,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -93000
+     "amount": -93000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: YouTube integration",
+       "amount": -93000
+      }
+     ]
     }
    ]
   },
@@ -6413,7 +7289,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -103000
+     "amount": -103000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: YouTube integration",
+       "amount": -103000
+      }
+     ]
     }
    ]
   },
@@ -6449,7 +7331,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 626580
+     "amount": 626580,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": 626580
+      }
+     ]
     }
    ]
   },
@@ -6467,7 +7355,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 177000
+     "amount": 177000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Brand film cut-downs",
+       "amount": 177000
+      }
+     ]
     }
    ]
   },
@@ -6485,7 +7379,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -465500
+     "amount": -465500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Summer launch",
+       "amount": -465500
+      }
+     ]
     }
    ]
   },
@@ -6575,7 +7475,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -141000
+     "amount": -141000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -141000
+      }
+     ]
     }
    ]
   },
@@ -6593,7 +7499,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -71000
+     "amount": -71000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Brand film cut-downs",
+       "amount": -71000
+      }
+     ]
     }
    ]
   },
@@ -6611,7 +7523,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -80500
+     "amount": -80500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: YouTube integration",
+       "amount": -80500
+      }
+     ]
     }
    ]
   },
@@ -6629,7 +7547,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 410640
+     "amount": 410640,
+     "cost_centres": [
+      {
+       "name": "Haldi: Diwali reels",
+       "amount": 410640
+      }
+     ]
     }
    ]
   },
@@ -6665,7 +7589,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -110000
+     "amount": -110000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -110000
+      }
+     ]
     }
    ]
   },
@@ -6701,7 +7631,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -61500
+     "amount": -61500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Diwali reels",
+       "amount": -61500
+      }
+     ]
     }
    ]
   },
@@ -6773,7 +7709,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -63000
+     "amount": -63000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Diwali reels",
+       "amount": -63000
+      }
+     ]
     }
    ]
   },
@@ -6881,7 +7823,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -66000
+     "amount": -66000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Diwali reels",
+       "amount": -66000
+      }
+     ]
     }
    ]
   },
@@ -7025,7 +7973,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 724520
+     "amount": 724520,
+     "cost_centres": [
+      {
+       "name": "Monsoon: App install push",
+       "amount": 724520
+      }
+     ]
     }
    ]
   },
@@ -7133,7 +8087,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -347000
+     "amount": -347000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: App install push",
+       "amount": -347000
+      }
+     ]
     }
    ]
   },
@@ -7187,7 +8147,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 146320
+     "amount": 146320,
+     "cost_centres": [
+      {
+       "name": "Tiffin: YouTube integration",
+       "amount": 146320
+      }
+     ]
     }
    ]
   },
@@ -7259,7 +8225,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 421260
+     "amount": 421260,
+     "cost_centres": [
+      {
+       "name": "Doodh: Republic Day offer",
+       "amount": 421260
+      }
+     ]
     }
    ]
   },
@@ -7367,7 +8339,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 942820
+     "amount": 942820,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Republic Day offer",
+       "amount": 942820
+      }
+     ]
     }
    ]
   },
@@ -7457,7 +8435,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -38000
+     "amount": -38000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: YouTube integration",
+       "amount": -38000
+      }
+     ]
     }
    ]
   },
@@ -7601,7 +8585,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 390580
+     "amount": 390580,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": 390580
+      }
+     ]
     }
    ]
   },
@@ -7619,7 +8609,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 396480
+     "amount": 396480,
+     "cost_centres": [
+      {
+       "name": "Haldi: Instagram Live series",
+       "amount": 396480
+      }
+     ]
     }
    ]
   },
@@ -7637,7 +8633,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -332500
+     "amount": -332500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Republic Day offer",
+       "amount": -332500
+      }
+     ]
     }
    ]
   },
@@ -7655,7 +8657,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -44500
+     "amount": -44500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: YouTube integration",
+       "amount": -44500
+      }
+     ]
     }
    ]
   },
@@ -7709,7 +8717,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -232000
+     "amount": -232000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Republic Day offer",
+       "amount": -232000
+      }
+     ]
     }
    ]
   },
@@ -7727,7 +8741,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -61500
+     "amount": -61500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Instagram Live series",
+       "amount": -61500
+      }
+     ]
     }
    ]
   },
@@ -7763,7 +8783,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 580560
+     "amount": 580560,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": 580560
+      }
+     ]
     }
    ]
   },
@@ -7781,7 +8807,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -68000
+     "amount": -68000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Instagram Live series",
+       "amount": -68000
+      }
+     ]
     }
    ]
   },
@@ -7871,7 +8903,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -91500
+     "amount": -91500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -91500
+      }
+     ]
     }
    ]
   },
@@ -7889,7 +8927,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -69000
+     "amount": -69000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -69000
+      }
+     ]
     }
    ]
   },
@@ -7943,7 +8987,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 469640
+     "amount": 469640,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Year-end sale",
+       "amount": 469640
+      }
+     ]
     }
    ]
   },
@@ -7961,7 +9011,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -80000
+     "amount": -80000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -80000
+      }
+     ]
     }
    ]
   },
@@ -7979,7 +9035,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -70000
+     "amount": -70000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Instagram Live series",
+       "amount": -70000
+      }
+     ]
     }
    ]
   },
@@ -7997,7 +9059,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 126260
+     "amount": 126260,
+     "cost_centres": [
+      {
+       "name": "Tiffin: YouTube integration",
+       "amount": 126260
+      }
+     ]
     }
    ]
   },
@@ -8069,7 +9137,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -51000
+     "amount": -51000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: YouTube integration",
+       "amount": -51000
+      }
+     ]
     }
    ]
   },
@@ -8123,7 +9197,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -67500
+     "amount": -67500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -67500
+      }
+     ]
     }
    ]
   },
@@ -8177,7 +9257,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -75500
+     "amount": -75500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Year-end sale",
+       "amount": -75500
+      }
+     ]
     }
    ]
   },
@@ -8213,7 +9299,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -83500
+     "amount": -83500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Year-end sale",
+       "amount": -83500
+      }
+     ]
     }
    ]
   },
@@ -8267,7 +9359,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -64000
+     "amount": -64000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Year-end sale",
+       "amount": -64000
+      }
+     ]
     }
    ]
   },
@@ -8285,7 +9383,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -68500
+     "amount": -68500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Year-end sale",
+       "amount": -68500
+      }
+     ]
     }
    ]
   },
@@ -8303,7 +9407,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 223020
+     "amount": 223020,
+     "cost_centres": [
+      {
+       "name": "Doodh: Back to college",
+       "amount": 223020
+      }
+     ]
     }
    ]
   },
@@ -8339,7 +9449,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 423620
+     "amount": 423620,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": 423620
+      }
+     ]
     }
    ]
   },
@@ -8357,7 +9473,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -90500
+     "amount": -90500,
+     "cost_centres": [
+      {
+       "name": "Doodh: Back to college",
+       "amount": -90500
+      }
+     ]
     }
    ]
   },
@@ -8447,7 +9569,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1791240
+     "amount": 1791240,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Product seeding",
+       "amount": 1791240
+      }
+     ]
     }
    ]
   },
@@ -8537,7 +9665,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -100500
+     "amount": -100500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -100500
+      }
+     ]
     }
    ]
   },
@@ -8591,7 +9725,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -80500
+     "amount": -80500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Festive gifting",
+       "amount": -80500
+      }
+     ]
     }
    ]
   },
@@ -8627,7 +9767,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 361080
+     "amount": 361080,
+     "cost_centres": [
+      {
+       "name": "Haldi: YouTube integration",
+       "amount": 361080
+      }
+     ]
     }
    ]
   },
@@ -8663,7 +9809,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -309500
+     "amount": -309500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Product seeding",
+       "amount": -309500
+      }
+     ]
     }
    ]
   },
@@ -8753,7 +9905,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -69500
+     "amount": -69500,
+     "cost_centres": [
+      {
+       "name": "Haldi: YouTube integration",
+       "amount": -69500
+      }
+     ]
     }
    ]
   },
@@ -8789,7 +9947,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -367500
+     "amount": -367500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Product seeding",
+       "amount": -367500
+      }
+     ]
     }
    ]
   },
@@ -8807,7 +9971,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -70000
+     "amount": -70000,
+     "cost_centres": [
+      {
+       "name": "Haldi: YouTube integration",
+       "amount": -70000
+      }
+     ]
     }
    ]
   },
@@ -8951,7 +10121,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 630120
+     "amount": 630120,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": 630120
+      }
+     ]
     }
    ]
   },
@@ -9059,7 +10235,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 398840
+     "amount": 398840,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": 398840
+      }
+     ]
     }
    ]
   },
@@ -9077,7 +10259,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 864940
+     "amount": 864940,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Brand film cut-downs",
+       "amount": 864940
+      }
+     ]
     }
    ]
   },
@@ -9113,7 +10301,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -76000
+     "amount": -76000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": -76000
+      }
+     ]
     }
    ]
   },
@@ -9149,7 +10343,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -315000
+     "amount": -315000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Republic Day offer",
+       "amount": -315000
+      }
+     ]
     }
    ]
   },
@@ -9239,7 +10439,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -77000
+     "amount": -77000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Creator meetup",
+       "amount": -77000
+      }
+     ]
     }
    ]
   },
@@ -9275,7 +10481,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -427000
+     "amount": -427000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Brand film cut-downs",
+       "amount": -427000
+      }
+     ]
     }
    ]
   },
@@ -9293,7 +10505,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 257240
+     "amount": 257240,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Holi collab",
+       "amount": 257240
+      }
+     ]
     }
    ]
   },
@@ -9383,7 +10601,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -37500
+     "amount": -37500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Holi collab",
+       "amount": -37500
+      }
+     ]
     }
    ]
   },
@@ -9419,7 +10643,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -36500
+     "amount": -36500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Holi collab",
+       "amount": -36500
+      }
+     ]
     }
    ]
   },
@@ -9491,7 +10721,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -34500
+     "amount": -34500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Holi collab",
+       "amount": -34500
+      }
+     ]
     }
    ]
   },
@@ -9707,7 +10943,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 274940
+     "amount": 274940,
+     "cost_centres": [
+      {
+       "name": "Haldi: Holi collab",
+       "amount": 274940
+      }
+     ]
     }
    ]
   },
@@ -9743,7 +10985,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -54000
+     "amount": -54000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Holi collab",
+       "amount": -54000
+      }
+     ]
     }
    ]
   },
@@ -9797,7 +11045,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1023060
+     "amount": 1023060,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": 1023060
+      }
+     ]
     }
    ]
   },
@@ -9833,7 +11087,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 244260
+     "amount": 244260,
+     "cost_centres": [
+      {
+       "name": "Doodh: Holi collab",
+       "amount": 244260
+      }
+     ]
     }
    ]
   },
@@ -9887,7 +11147,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 280840
+     "amount": 280840,
+     "cost_centres": [
+      {
+       "name": "Kesar: Summer launch",
+       "amount": 280840
+      }
+     ]
     }
    ]
   },
@@ -9905,7 +11171,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -60000
+     "amount": -60000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Holi collab",
+       "amount": -60000
+      }
+     ]
     }
    ]
   },
@@ -9941,7 +11213,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -243000
+     "amount": -243000,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -243000
+      }
+     ]
     }
    ]
   },
@@ -9959,7 +11237,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -51000
+     "amount": -51000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Summer launch",
+       "amount": -51000
+      }
+     ]
     }
    ]
   },
@@ -9977,7 +11261,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -44500
+     "amount": -44500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Summer launch",
+       "amount": -44500
+      }
+     ]
     }
    ]
   },
@@ -9995,7 +11285,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 515660
+     "amount": 515660,
+     "cost_centres": [
+      {
+       "name": "Monsoon: IPL tie-in",
+       "amount": 515660
+      }
+     ]
     }
    ]
   },
@@ -10013,7 +11309,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -50500
+     "amount": -50500,
+     "cost_centres": [
+      {
+       "name": "Haldi: Holi collab",
+       "amount": -50500
+      }
+     ]
     }
    ]
   },
@@ -10067,7 +11369,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 200600
+     "amount": 200600,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": 200600
+      }
+     ]
     }
    ]
   },
@@ -10085,7 +11393,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -127500
+     "amount": -127500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: IPL tie-in",
+       "amount": -127500
+      }
+     ]
     }
    ]
   },
@@ -10139,7 +11453,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1250800
+     "amount": 1250800,
+     "cost_centres": [
+      {
+       "name": "Bluefin: App install push",
+       "amount": 1250800
+      }
+     ]
     }
    ]
   },
@@ -10157,7 +11477,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1073800
+     "amount": 1073800,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": 1073800
+      }
+     ]
     }
    ]
   },
@@ -10175,7 +11501,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -44000
+     "amount": -44000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Summer launch",
+       "amount": -44000
+      }
+     ]
     }
    ]
   },
@@ -10193,7 +11525,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -174000
+     "amount": -174000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: App install push",
+       "amount": -174000
+      }
+     ]
     }
    ]
   },
@@ -10247,7 +11585,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -183000
+     "amount": -183000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: App install push",
+       "amount": -183000
+      }
+     ]
     }
    ]
   },
@@ -10265,7 +11609,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -58500
+     "amount": -58500,
+     "cost_centres": [
+      {
+       "name": "Doodh: Holi collab",
+       "amount": -58500
+      }
+     ]
     }
    ]
   },
@@ -10283,7 +11633,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -192500
+     "amount": -192500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: YouTube integration",
+       "amount": -192500
+      }
+     ]
     }
    ]
   },
@@ -10301,7 +11657,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -24500
+     "amount": -24500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": -24500
+      }
+     ]
     }
    ]
   },
@@ -10319,7 +11681,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -22000
+     "amount": -22000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": -22000
+      }
+     ]
     }
    ]
   },
@@ -10355,7 +11723,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -146000
+     "amount": -146000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": -146000
+      }
+     ]
     }
    ]
   },
@@ -10409,7 +11783,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 761100
+     "amount": 761100,
+     "cost_centres": [
+      {
+       "name": "Kesar: IPL tie-in",
+       "amount": 761100
+      }
+     ]
     }
    ]
   },
@@ -10427,7 +11807,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -207000
+     "amount": -207000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: App install push",
+       "amount": -207000
+      }
+     ]
     }
    ]
   },
@@ -10445,7 +11831,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -22500
+     "amount": -22500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Brand film cut-downs",
+       "amount": -22500
+      }
+     ]
     }
    ]
   },
@@ -10481,7 +11873,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -133000
+     "amount": -133000,
+     "cost_centres": [
+      {
+       "name": "Monsoon: IPL tie-in",
+       "amount": -133000
+      }
+     ]
     }
    ]
   },
@@ -10499,7 +11897,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -140500
+     "amount": -140500,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": -140500
+      }
+     ]
     }
    ]
   },
@@ -10553,7 +11957,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -158000
+     "amount": -158000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: YouTube integration",
+       "amount": -158000
+      }
+     ]
     }
    ]
   },
@@ -10607,7 +12017,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -96000
+     "amount": -96000,
+     "cost_centres": [
+      {
+       "name": "Kesar: IPL tie-in",
+       "amount": -96000
+      }
+     ]
     }
    ]
   },
@@ -10679,7 +12095,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -116000
+     "amount": -116000,
+     "cost_centres": [
+      {
+       "name": "Kesar: IPL tie-in",
+       "amount": -116000
+      }
+     ]
     }
    ]
   },
@@ -10697,7 +12119,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -94500
+     "amount": -94500,
+     "cost_centres": [
+      {
+       "name": "Kesar: IPL tie-in",
+       "amount": -94500
+      }
+     ]
     }
    ]
   },
@@ -10751,7 +12179,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1306260
+     "amount": 1306260,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Instagram Live series",
+       "amount": 1306260
+      }
+     ]
     }
    ]
   },
@@ -10787,7 +12221,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 534540
+     "amount": 534540,
+     "cost_centres": [
+      {
+       "name": "Haldi: Back to college",
+       "amount": 534540
+      }
+     ]
     }
    ]
   },
@@ -10823,7 +12263,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 536900
+     "amount": 536900,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Brand film cut-downs",
+       "amount": 536900
+      }
+     ]
     }
    ]
   },
@@ -10913,7 +12359,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 130980
+     "amount": 130980,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Summer launch",
+       "amount": 130980
+      }
+     ]
     }
    ]
   },
@@ -10985,7 +12437,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 271400
+     "amount": 271400,
+     "cost_centres": [
+      {
+       "name": "Kesar: Instagram Live series",
+       "amount": 271400
+      }
+     ]
     }
    ]
   },
@@ -11003,7 +12461,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -187000
+     "amount": -187000,
+     "cost_centres": [
+      {
+       "name": "Haldi: Back to college",
+       "amount": -187000
+      }
+     ]
     }
    ]
   },
@@ -11093,7 +12557,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -410000
+     "amount": -410000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Instagram Live series",
+       "amount": -410000
+      }
+     ]
     }
    ]
   },
@@ -11111,7 +12581,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -130500
+     "amount": -130500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Brand film cut-downs",
+       "amount": -130500
+      }
+     ]
     }
    ]
   },
@@ -11147,7 +12623,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 345740
+     "amount": 345740,
+     "cost_centres": [
+      {
+       "name": "Doodh: Republic Day offer",
+       "amount": 345740
+      }
+     ]
     }
    ]
   },
@@ -11165,7 +12647,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -15500
+     "amount": -15500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Summer launch",
+       "amount": -15500
+      }
+     ]
     }
    ]
   },
@@ -11183,7 +12671,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -406500
+     "amount": -406500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Instagram Live series",
+       "amount": -406500
+      }
+     ]
     }
    ]
   },
@@ -11201,7 +12695,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -20000
+     "amount": -20000,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Summer launch",
+       "amount": -20000
+      }
+     ]
     }
    ]
   },
@@ -11237,7 +12737,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -118500
+     "amount": -118500,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Brand film cut-downs",
+       "amount": -118500
+      }
+     ]
     }
    ]
   },
@@ -11327,7 +12833,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -94500
+     "amount": -94500,
+     "cost_centres": [
+      {
+       "name": "Kesar: Instagram Live series",
+       "amount": -94500
+      }
+     ]
     }
    ]
   },
@@ -11345,7 +12857,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -19500
+     "amount": -19500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Summer launch",
+       "amount": -19500
+      }
+     ]
     }
    ]
   },
@@ -11381,7 +12899,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -150000
+     "amount": -150000,
+     "cost_centres": [
+      {
+       "name": "Doodh: Republic Day offer",
+       "amount": -150000
+      }
+     ]
     }
    ]
   },
@@ -11399,7 +12923,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 383500
+     "amount": 383500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Creator meetup",
+       "amount": 383500
+      }
+     ]
     }
    ]
   },
@@ -11453,7 +12983,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -85500
+     "amount": -85500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Creator meetup",
+       "amount": -85500
+      }
+     ]
     }
    ]
   },
@@ -11471,7 +13007,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -72500
+     "amount": -72500,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Creator meetup",
+       "amount": -72500
+      }
+     ]
     }
    ]
   },
@@ -11687,7 +13229,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1669700
+     "amount": 1669700,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Republic Day offer",
+       "amount": 1669700
+      }
+     ]
     }
    ]
   },
@@ -11741,7 +13289,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 208860
+     "amount": 208860,
+     "cost_centres": [
+      {
+       "name": "Doodh: App install push",
+       "amount": 208860
+      }
+     ]
     }
    ]
   },
@@ -11777,7 +13331,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -83000
+     "amount": -83000,
+     "cost_centres": [
+      {
+       "name": "Doodh: App install push",
+       "amount": -83000
+      }
+     ]
     }
    ]
   },
@@ -11813,7 +13373,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -966000
+     "amount": -966000,
+     "cost_centres": [
+      {
+       "name": "Pixelpine: Republic Day offer",
+       "amount": -966000
+      }
+     ]
     }
    ]
   },
@@ -11957,7 +13523,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 344560
+     "amount": 344560,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": 344560
+      }
+     ]
     }
    ]
   },
@@ -12029,7 +13601,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 143960
+     "amount": 143960,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Festive gifting",
+       "amount": 143960
+      }
+     ]
     }
    ]
   },
@@ -12137,7 +13715,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -60500
+     "amount": -60500,
+     "cost_centres": [
+      {
+       "name": "Tiffin: Festive gifting",
+       "amount": -60500
+      }
+     ]
     }
    ]
   },
@@ -12155,7 +13739,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -50500
+     "amount": -50500,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": -50500
+      }
+     ]
     }
    ]
   },
@@ -12227,7 +13817,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -51000
+     "amount": -51000,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": -51000
+      }
+     ]
     }
    ]
   },
@@ -12245,7 +13841,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -52500
+     "amount": -52500,
+     "cost_centres": [
+      {
+       "name": "Haldi: IPL tie-in",
+       "amount": -52500
+      }
+     ]
     }
    ]
   },
@@ -12281,7 +13883,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 266680
+     "amount": 266680,
+     "cost_centres": [
+      {
+       "name": "Kesar: Instagram Live series",
+       "amount": 266680
+      }
+     ]
     }
    ]
   },
@@ -12299,7 +13907,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 1470280
+     "amount": 1470280,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Monsoon drop",
+       "amount": 1470280
+      }
+     ]
     }
    ]
   },
@@ -12371,7 +13985,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 954620
+     "amount": 954620,
+     "cost_centres": [
+      {
+       "name": "Monsoon: Brand film cut-downs",
+       "amount": 954620
+      }
+     ]
     }
    ]
   },
@@ -12389,7 +14009,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -41000
+     "amount": -41000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Instagram Live series",
+       "amount": -41000
+      }
+     ]
     }
    ]
   },
@@ -12407,7 +14033,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 202960
+     "amount": 202960,
+     "cost_centres": [
+      {
+       "name": "Doodh: Festive gifting",
+       "amount": 202960
+      }
+     ]
     }
    ]
   },
@@ -12425,7 +14057,13 @@
     },
     {
      "ledger": "Advertising Services",
-     "amount": 969960
+     "amount": 969960,
+     "cost_centres": [
+      {
+       "name": "UrbanRide: Back to college",
+       "amount": 969960
+      }
+     ]
     }
    ]
   },
@@ -12461,7 +14099,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -41000
+     "amount": -41000,
+     "cost_centres": [
+      {
+       "name": "Kesar: Instagram Live series",
+       "amount": -41000
+      }
+     ]
     }
    ]
   },
@@ -12623,7 +14267,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -211500
+     "amount": -211500,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Monsoon drop",
+       "amount": -211500
+      }
+     ]
     }
    ]
   },
@@ -12641,7 +14291,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -199000
+     "amount": -199000,
+     "cost_centres": [
+      {
+       "name": "Bluefin: Monsoon drop",
+       "amount": -199000
+      }
+     ]
     }
    ]
   },
@@ -12659,7 +14315,13 @@
     },
     {
      "ledger": "Influencer Fees",
-     "amount": -52500
+     "amount": -52500,
+     "cost_centres": [
+      {
+       "name": "Doodh: Festive gifting",
+       "amount": -52500
+      }
+     ]
     }
    ]
   },
