@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { headers } from "next/headers";
 import { ArrowDownToLine } from "runeicons-react/icons/ArrowDownToLine";
 import { CopyText } from "@/components/CopyText";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const REPO = "https://github.com/Aditya190803/khata";
 /** The app version that matches this server's sync format. Change it with each app release. */
-const VERSION = "v0.2.0-beta.2";
+const VERSION = "v0.2.0-beta.3";
 
 const states = [
   { tone: "good", name: "Green", meaning: "Synced. Nothing to do." },
@@ -62,7 +63,7 @@ export default async function Download() {
             </li>
             <li>
               <h3>Fill in three things</h3>
-              <p>Your company name exactly as Tally shows it, the sync token from whoever runs this server, and this address:</p>
+              <p>Your company name exactly as Tally shows it, a token from the <Link href="/sync-token">Sync token</Link> page, and this address:</p>
               <CopyText text={origin} />
             </li>
             <li>

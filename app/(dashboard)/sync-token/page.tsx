@@ -31,8 +31,7 @@ export default async function SyncTokenPage() {
         <div>
           <h1>Sync token</h1>
           <p className="sub">
-            The secret token Khata Sync uses to push books from Tally. Only a hash is kept on the server, and a new
-            token replaces the old one immediately.
+            The password Khata Sync uses to send your books here. Keep it to the Tally PC.
           </p>
         </div>
       </header>

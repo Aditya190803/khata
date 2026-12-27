@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CashFlowChart } from "@/components/CashFlowChart";
+import { DownloadCsv } from "@/components/DownloadCsv";
 import { DueTimeline } from "@/components/DueTimeline";
 import { PeriodPicker } from "@/components/PeriodPicker";
 import { PrintButton } from "@/components/PrintButton";
@@ -13,9 +14,15 @@ export const dynamic = "force-dynamic";
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
-function yoyNote(priorAmount: number, changePct: number | null): string {
-  const pct = changePct === null ? "" : ` (${changePct >= 0 ? "+" : ""}${changePct}%)`;
-  return `vs ${compact(priorAmount)} same period last year${pct}`;
+/** How a figure compares with the same dates last year, or nothing if last year isn't known. */
+function LastYear({ amount, changePct }: { amount: number; changePct: number | null }) {
+  const text =
+    changePct === null
+      ? "Nothing in the same days last year"
+      : changePct === 0
+        ? "Same as last year"
+        : `${Math.abs(changePct)}% ${changePct > 0 ? "more" : "less"} than last year (${compact(amount)})`;
+  return <dd className="note">{text}</dd>;
 }
 
 export default async function Overview({
@@ -34,6 +41,10 @@ export default async function Overview({
   const owing = r.customers.filter((c) => c.outstanding > 0.5).slice(0, 6);
   const payNext = r.openPayables.slice(0, 6);
   const lateCustomers = r.customers.filter((c) => c.overdue > 0).length;
+  // A single month makes no chart, so that shows the whole year instead.
+  const wholeYear = r.periodMonths.length < 2;
+  const chartMonths = wholeYear ? r.months : r.periodMonths;
+  const chartPeriod = wholeYear ? r.fyLabel : r.period.label;
   const week = r.timeline.find((s) => s.key === "week")!;
 
   return (
@@ -42,18 +53,17 @@ export default async function Overview({
         <div>
           <h1>{r.company}</h1>
           <p className="sub">
-            {r.period.label} ({shortDate(r.period.from)} to {shortDate(r.period.to)}). Balances and open bills are as of{" "}
-            {shortDate(r.asOf)}.
+            {r.isSample ? (
+              <>
+                These figures are made up. <Link href="/download">Connect Tally</Link> to see your own.
+              </>
+            ) : (
+              `Balances and open bills as of ${shortDate(r.asOf)}`
+            )}
           </p>
         </div>
-        {r.isSample && (
-          <p className="sub">
-            These figures are made up. <Link href="/download">Connect Tally</Link> to see your own.
-          </p>
-        )}
+        <PrintButton />
       </header>
-
-      <PeriodPicker period={r.period} />
 
       {r.mismatched.length > 0 && (
         <p className="notice" role="status">
@@ -66,7 +76,7 @@ export default async function Overview({
 
       <dl className="figures">
         <div>
-          <dt>To receive from {w.customers} (as of now)</dt>
+          <dt>To receive from {w.customers}</dt>
           <dd>{rupees(t.toReceive)}</dd>
           <dd className="note">
             {t.overdueReceive > 0 ? (
@@ -81,42 +91,45 @@ export default async function Overview({
           {t.advancesFromCustomers > 0.5 && <dd className="note">{rupees(t.advancesFromCustomers)} held in advance</dd>}
         </div>
         <div>
-          <dt>To pay {w.suppliers} (as of now)</dt>
+          <dt>To pay {w.suppliers}</dt>
           <dd>{rupees(t.toPay)}</dd>
           <dd className="note">
             {t.overduePay > 0 ? <span className="late">{rupees(t.overduePay)} late</span> : "Nothing late"}
           </dd>
           {t.advancesToSuppliers > 0.5 && <dd className="note">{rupees(t.advancesToSuppliers)} paid in advance</dd>}
         </div>
+        {t.hasBank && (
+          <div>
+            <dt>In the bank</dt>
+            <dd>{rupees(t.bank)}</dd>
+            <dd className="note">Bank and cash ledgers</dd>
+          </div>
+        )}
         <div>
-          <dt>Received ({r.period.label})</dt>
-          <dd>{rupees(pt.received)}</dd>
+          <dt>Received this month</dt>
+          <dd>{rupees(t.receivedThisMonth)}</dd>
           <dd className="note">
-            {percent(pt.received, pt.invoiced)}% of {compact(pt.invoiced)} invoiced
+            {rupees(t.paidThisMonth)} paid to {w.suppliers}
           </dd>
-          {cmp && <dd className="note">{yoyNote(cmp.received, cmp.receivedChangePct)}</dd>}
         </div>
-        <div>
-          <dt>{t.hasBank ? "In the bank (as of now)" : `Paid (${r.period.label})`}</dt>
-          <dd>{rupees(t.hasBank ? t.bank : pt.paid)}</dd>
-          <dd className="note">
-            {compact(pt.invoiced)} invoiced, {compact(pt.paid)} paid to {w.suppliers} in period
-          </dd>
-          {cmp && <dd className="note">Paid {yoyNote(cmp.paid, cmp.paidChangePct)}</dd>}
-        </div>
+        {!t.hasBank && (
+          <div>
+            <dt>Received this year</dt>
+            <dd>{rupees(t.receivedFY)}</dd>
+            <dd className="note">
+              {percent(t.receivedFY, t.invoicedFY)}% of {compact(t.invoicedFY)} invoiced
+            </dd>
+          </div>
+        )}
       </dl>
 
       <section className="block">
         <div className="block-head">
-          <h2>When money is due (as of now)</h2>
-          <span className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
-            <a href="/api/export?what=bills">Download open bills CSV</a>
-            <PrintButton />
-          </span>
+          <h2>When money is due</h2>
+          <DownloadCsv href="/api/export?what=bills" label="Open bills CSV" />
         </div>
         <p className="sub">
-          Open bills as of {shortDate(r.asOf)}. Over the next 7 days, {rupees(week.receive)} is due from {w.customers} and{" "}
-          {rupees(week.pay)} to {w.suppliers}.
+          Over the next 7 days, {rupees(week.receive)} is due from {w.customers} and {rupees(week.pay)} to {w.suppliers}.
         </p>
         <DueTimeline slots={r.timeline} words={w} />
       </section>
@@ -124,7 +137,7 @@ export default async function Overview({
       <div className="split even">
         <section className="block">
           <div className="block-head">
-            <h2>{w.Customers} who owe the most (as of now)</h2>
+            <h2>{w.Customers} who owe the most</h2>
             <Link href="/customers">All {w.customers}</Link>
           </div>
           <table className="data">
@@ -164,7 +177,7 @@ export default async function Overview({
 
         <section className="block">
           <div className="block-head">
-            <h2>{w.Suppliers} to pay next (as of now)</h2>
+            <h2>{w.Suppliers} to pay next</h2>
             <Link href="/suppliers">All {w.suppliers}</Link>
           </div>
           <table className="data">
@@ -199,25 +212,47 @@ export default async function Overview({
         </section>
       </div>
 
+      <section className="block">
+        <div className="block-head">
+          <h2>Money in and out</h2>
+          <PeriodPicker key={`${r.period.from}-${r.period.to}`} period={r.period} />
+        </div>
+        <p className="sub">
+          {shortDate(r.period.from)} to {shortDate(r.period.to)}
+          {r.period.from < r.entriesFrom && `. Synced entries only start on ${shortDate(r.entriesFrom)}`}
+        </p>
+        <dl className="figures period">
+          <div>
+            <dt>Invoiced to {w.customers}</dt>
+            <dd>{rupees(pt.invoiced)}</dd>
+            {cmp && <LastYear amount={cmp.invoiced} changePct={cmp.invoicedChangePct} />}
+          </div>
+          <div>
+            <dt>Received</dt>
+            <dd>{rupees(pt.received)}</dd>
+            {cmp && <LastYear amount={cmp.received} changePct={cmp.receivedChangePct} />}
+          </div>
+          <div>
+            <dt>Paid to {w.suppliers}</dt>
+            <dd>{rupees(pt.paid)}</dd>
+            {cmp && <LastYear amount={cmp.paid} changePct={cmp.paidChangePct} />}
+          </div>
+          <div>
+            <dt>Left after paying {w.suppliers}</dt>
+            <dd>{rupees(pt.received - pt.paid)}</dd>
+            <dd className="note">Before salaries, rent, tax and other costs</dd>
+          </div>
+        </dl>
+      </section>
+
       <div className="split wide">
-        <section className="block">
-          <h2>Money in and out by month ({r.period.label})</h2>
-          <CashFlowChart months={r.periodMonths} year={r.period.label} words={w} />
-          <p className="sub after">
-            After paying {w.suppliers}, {rupees(pt.received - pt.paid)} is left from this period&apos;s receipts.{" "}
-            {w.Supplier} bills come to {percent(pt.billedOut, pt.invoiced)}% of what you invoiced.
-            {cmp && (
-              <>
-                {" "}
-                Same period last year: {rupees(cmp.invoiced)} invoiced, {rupees(cmp.received)} received,{" "}
-                {rupees(cmp.paid)} paid.
-              </>
-            )}
-          </p>
+        <section className="block sub-block">
+          <h3>By month, {chartPeriod}</h3>
+          <CashFlowChart months={chartMonths} year={chartPeriod} words={w} />
         </section>
 
-        <section className="block">
-          <h2>Latest payments</h2>
+        <section className="block sub-block">
+          <h3>Latest payments</h3>
           <table className="data">
             <thead className="sr">
               <tr>

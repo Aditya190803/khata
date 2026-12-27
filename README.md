@@ -3,25 +3,25 @@
 A payments dashboard for any business whose books live in TallyPrime. It shows, at a glance:
 
 - **Still to receive from customers**: what each customer owes, how much of it is late, and by how long.
-- **Received this year**: payments in, month by month, against what was invoiced (with optional year-on-year comparison).
+- **Money in and out**: invoiced, received and paid for any period, month by month, compared with last year.
 - **Still to pay suppliers**: open supplier bills, which are overdue, and what falls due this week.
 - **In the bank**: the closing balance of the bank and cash ledgers.
 
-Every customer and supplier has its own page with open bills, payment reminders for overdue invoices, and a running statement. GST & TDS ledgers and Tally cost-centre profit are included too.
+Every customer and supplier has its own page with open bills, payment reminders for overdue invoices, and a running statement. A GST and TDS page adds up the tax ledgers, and a cost centres page shows what each one earned. Every list downloads as CSV or prints.
 
 ![Overview](docs/overview-light.png)
 
 ## Screenshots
 
-Taken from the running app on the made-up sample data (an influencer agency example; Khata automatically uses "Clients / Influencers / Campaigns" when the books have an `Influencers` group and no group override is set).
+Taken from the running app on the made-up books of a homeware wholesaler.
 
-| Customers / Clients | Suppliers / Influencers |
+| Customers | GST and TDS |
 |---|---|
-| ![Clients page](docs/clients-light.png) | ![Influencers page](docs/influencers-light.png) |
+| ![Customers page](docs/customers.png) | ![GST and TDS page](docs/tax.png) |
 
-| One party's statement | Dark mode | Phone |
+| One customer, with a reminder | Dark mode | Phone |
 |---|---|---|
-| ![Client statement](docs/party-light.png) | ![Dark mode](docs/overview-dark.png) | ![Phone](docs/mobile.png) |
+| ![Customer page](docs/party.png) | ![Dark mode](docs/overview-dark.png) | ![Phone](docs/mobile.png) |
 
 > All names and figures in `data/sample.json` and the screenshots are made up.
 

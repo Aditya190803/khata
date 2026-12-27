@@ -9,7 +9,7 @@ const PRESETS: { value: PeriodPreset; label: string }[] = [
   { value: "last-month", label: "Last month" },
   { value: "quarter", label: "This quarter" },
   { value: "year", label: "This year" },
-  { value: "custom", label: "Custom" },
+  { value: "custom", label: "Dates" },
 ];
 
 export function PeriodPicker({ period }: { period: PeriodSelection }) {
@@ -25,17 +25,17 @@ export function PeriodPicker({ period }: { period: PeriodSelection }) {
       return;
     }
     setShowCustom(false);
-    router.push(`${pathname}${periodQueryString({ preset, from, to })}`);
+    router.push(`${pathname}${periodQueryString({ preset, from, to })}`, { scroll: false });
   };
 
   const applyCustom = (e: React.FormEvent) => {
     e.preventDefault();
     if (!from || !to || from > to) return;
-    router.push(`${pathname}${periodQueryString({ preset: "custom", from, to })}`);
+    router.push(`${pathname}${periodQueryString({ preset: "custom", from, to })}`, { scroll: false });
   };
 
   return (
-    <div className="toolbar" style={{ marginBottom: "20px" }}>
+    <div className="picker no-print">
       <div className="seg-control" role="group" aria-label="Period">
         {PRESETS.map((p) => (
           <button
@@ -50,16 +50,16 @@ export function PeriodPicker({ period }: { period: PeriodSelection }) {
       </div>
 
       {showCustom && (
-        <form onSubmit={applyCustom} style={{ display: "inline-flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+        <form onSubmit={applyCustom} className="dates">
           <label>
-            <span className="muted" style={{ marginRight: "6px" }}>From</span>
-            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} required />
+            From
+            <input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} required />
           </label>
           <label>
-            <span className="muted" style={{ marginRight: "6px" }}>To</span>
-            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} required />
+            To
+            <input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} required />
           </label>
-          <button type="submit" className="button">
+          <button type="submit" className="button small">
             Apply
           </button>
         </form>

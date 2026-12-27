@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth";
+import { shortDate } from "@/lib/format";
 import { restoreHistoryDay, undoRestore } from "@/lib/history";
 
 export type HistoryActionState = { status: "idle" | "ok" | "error"; message: string };
@@ -19,7 +20,7 @@ export async function restoreSnapshotAction(
   revalidatePath("/", "layout");
   return {
     status: "ok",
-    message: `Restored the copy from ${res.day}. The next sync from Tally will replace it.`,
+    message: `The dashboard now shows the copy from ${shortDate(res.day)}, until the next sync from Tally.`,
   };
 }
 
@@ -32,5 +33,5 @@ export async function undoRestoreAction(
   const res = await undoRestore();
   if (!res.ok) return { status: "error", message: res.error };
   revalidatePath("/", "layout");
-  return { status: "ok", message: "Undo complete. Restored the books from before." };
+  return { status: "ok", message: "The dashboard is back to the books it showed before." };
 }

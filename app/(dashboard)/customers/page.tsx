@@ -1,3 +1,4 @@
+import { DownloadCsv } from "@/components/DownloadCsv";
 import { PartyTable } from "@/components/PartyTable";
 import { PrintButton } from "@/components/PrintButton";
 import { buildReport } from "@/lib/analytics";
@@ -20,8 +21,8 @@ export default async function Customers() {
             this year against {rupees(t.invoicedFY)} invoiced.
           </p>
         </div>
-        <div className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
-          <a href="/api/export?what=customers">Download CSV</a>
+        <div className="actions">
+          <DownloadCsv href="/api/export?what=customers" />
           <PrintButton />
         </div>
       </div>
