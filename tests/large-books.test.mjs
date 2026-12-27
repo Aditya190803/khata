@@ -133,8 +133,8 @@ test("full-year 20,000-voucher books: gzip size fits under Vercel 4.5 MB limit, 
   const elapsedMs = performance.now() - t0;
 
   assert.equal(report.mismatched.length, 0);
-  assert.equal(report.clients.length, 40);
-  assert.equal(report.influencers.length, 80);
+  assert.equal(report.customers.length, 40);
+  assert.equal(report.suppliers.length, 80);
   assert.equal(report.months.length, 12);
   assert.ok(report.totals.invoicedFY > 0);
   assert.ok(elapsedMs < 3000, `buildReport took ${elapsedMs.toFixed(1)}ms on 20,000 vouchers`);

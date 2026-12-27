@@ -133,5 +133,5 @@ test("sample books include cost centres, unallocated amounts, and reconcile with
   assert.ok(cc.unallocated.revenue > 0);
   assert.ok(cc.unallocated.cost > 0);
   assert.ok(Math.abs(cc.totals.revenue - main.totals.invoicedFY) < 1);
-  assert.ok(Math.abs(cc.totals.cost - main.totals.influencerBilledFY) < 1);
+  assert.ok(Math.abs(cc.totals.cost - main.totals.supplierBilledFY) < 1);
 });

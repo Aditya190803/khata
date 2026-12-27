@@ -1,5 +1,6 @@
 import type { DueSlot } from "@/lib/analytics";
 import { compact, rupees } from "@/lib/format";
+import { defaultGeneralWords, type Words } from "@/lib/words";
 
 const bills = (n: number) => `${n} ${n === 1 ? "bill" : "bills"}`;
 
@@ -7,10 +8,10 @@ const bills = (n: number) => `${n} ${n === 1 ? "bill" : "bills"}`;
  * Open bills by when they fall due. Money coming in and money going out are two separate
  * rows of bars over the same dates and on the same scale. Every bar carries its amount, so there is no axis.
  */
-export function DueTimeline({ slots }: { slots: DueSlot[] }) {
+export function DueTimeline({ slots, words = defaultGeneralWords }: { slots: DueSlot[]; words?: Words }) {
   const rows = [
-    { name: "To receive", who: "from clients", bar: "in", cells: slots.map((s) => ({ amount: s.receive, count: s.receiveCount })) },
-    { name: "To pay", who: "influencers", bar: "out", cells: slots.map((s) => ({ amount: s.pay, count: s.payCount })) },
+    { name: "To receive", who: `from ${words.customers}`, bar: "in", cells: slots.map((s) => ({ amount: s.receive, count: s.receiveCount })) },
+    { name: "To pay", who: words.suppliers, bar: "out", cells: slots.map((s) => ({ amount: s.pay, count: s.payCount })) },
   ];
   const max = Math.max(...rows.flatMap((r) => r.cells.map((c) => c.amount)), 1);
   const lateCount = slots.filter((s) => s.late).length;

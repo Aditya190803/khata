@@ -30,9 +30,10 @@ export default async function Overview({
   const t = r.totals;
   const pt = r.periodTotals;
   const cmp = r.comparison;
-  const owing = r.clients.filter((c) => c.outstanding > 0.5).slice(0, 6);
+  const w = r.words;
+  const owing = r.customers.filter((c) => c.outstanding > 0.5).slice(0, 6);
   const payNext = r.openPayables.slice(0, 6);
-  const lateClients = r.clients.filter((c) => c.overdue > 0).length;
+  const lateCustomers = r.customers.filter((c) => c.overdue > 0).length;
   const week = r.timeline.find((s) => s.key === "week")!;
 
   return (
@@ -65,27 +66,27 @@ export default async function Overview({
 
       <dl className="figures">
         <div>
-          <dt>To receive from clients (as of now)</dt>
+          <dt>To receive from {w.customers} (as of now)</dt>
           <dd>{rupees(t.toReceive)}</dd>
           <dd className="note">
             {t.overdueReceive > 0 ? (
               <>
-                <span className="late">{rupees(t.overdueReceive)} late</span> from {lateClients}{" "}
-                {lateClients === 1 ? "client" : "clients"}
+                <span className="late">{rupees(t.overdueReceive)} late</span> from {lateCustomers}{" "}
+                {lateCustomers === 1 ? w.customer : w.customers}
               </>
             ) : (
               "Nothing late"
             )}
           </dd>
-          {t.advancesFromClients > 0.5 && <dd className="note">{rupees(t.advancesFromClients)} held in advance</dd>}
+          {t.advancesFromCustomers > 0.5 && <dd className="note">{rupees(t.advancesFromCustomers)} held in advance</dd>}
         </div>
         <div>
-          <dt>To pay influencers (as of now)</dt>
+          <dt>To pay {w.suppliers} (as of now)</dt>
           <dd>{rupees(t.toPay)}</dd>
           <dd className="note">
             {t.overduePay > 0 ? <span className="late">{rupees(t.overduePay)} late</span> : "Nothing late"}
           </dd>
-          {t.advancesToInfluencers > 0.5 && <dd className="note">{rupees(t.advancesToInfluencers)} paid in advance</dd>}
+          {t.advancesToSuppliers > 0.5 && <dd className="note">{rupees(t.advancesToSuppliers)} paid in advance</dd>}
         </div>
         <div>
           <dt>Received ({r.period.label})</dt>
@@ -99,7 +100,7 @@ export default async function Overview({
           <dt>{t.hasBank ? "In the bank (as of now)" : `Paid (${r.period.label})`}</dt>
           <dd>{rupees(t.hasBank ? t.bank : pt.paid)}</dd>
           <dd className="note">
-            {compact(pt.invoiced)} invoiced, {compact(pt.paid)} paid in period
+            {compact(pt.invoiced)} invoiced, {compact(pt.paid)} paid to {w.suppliers} in period
           </dd>
           {cmp && <dd className="note">Paid {yoyNote(cmp.paid, cmp.paidChangePct)}</dd>}
         </div>
@@ -114,22 +115,22 @@ export default async function Overview({
           </span>
         </div>
         <p className="sub">
-          Open bills as of {shortDate(r.asOf)}. Over the next 7 days, {rupees(week.receive)} is due from clients and{" "}
-          {rupees(week.pay)} to influencers.
+          Open bills as of {shortDate(r.asOf)}. Over the next 7 days, {rupees(week.receive)} is due from {w.customers} and{" "}
+          {rupees(week.pay)} to {w.suppliers}.
         </p>
-        <DueTimeline slots={r.timeline} />
+        <DueTimeline slots={r.timeline} words={w} />
       </section>
 
       <div className="split even">
         <section className="block">
           <div className="block-head">
-            <h2>Clients who owe the most (as of now)</h2>
-            <Link href="/clients">All clients</Link>
+            <h2>{w.Customers} who owe the most (as of now)</h2>
+            <Link href="/customers">All {w.customers}</Link>
           </div>
           <table className="data">
             <thead>
               <tr>
-                <th>Client</th>
+                <th>{w.Customer}</th>
                 <th>Oldest bill</th>
                 <th className="r">Owed</th>
               </tr>
@@ -153,7 +154,7 @@ export default async function Overview({
               {owing.length === 0 && (
                 <tr>
                   <td colSpan={3} className="empty">
-                    No client owes you anything.
+                    No {w.customer} owes you anything.
                   </td>
                 </tr>
               )}
@@ -163,13 +164,13 @@ export default async function Overview({
 
         <section className="block">
           <div className="block-head">
-            <h2>Influencers to pay next (as of now)</h2>
-            <Link href="/influencers">All influencers</Link>
+            <h2>{w.Suppliers} to pay next (as of now)</h2>
+            <Link href="/suppliers">All {w.suppliers}</Link>
           </div>
           <table className="data">
             <thead>
               <tr>
-                <th>Influencer</th>
+                <th>{w.Supplier}</th>
                 <th>Bill due</th>
                 <th className="r">Amount</th>
               </tr>
@@ -189,7 +190,7 @@ export default async function Overview({
               {payNext.length === 0 && (
                 <tr>
                   <td colSpan={3} className="empty">
-                    No open influencer bills.
+                    No open {w.supplier} bills.
                   </td>
                 </tr>
               )}
@@ -201,10 +202,10 @@ export default async function Overview({
       <div className="split wide">
         <section className="block">
           <h2>Money in and out by month ({r.period.label})</h2>
-          <CashFlowChart months={r.periodMonths} year={r.period.label} />
+          <CashFlowChart months={r.periodMonths} year={r.period.label} words={w} />
           <p className="sub after">
-            After paying influencers, {rupees(pt.received - pt.paid)} is left from this period&apos;s receipts.
-            Influencer bills come to {percent(pt.billedOut, pt.invoiced)}% of what you invoiced.
+            After paying {w.suppliers}, {rupees(pt.received - pt.paid)} is left from this period&apos;s receipts.{" "}
+            {w.Supplier} bills come to {percent(pt.billedOut, pt.invoiced)}% of what you invoiced.
             {cmp && (
               <>
                 {" "}

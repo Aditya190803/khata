@@ -6,7 +6,7 @@ import { CopyText } from "@/components/CopyText";
 export const metadata: Metadata = { title: "Connect Tally, Khata" };
 export const dynamic = "force-dynamic";
 
-const REPO = "https://github.com/Aditya190803/khata-tally-dashboard";
+const REPO = "https://github.com/Aditya190803/khata";
 /** The app version that matches this server's sync format. Change it with each app release. */
 const VERSION = "v0.2.0-beta.2";
 

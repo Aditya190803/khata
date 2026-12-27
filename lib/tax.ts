@@ -108,8 +108,8 @@ export function buildTaxReport(books: Books, groups = taxGroups()): TaxReport {
   // Known party names that have their own /party/[name] page.
   const mainReport = buildReport(books);
   const partyNames = new Set([
-    ...mainReport.clients.map((c) => c.name),
-    ...mainReport.influencers.map((p) => p.name),
+    ...mainReport.customers.map((c) => c.name),
+    ...mainReport.suppliers.map((p) => p.name),
   ]);
 
   const dutyLedgers = books.ledgers.filter((l) => isDutyLedger(l, groups));

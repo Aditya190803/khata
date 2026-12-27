@@ -1,0 +1,227 @@
+{
+  "format": 2,
+  "company": "Deccan Hardware Traders Pvt Ltd",
+  "synced_at": "2026-12-15T16:30:00+05:30",
+  "period": { "from": "2026-04-01", "to": "2026-12-15" },
+  "ledgers": [
+    {
+      "name": "Navrang Builders",
+      "groups": ["Sundry Debtors", "Current Assets"],
+      "opening_balance": 0,
+      "closing_balance": -75000
+    },
+    {
+      "name": "Kaveri Retail",
+      "groups": ["Retail Debtors", "Sundry Debtors", "Current Assets"],
+      "opening_balance": 0,
+      "closing_balance": 15000
+    },
+    {
+      "name": "Bharat Steel Mills",
+      "groups": ["Raw Material Suppliers", "Sundry Creditors", "Current Liabilities"],
+      "opening_balance": 0,
+      "closing_balance": 55000
+    },
+    {
+      "name": "Shakti Logistics",
+      "groups": ["Sundry Creditors", "Current Liabilities"],
+      "opening_balance": 0,
+      "closing_balance": -12000
+    },
+    {
+      "name": "Apex Trading Co",
+      "groups": ["Trading Partners", "Sundry Debtors", "Current Assets"],
+      "opening_balance": 0,
+      "closing_balance": -30000
+    },
+    {
+      "name": "HDFC Current A/c",
+      "groups": ["Bank Accounts", "Current Assets"],
+      "opening_balance": -400000,
+      "closing_balance": -438000
+    },
+    {
+      "name": "Hardware Sales",
+      "groups": ["Sales Accounts"],
+      "opening_balance": 0,
+      "closing_balance": 150000
+    },
+    {
+      "name": "Steel Purchases",
+      "groups": ["Purchase Accounts"],
+      "opening_balance": 0,
+      "closing_balance": -125000
+    },
+    {
+      "name": "TDS 194C",
+      "groups": ["Duties & Taxes", "Current Liabilities"],
+      "opening_balance": 0,
+      "closing_balance": 5000
+    }
+  ],
+  "vouchers": [
+    {
+      "guid": "gb-1",
+      "date": "2026-10-01",
+      "type": "Sales",
+      "base_type": "Sales",
+      "number": "INV/101",
+      "entries": [
+        { "ledger": "Navrang Builders", "amount": -100000 },
+        {
+          "ledger": "Hardware Sales",
+          "amount": 100000,
+          "cost_centres": [{ "name": "Pune Warehouse", "amount": 100000 }]
+        }
+      ]
+    },
+    {
+      "guid": "gb-2",
+      "date": "2026-10-05",
+      "type": "Credit Note",
+      "base_type": "Credit Note",
+      "number": "CN/1",
+      "narration": "Damaged goods returned",
+      "entries": [
+        { "ledger": "Navrang Builders", "amount": 10000 },
+        { "ledger": "Hardware Sales", "amount": -10000 }
+      ]
+    },
+    {
+      "guid": "gb-3",
+      "date": "2026-10-20",
+      "type": "Receipt",
+      "base_type": "Receipt",
+      "number": "RCT/1",
+      "entries": [
+        { "ledger": "Navrang Builders", "amount": 15000 },
+        { "ledger": "HDFC Current A/c", "amount": -15000 }
+      ]
+    },
+    {
+      "guid": "gb-4",
+      "date": "2026-11-01",
+      "type": "Receipt",
+      "base_type": "Receipt",
+      "number": "RCT/2",
+      "narration": "Advance from Kaveri",
+      "entries": [
+        { "ledger": "Kaveri Retail", "amount": 15000 },
+        { "ledger": "HDFC Current A/c", "amount": -15000 }
+      ]
+    },
+    {
+      "guid": "gb-5",
+      "date": "2026-10-10",
+      "type": "Purchase",
+      "base_type": "Purchase",
+      "number": "PUR/201",
+      "entries": [
+        { "ledger": "Bharat Steel Mills", "amount": 80000 },
+        {
+          "ledger": "Steel Purchases",
+          "amount": -80000,
+          "cost_centres": [{ "name": "Pune Warehouse", "amount": -80000 }]
+        }
+      ]
+    },
+    {
+      "guid": "gb-6",
+      "date": "2026-10-12",
+      "type": "Debit Note",
+      "base_type": "Debit Note",
+      "number": "DN/1",
+      "narration": "Short weight return",
+      "entries": [
+        { "ledger": "Bharat Steel Mills", "amount": -10000 },
+        { "ledger": "Steel Purchases", "amount": 10000 }
+      ]
+    },
+    {
+      "guid": "gb-7",
+      "date": "2026-10-12",
+      "type": "Journal",
+      "base_type": "Journal",
+      "number": "JRN/1",
+      "narration": "TDS deducted on freight/supply",
+      "entries": [
+        { "ledger": "Bharat Steel Mills", "amount": -5000 },
+        { "ledger": "TDS 194C", "amount": 5000 }
+      ]
+    },
+    {
+      "guid": "gb-8",
+      "date": "2026-10-25",
+      "type": "Payment",
+      "base_type": "Payment",
+      "number": "PMT/1",
+      "entries": [
+        { "ledger": "Bharat Steel Mills", "amount": -10000 },
+        { "ledger": "HDFC Current A/c", "amount": 10000 }
+      ]
+    },
+    {
+      "guid": "gb-9",
+      "date": "2026-11-10",
+      "type": "Payment",
+      "base_type": "Payment",
+      "number": "PMT/2",
+      "narration": "Advance to supplier",
+      "entries": [
+        { "ledger": "Shakti Logistics", "amount": -12000 },
+        { "ledger": "HDFC Current A/c", "amount": 12000 }
+      ]
+    },
+    {
+      "guid": "gb-10",
+      "date": "2026-11-15",
+      "type": "Sales",
+      "base_type": "Sales",
+      "number": "INV/102",
+      "entries": [
+        { "ledger": "Apex Trading Co", "amount": -60000 },
+        { "ledger": "Hardware Sales", "amount": 60000 }
+      ]
+    },
+    {
+      "guid": "gb-11",
+      "date": "2026-11-18",
+      "type": "Purchase",
+      "base_type": "Purchase",
+      "number": "PUR/202",
+      "entries": [
+        { "ledger": "Apex Trading Co", "amount": 30000 },
+        { "ledger": "Steel Purchases", "amount": -30000 }
+      ]
+    },
+    {
+      "guid": "gb-12",
+      "date": "2026-11-20",
+      "type": "Receipt",
+      "base_type": "Receipt",
+      "number": "RCT/3",
+      "entries": [
+        { "ledger": "HDFC Current A/c", "amount": -30000 },
+        { "ledger": "Steel Purchases", "amount": 30000 }
+      ]
+    }
+  ],
+  "bills": [
+    {
+      "kind": "receivable",
+      "party": "Navrang Builders",
+      "ref": "INV/101",
+      "date": "2026-10-01",
+      "due_date": "2026-10-31",
+      "pending": 75000
+    },
+    {
+      "kind": "payable",
+      "party": "Bharat Steel Mills",
+      "ref": "PUR/201",
+      "date": "2026-10-10",
+      "due_date": "2026-11-09",
+      "pending": 55000
+    }
+  ]
+}

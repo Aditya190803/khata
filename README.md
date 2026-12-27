@@ -1,25 +1,25 @@
 # Khata
 
-A payments dashboard for an ad agency whose books live in TallyPrime. It shows, at a glance:
+A payments dashboard for any business whose books live in TallyPrime. It shows, at a glance:
 
-- **Still to receive from clients**: what each brand owes, how much of it is late, and by how long.
-- **Received this year**: payments in, month by month, against what was invoiced.
-- **Still to pay influencers**: open influencer bills, which are overdue, and what falls due this week.
+- **Still to receive from customers**: what each customer owes, how much of it is late, and by how long.
+- **Received this year**: payments in, month by month, against what was invoiced (with optional year-on-year comparison).
+- **Still to pay suppliers**: open supplier bills, which are overdue, and what falls due this week.
 - **In the bank**: the closing balance of the bank and cash ledgers.
 
-Every client and influencer has its own page with open bills and a running statement.
+Every customer and supplier has its own page with open bills, payment reminders for overdue invoices, and a running statement. GST & TDS ledgers and Tally cost-centre profit are included too.
 
 ![Overview](docs/overview-light.png)
 
 ## Screenshots
 
-Taken from the running app on the made-up sample data.
+Taken from the running app on the made-up sample data (an influencer agency example; Khata automatically uses "Clients / Influencers / Campaigns" when the books have an `Influencers` group and no group override is set).
 
-| Clients | Influencers |
+| Customers / Clients | Suppliers / Influencers |
 |---|---|
 | ![Clients page](docs/clients-light.png) | ![Influencers page](docs/influencers-light.png) |
 
-| One client's statement | Dark mode | Phone |
+| One party's statement | Dark mode | Phone |
 |---|---|---|
 | ![Client statement](docs/party-light.png) | ![Dark mode](docs/overview-dark.png) | ![Phone](docs/mobile.png) |
 
@@ -31,26 +31,26 @@ Taken from the running app on the made-up sample data.
 TallyPrime (port 9000)  ->  agent/tally_sync.py  ->  POST /api/tally/sync  ->  data/books.json  ->  dashboard
 ```
 
-The sync agent runs on the machine that has the agency's TallyPrime company open. It asks Tally for
-groups, ledgers, vouchers with all their ledger lines, and the Bills Receivable / Bills Payable reports over Tally's XML interface and
-pushes them as JSON to the dashboard with a bearer token. Until the first sync, the dashboard shows
+The sync agent runs on the machine that has your TallyPrime company open. It asks Tally for
+groups, ledgers, vouchers with all their ledger lines (and optional cost centres), and the Bills Receivable / Bills Payable reports over Tally's XML interface and
+pushes them as gzipped JSON to the dashboard with a bearer token. Until the first sync, the dashboard shows
 the sample data with a banner saying so.
 
 Every push is a complete snapshot from 1 April (or `SYNC_FROM`), so edits, deletions and back-dated
 entries always come through, and a server that loses its data refills on the next push. One copy per
-day is kept for the last 30 days on the **History** page (`/history`), where you can restore a past
+day is kept for the last 30 days on the **History** page (`/history`), where the owner can restore a past
 copy (and undo a restore); the next sync from Tally replaces a restored copy. Between
 pushes the agent only asks Tally whether anything changed, with a full read at least every hour.
 
 The agent refuses to send anything if Tally's answer is empty or the company isn't open. The
 dashboard warns when entries don't add up to Tally's closing balances, and when nothing has arrived
-for a day.
+for `STALE_AFTER_HOURS` (default 24 hours).
 
 ### What the books need in Tally
 
-- **Bill-wise details on** for client and influencer ledgers, so every receipt and payment is matched to an invoice.
-- **One ledger per influencer**, under a group called `Influencers` (itself under Sundry Creditors).
-- Clients under `Sundry Debtors`. Bank and cash under `Bank Accounts` / `Cash-in-Hand`. Subgroups of these count too.
+- **Bill-wise details on** for customer and supplier ledgers, so every receipt and payment is matched to an invoice.
+- Customers under `Sundry Debtors`. Suppliers under `Sundry Creditors`. Bank and cash under `Bank Accounts` / `Cash-in-Hand`. Subgroups of these count too.
+- **Existing agency books**: if no payable group override is set and the books contain a ledger group named `Influencers`, Khata counts only that group for payables and uses the words `client / clients`, `influencer / influencers`, and `campaign / campaigns` automatically.
 
 Where Tally has no bill-wise data for a party with a balance, the dashboard falls back to matching
 payments to the oldest invoices first, and says so in a footnote.
@@ -76,7 +76,7 @@ docker build -t khata .
 docker run -d --name khata --restart unless-stopped --env-file khata.env -v khata-data:/data -p 3000:3000 khata
 ```
 
-The books are one file in the `khata-data` volume, so the host must keep its disk.
+The books are stored in the `khata-data` volume, so the host must keep its disk.
 
 On Vercel, connect a **private** Blob store to the project and set `SYNC_TOKEN` and
 `DASHBOARD_PASSWORD`. The books are then kept in the store. The agent gzips each sync so a full
@@ -86,7 +86,7 @@ and never the real books.
 
 ### Syncing from the Tally PC
 
-Download `KhataSync.exe` from the [releases page](https://github.com/Aditya190803/khata-tally-dashboard/releases) on
+Download `KhataSync.exe` from the [releases page](https://github.com/Aditya190803/khata/releases) on
 the Windows PC where TallyPrime runs. It needs no Python install.
 
 1. Open your company in TallyPrime with its HTTP server on (port 9000).
@@ -128,15 +128,17 @@ These are environment variables on the machine that runs the dashboard.
 | Variable | What it does | Default |
 |---|---|---|
 | `SYNC_TOKEN` | Bearer token the sync agent must send. Stays valid until the owner creates a replacement token on `/sync-token` (stored only as a hash). | unset |
-| `DASHBOARD_PASSWORD` | Password for the sign-in page (the sync endpoint is exempt). `/` is a public page that never shows your books. Changing the password signs everyone out. In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
-| `DASHBOARD_USER` | Username for that password. | `agency` |
+| `DASHBOARD_PASSWORD` | Password for the owner sign-in (the sync and health endpoints are exempt). `/` is a public page that never shows your books. Changing the password signs everyone out. In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
+| `DASHBOARD_USER` | Username for the owner password. | `agency` |
 | `ACCOUNTANT_PASSWORD` | Optional second password for a read-only accountant login (can view and export, cannot restore history or change the sync token). | unset |
 | `ACCOUNTANT_USER` | Username for the accountant login. | `accountant` |
-| `DATA_DIR` | Where synced books are stored. | `data` |
-| `CLIENT_GROUPS` | Comma-separated Tally groups that hold clients. | `Sundry Debtors` |
-| `INFLUENCER_GROUPS` | Groups that hold influencers. | `Influencers` |
+| `DATA_DIR` | Where synced books and state are stored. | `data` |
+| `CUSTOMER_GROUPS` (or `CLIENT_GROUPS`) | Comma-separated Tally groups that hold customers. | `Sundry Debtors` |
+| `SUPPLIER_GROUPS` (or `INFLUENCER_GROUPS`) | Comma-separated Tally groups that hold suppliers. When unset and the books contain an `Influencers` group, only `Influencers` is counted. | `Sundry Creditors` |
 | `BANK_GROUPS` | Groups counted as money in the bank. Add `Bank OD A/c` if you run on an overdraft. | `Bank Accounts,Cash-in-Hand` |
-| `CLIENT_CREDIT_DAYS`, `INFLUENCER_CREDIT_DAYS` | Due date for a bill that has none (fallback matching only). | `30`, `15` |
+| `TAX_GROUPS` | Groups counted on the GST & TDS summary page. | `Duties & Taxes` |
+| `CUSTOMER_CREDIT_DAYS` (or `CLIENT_CREDIT_DAYS`), `SUPPLIER_CREDIT_DAYS` (or `INFLUENCER_CREDIT_DAYS`) | Due date for a bill that has none (fallback matching only). | `30`, `15` |
+| `CUSTOMER_LABEL`, `CUSTOMERS_LABEL`, `SUPPLIER_LABEL`, `SUPPLIERS_LABEL`, `COST_CENTRE_LABEL`, `COST_CENTRES_LABEL` | Override the singular/plural labels shown across the dashboard and exports. | `customer/customers`, `supplier/suppliers`, `cost centre/cost centres` (or agency words when auto-detected) |
 | `STALE_AFTER_HOURS` | Hours after the last sync before the dashboard warns and `/api/health` reports `stale`. | `24` |
 
 `GET /api/health` is public and returns only `{"status":"ok"}` (HTTP 200) or `{"status":"stale"}` / `{"status":"never synced"}` (HTTP 503), with no names or figures, so any uptime monitor can alert when syncing stops.
@@ -146,7 +148,7 @@ These are environment variables on the machine that runs the dashboard.
 ## Download page
 
 `/download` on the dashboard links to the tray app's release, with setup steps and the address to
-paste into the app. After releasing a new app version, update `VERSION` in `app/download/page.tsx`.
+paste into the app. After releasing a new app version, update `VERSION` in `app/(dashboard)/download/page.tsx` and `APP_VERSION` in `agent/app_update.py`.
 
 ## Status
 

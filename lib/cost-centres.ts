@@ -1,5 +1,6 @@
 import { buildReport, fyLabel, fyStartFor } from "./analytics.ts";
 import type { Books, CostAllocation, Voucher, VoucherEntry } from "./types.ts";
+import type { Words } from "./words.ts";
 
 // Profit per cost centre (campaign) based on optional Tally cost centre allocations.
 // Amounts on billing/cost vouchers without a cost centre are shown openly as unallocated.
@@ -18,6 +19,7 @@ export type CostCentreReport = {
   asOf: string;
   fyStart: string;
   fyLabel: string;
+  words: Words;
   hasData: boolean;
   rows: CostCentreRow[];
   unallocated: {
@@ -71,14 +73,17 @@ function pickAllocations(voucher: Voucher, partyNames: Set<string>): CostAllocat
   return collectAllocations(partyLines);
 }
 
-export function buildCostCentreReport(books: Books): CostCentreReport {
+export function buildCostCentreReport(
+  books: Books,
+  env: Record<string, string | undefined> = process.env,
+): CostCentreReport {
   const asOf = books.synced_at.slice(0, 10);
   const fyStart = fyStartFor(asOf);
   const hasData = hasCostCentres(books);
 
-  const main = buildReport(books);
-  const clientNames = new Set(main.clients.map((c) => c.name));
-  const payableNames = new Set(main.influencers.map((p) => p.name));
+  const main = buildReport(books, undefined, env);
+  const customerNames = new Set(main.customers.map((c) => c.name));
+  const supplierNames = new Set(main.suppliers.map((p) => p.name));
 
   const map = new Map<string, { revenue: number; cost: number; vouchers: Set<string> }>();
   const ensure = (name: string) => {
@@ -98,13 +103,19 @@ export function buildCostCentreReport(books: Books): CostCentreReport {
     const base = v.base_type.toLowerCase();
     const vid = v.guid || `${v.date}-${v.number}`;
 
-    // Receivable billing: Sales (or Debit/Credit Note adjustments if any; Sales matches billedFY).
-    if (base === "sales") {
+    // Receivable billing: Sales, Credit Note returns, or Debit Note additions.
+    if (base === "sales" || base === "credit note" || base === "debit note") {
       const billed = v.entries
-        .filter((e) => clientNames.has(e.ledger))
+        .filter((e) => {
+          if (!customerNames.has(e.ledger)) return false;
+          const m = -e.amount;
+          if (base === "sales") return true;
+          if (base === "credit note") return m < 0;
+          return m > 0;
+        })
         .reduce((s, e) => s + -e.amount, 0);
       if (Math.abs(billed) > 0.5) {
-        const allocs = pickAllocations(v, clientNames);
+        const allocs = pickAllocations(v, customerNames);
         if (allocs.length === 0) {
           unallocatedRevenue += billed;
         } else {
@@ -122,13 +133,18 @@ export function buildCostCentreReport(books: Books): CostCentreReport {
       }
     }
 
-    // Payable cost: Purchase, or Journal raising a payable party balance (matches billedFY for suppliers).
-    if (base === "purchase" || base === "journal") {
+    // Payable cost: Purchase, Debit Note returns, Credit Note additions, or Journal bills.
+    if (base === "purchase" || base === "journal" || base === "debit note" || base === "credit note") {
       const cost = v.entries
-        .filter((e) => payableNames.has(e.ledger) && (base === "purchase" || e.amount > 0))
+        .filter((e) => {
+          if (!supplierNames.has(e.ledger)) return false;
+          if (base === "purchase") return true;
+          if (base === "debit note") return e.amount < 0;
+          return e.amount > 0;
+        })
         .reduce((s, e) => s + e.amount, 0);
       if (Math.abs(cost) > 0.5) {
-        const allocs = pickAllocations(v, payableNames);
+        const allocs = pickAllocations(v, supplierNames);
         if (allocs.length === 0) {
           unallocatedCost += cost;
         } else {
@@ -170,6 +186,7 @@ export function buildCostCentreReport(books: Books): CostCentreReport {
     asOf,
     fyStart,
     fyLabel: fyLabel(fyStart),
+    words: main.words,
     hasData,
     rows,
     unallocated: {
