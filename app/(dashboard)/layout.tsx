@@ -5,6 +5,7 @@ import { RotateCw } from "runeicons-react/icons/RotateCw";
 import { signOut } from "@/app/login/actions";
 import { Brand } from "@/components/Brand";
 import { Nav } from "@/components/Nav";
+import { currentRole } from "@/lib/auth";
 import { ago, shortDate } from "@/lib/format";
 import { evaluateHealth, staleThresholdLabel } from "@/lib/health";
 import { hasLogin } from "@/lib/session";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Khata dashboard", robots: { index: f
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const books = await loadBooks();
+  const [books, role] = await Promise.all([loadBooks(), currentRole()]);
   const health = evaluateHealth(books);
   const stale = health.stale;
   return (
@@ -29,6 +30,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
             {books.isSample ? "Sample data" : stale ? "Books out of date" : "Synced from Tally"}
             <br />
             {books.isSample ? `As of ${shortDate(books.synced_at)}` : ago(books.synced_at)}
+            {hasLogin() && role === "accountant" && (
+              <>
+                <br />
+                Accountant (view only)
+              </>
+            )}
           </span>
         </p>
         {hasLogin() && (
