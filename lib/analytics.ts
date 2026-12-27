@@ -481,5 +481,11 @@ export function partyDetail(books: Books, name: string) {
     };
   });
 
-  return { report, row, bills, lines: lines.reverse(), opening };
+  const ledger = books.ledgers.find((l) => l.name === name);
+  const contact = {
+    phone: ledger?.phone,
+    email: ledger?.email,
+  };
+
+  return { report, row, bills, lines: lines.reverse(), opening, contact };
 }

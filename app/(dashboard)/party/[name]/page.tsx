@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "runeicons-react/icons/ArrowLeft";
+import { PaymentReminder } from "@/components/PaymentReminder";
 import { PrintButton } from "@/components/PrintButton";
 import { DueStatus } from "@/components/Status";
 import { partyDetail } from "@/lib/analytics";
 import { days, rupees, shortDate, slug } from "@/lib/format";
+import { buildReminder } from "@/lib/reminders";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -13,8 +15,18 @@ export default async function Party({ params }: { params: Promise<{ name: string
   const { name } = await params;
   const detail = partyDetail(await loadBooks(), decodeURIComponent(name));
   if (!detail) notFound();
-  const { row, bills, lines, opening, report } = detail;
+  const { row, bills, lines, opening, report, contact } = detail;
   const isClient = row.kind === "client";
+  const lateBills = isClient ? bills.filter((b) => b.overdueDays > 0) : [];
+  const reminder =
+    lateBills.length > 0
+      ? buildReminder({
+          company: report.company,
+          party: row.name,
+          bills: lateBills,
+          totalOverdue: row.overdue,
+        })
+      : null;
   const w = isClient
     ? { back: "/clients", backLabel: "Clients", open: "Still to receive", billed: "Invoiced", settled: "Received", up: "Invoice", down: "Received" }
     : { back: "/influencers", backLabel: "Influencers", open: "Still to pay", billed: "Billed to you", settled: "Paid", up: "Bill", down: "Paid" };
@@ -110,6 +122,15 @@ export default async function Party({ params }: { params: Promise<{ name: string
           </table>
         </div>
       </section>
+
+      {reminder && (
+        <PaymentReminder
+          initialSubject={reminder.subject}
+          initialBody={reminder.body}
+          phone={contact.phone}
+          email={contact.email}
+        />
+      )}
 
       <section className="block">
         <h2>Statement</h2>
