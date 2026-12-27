@@ -213,16 +213,32 @@ def fetch_change_marker() -> tuple:
 
 def fetch_ledgers(start: date, end: date) -> list:
     parents = fetch_parents("SyncGroups", "Group")
-    rows = fetch_collection("SyncLedgers", "Ledger", "Name, Parent, OpeningBalance, ClosingBalance", period_vars(start, end))
-    return [
-        {
+    base_fields = "Name, Parent, OpeningBalance, ClosingBalance"
+    try:
+        rows = fetch_collection(
+            "SyncLedgers",
+            "Ledger",
+            f"{base_fields}, Email, LedgerPhone, LedgerMobile",
+            period_vars(start, end),
+        )
+    except Exception:
+        rows = fetch_collection("SyncLedgers", "Ledger", base_fields, period_vars(start, end))
+    out = []
+    for led in rows:
+        item = {
             "name": row_name(led),
             "groups": ancestors(text_of(led, "PARENT"), parents),
             "opening_balance": amount(led.findtext("OPENINGBALANCE")),
             "closing_balance": amount(led.findtext("CLOSINGBALANCE")),
         }
-        for led in rows
-    ]
+        phone = text_of(led, "LEDGERMOBILE") or text_of(led, "LEDGERPHONE")
+        email = text_of(led, "EMAIL")
+        if phone:
+            item["phone"] = phone
+        if email:
+            item["email"] = email
+        out.append(item)
+    return out
 
 
 def fetch_vouchers(start: date, end: date) -> list:

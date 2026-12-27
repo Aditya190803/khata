@@ -232,6 +232,23 @@ class Agent(unittest.TestCase):
         self.assertEqual(books_fallback["vouchers"], current_v)
         self.assertNotIn("prior_vouchers", books_fallback)
 
+    def test_fetch_ledgers_reads_optional_contact_fields(self):
+        groups = collection('<GROUP NAME="Sundry Debtors"><PARENT>Primary</PARENT></GROUP>')
+        ledgers = collection(
+            '<LEDGER NAME="With Contact"><PARENT>Sundry Debtors</PARENT>'
+            '<OPENINGBALANCE>0</OPENINGBALANCE><CLOSINGBALANCE>-100</CLOSINGBALANCE>'
+            '<LEDGERPHONE>022-123456</LEDGERPHONE><LEDGERMOBILE>+91 98765 43210</LEDGERMOBILE>'
+            '<EMAIL>ap@example.com</EMAIL></LEDGER>'
+            '<LEDGER NAME="Plain"><PARENT>Sundry Debtors</PARENT>'
+            '<OPENINGBALANCE>0</OPENINGBALANCE><CLOSINGBALANCE>0</CLOSINGBALANCE></LEDGER>'
+        )
+        with answers(SyncGroups=groups, SyncLedgers=ledgers):
+            got = {l["name"]: l for l in agent.fetch_ledgers(START, END)}
+        self.assertEqual(got["With Contact"]["phone"], "+91 98765 43210")
+        self.assertEqual(got["With Contact"]["email"], "ap@example.com")
+        self.assertNotIn("phone", got["Plain"])
+        self.assertNotIn("email", got["Plain"])
+
 
 if __name__ == "__main__":
     unittest.main()

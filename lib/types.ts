@@ -7,6 +7,9 @@ export type Ledger = {
   /** Tally's sign: negative = debit (they owe us), positive = credit (we owe them). */
   opening_balance: number;
   closing_balance: number;
+  /** Optional contact details read from Tally ledger master when present. */
+  phone?: string;
+  email?: string;
 };
 
 export type Voucher = {

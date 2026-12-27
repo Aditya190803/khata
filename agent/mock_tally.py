@@ -68,10 +68,15 @@ def ledgers_xml(start: str, end: str) -> str:
     rows = []
     for led in BOOKS["ledgers"]:
         opening = led["opening_balance"] + before.get(led["name"], 0)
+        extra = ""
+        if led.get("phone"):
+            extra += f"<LEDGERMOBILE>{escape(led['phone'])}</LEDGERMOBILE>"
+        if led.get("email"):
+            extra += f"<EMAIL>{escape(led['email'])}</EMAIL>"
         rows.append(
             f'<LEDGER NAME="{attr(led["name"])}"><PARENT>{escape(led["groups"][0])}</PARENT>'
             f'<OPENINGBALANCE>{opening:.2f}</OPENINGBALANCE>'
-            f'<CLOSINGBALANCE>{opening + during.get(led["name"], 0):.2f}</CLOSINGBALANCE></LEDGER>'
+            f'<CLOSINGBALANCE>{opening + during.get(led["name"], 0):.2f}</CLOSINGBALANCE>{extra}</LEDGER>'
         )
     return collection(rows)
 
