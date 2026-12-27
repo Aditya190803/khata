@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "runeicons-react/icons/ArrowLeft";
+import { PrintButton } from "@/components/PrintButton";
 import { DueStatus } from "@/components/Status";
 import { partyDetail } from "@/lib/analytics";
-import { days, rupees, shortDate } from "@/lib/format";
+import { days, rupees, shortDate, slug } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +30,10 @@ export default async function Party({ params }: { params: Promise<{ name: string
           <p className="sub">
             {isClient ? "Client" : "Influencer"}, {report.fyLabel}
           </p>
+        </div>
+        <div className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
+          <a href={`/api/export?what=statement&party=${slug(row.name)}`}>Download statement CSV</a>
+          <PrintButton />
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CashFlowChart } from "@/components/CashFlowChart";
 import { DueTimeline } from "@/components/DueTimeline";
 import { PeriodPicker } from "@/components/PeriodPicker";
+import { PrintButton } from "@/components/PrintButton";
 import { DueStatus } from "@/components/Status";
 import { buildReport, fyStartFor } from "@/lib/analytics";
 import { compact, dayMonth, rupees, shortDate, slug } from "@/lib/format";
@@ -105,7 +106,13 @@ export default async function Overview({
       </dl>
 
       <section className="block">
-        <h2>When money is due (as of now)</h2>
+        <div className="block-head">
+          <h2>When money is due (as of now)</h2>
+          <span className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
+            <a href="/api/export?what=bills">Download open bills CSV</a>
+            <PrintButton />
+          </span>
+        </div>
         <p className="sub">
           Open bills as of {shortDate(r.asOf)}. Over the next 7 days, {rupees(week.receive)} is due from clients and{" "}
           {rupees(week.pay)} to influencers.

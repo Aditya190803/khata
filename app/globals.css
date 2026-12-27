@@ -1270,3 +1270,72 @@ button.button:disabled {
     width: 20px;
   }
 }
+
+/* ---------- print / save as PDF ---------- */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --ink: #111111;
+    --ink-2: #444444;
+    --ink-3: #555555;
+    --line: #d4d6da;
+    --line-strong: #9aa0a8;
+    --hover: transparent;
+    --red: #b01e16;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 12px;
+  }
+
+  .side,
+  .back,
+  .toolbar,
+  .no-print,
+  .sign-out,
+  .table-toggle summary {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    min-height: auto;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .optional {
+    display: table-cell !important;
+  }
+
+  table.data thead {
+    display: table-header-group;
+  }
+
+  table.data tr,
+  .figures,
+  .block {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}

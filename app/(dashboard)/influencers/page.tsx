@@ -1,4 +1,5 @@
 import { PartyTable } from "@/components/PartyTable";
+import { PrintButton } from "@/components/PrintButton";
 import { buildReport } from "@/lib/analytics";
 import { rupees } from "@/lib/format";
 import { loadBooks } from "@/lib/store";
@@ -16,6 +17,10 @@ export default async function Influencers() {
           <p className="sub">
             {rupees(t.toPay)} to pay, {rupees(t.overduePay)} of it late. {rupees(t.dueThisWeekPay)} falls due in the next 7 days. {rupees(t.paidInfluencersFY)} paid out this year.
           </p>
+        </div>
+        <div className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
+          <a href="/api/export?what=influencers">Download CSV</a>
+          <PrintButton />
         </div>
       </div>
       <PartyTable rows={r.influencers} kind="influencer" asOf={r.asOf} />
