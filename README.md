@@ -74,8 +74,10 @@ docker build -t khata .
 docker run -d --name khata --restart unless-stopped --env-file khata.env -v khata-data:/data -p 3000:3000 khata
 ```
 
-The books are one file in the `khata-data` volume, so the host must keep its disk. Hosts with a
-temporary disk, such as Vercel, won't work.
+The books are one file in the `khata-data` volume, so the host must keep its disk.
+
+On Vercel, connect a **private** Blob store to the project and set `SYNC_TOKEN` and
+`DASHBOARD_PASSWORD`. The books are then kept in the store. Vercel refuses a sync over 4.5 MB.
 
 ### Syncing from the Tally PC
 
