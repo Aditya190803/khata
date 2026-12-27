@@ -133,6 +133,9 @@ These are environment variables on the machine that runs the dashboard.
 | `INFLUENCER_GROUPS` | Groups that hold influencers. | `Influencers` |
 | `BANK_GROUPS` | Groups counted as money in the bank. Add `Bank OD A/c` if you run on an overdraft. | `Bank Accounts,Cash-in-Hand` |
 | `CLIENT_CREDIT_DAYS`, `INFLUENCER_CREDIT_DAYS` | Due date for a bill that has none (fallback matching only). | `30`, `15` |
+| `STALE_AFTER_HOURS` | Hours after the last sync before the dashboard warns and `/api/health` reports `stale`. | `24` |
+
+`GET /api/health` is public and returns only `{"status":"ok"}` (HTTP 200) or `{"status":"stale"}` / `{"status":"never synced"}` (HTTP 503), with no names or figures, so any uptime monitor can alert when syncing stops.
 
 `npm test` runs the tests. `npm run sample` regenerates the made-up sample data.
 

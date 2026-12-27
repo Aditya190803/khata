@@ -30,11 +30,17 @@ async function readBlob(): Promise<SyncPayload | null> {
   return found?.stream ? ((await new Response(found.stream).json()) as SyncPayload) : null;
 }
 
-/** Cached per request, since the layout and the page both need the books. */
-export const loadBooks = cache(async (): Promise<Books> => {
+/** Read only the synced live snapshot, or null if nothing has been synced yet. */
+export async function readLiveBooks(): Promise<SyncPayload | null> {
   const live = useBlob() ? await readBlob() : await readJson<SyncPayload>(livePath());
   // Files from before format 2 lack ledger lines; the next sync replaces them.
-  if (live?.format === 2) return { ...live, isSample: false };
+  return live?.format === 2 ? live : null;
+}
+
+/** Cached per request, since the layout and the page both need the books. */
+export const loadBooks = cache(async (): Promise<Books> => {
+  const live = await readLiveBooks();
+  if (live) return { ...live, isSample: false };
   const sample = await readJson<SyncPayload>(samplePath());
   if (!sample) throw new Error("No synced data and no data/sample.json. Run `npm run sample`.");
   return { ...sample, isSample: true };

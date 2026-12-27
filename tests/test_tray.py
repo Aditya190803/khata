@@ -127,11 +127,15 @@ class TrayLogicTests(unittest.TestCase):
                 calls.append((marker, sent_at, force))
                 return True, ("2026-04-01", "1", "1"), 10.0, "1 ledger"
 
+            now = [1000.0]
+
             runner = tray.SyncRunner(
                 path,
                 sync_fn=fake_sync,
                 load_fn=agent.read_config,
                 env={},
+                clock=lambda: now[0],
+                fail_alert_after=1800.0,
             )
 
             # Unapproved: must never push or invoke sync_step.
@@ -147,26 +151,70 @@ class TrayLogicTests(unittest.TestCase):
             self.assertIsNone(res["notify"])
             self.assertEqual(len(calls), 1)
 
-            # Transition from working -> failing notifies once; repeated failures do not.
+            # Transient failures before the threshold do not notify.
             def failing_sync(marker, sent_at, force=False):
                 raise RuntimeError("Tally is closed")
 
             runner.sync_fn = failing_sync
             err1 = runner.run_once()
             self.assertEqual(err1["action"], "error")
-            self.assertIsNotNone(err1["notify"])
+            self.assertIsNone(err1["notify"])
 
+            now[0] += 600.0
             err2 = runner.run_once()
             self.assertEqual(err2["action"], "error")
             self.assertIsNone(err2["notify"])
 
-            # Recovering then failing again notifies once more.
+            # Once failing past the threshold (30 min), notify once.
+            now[0] += 1200.0
+            err3 = runner.run_once()
+            self.assertEqual(err3["action"], "error")
+            self.assertIsNotNone(err3["notify"])
+            self.assertIn("30 min", err3["notify"])
+
+            # Further failures during the same outage do not notify again.
+            now[0] += 1800.0
+            err4 = runner.run_once()
+            self.assertEqual(err4["action"], "error")
+            self.assertIsNone(err4["notify"])
+
+            # Recovering resets the alert so a later prolonged outage notifies once again.
             runner.sync_fn = fake_sync
             ok_again = runner.run_once()
             self.assertEqual(ok_again["status"], "synced")
+
             runner.sync_fn = failing_sync
-            err3 = runner.run_once()
-            self.assertIsNotNone(err3["notify"])
+            now[0] += 10.0
+            self.assertIsNone(runner.run_once()["notify"])
+            now[0] += 1800.0
+            self.assertIsNotNone(runner.run_once()["notify"])
+            now[0] += 1800.0
+            self.assertIsNone(runner.run_once()["notify"])
+
+    def test_failing_from_startup_notifies_once_after_threshold(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "khata.ini")
+            tray.save_settings(path, "Alpha LLP", "https://dash.example.com", "tok-1")
+            tray.set_approved(path, True)
+
+            now = [100.0]
+
+            def failing_sync(marker, sent_at, force=False):
+                raise RuntimeError("Tally not open")
+
+            runner = tray.SyncRunner(
+                path,
+                sync_fn=failing_sync,
+                load_fn=agent.read_config,
+                env={},
+                clock=lambda: now[0],
+                fail_alert_after=1800.0,
+            )
+            self.assertIsNone(runner.run_once()["notify"])
+            now[0] += 1800.0
+            self.assertIsNotNone(runner.run_once()["notify"])
+            now[0] += 1800.0
+            self.assertIsNone(runner.run_once()["notify"])
 
     def test_sync_step_sends_only_when_changed_or_hourly_or_forced(self):
         marker_box = [("10", "20")]

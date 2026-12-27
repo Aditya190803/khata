@@ -14,6 +14,7 @@ import queue
 import sys
 import tempfile
 import threading
+import time
 import urllib.parse
 import webbrowser
 from datetime import datetime
@@ -32,6 +33,7 @@ MUTEX_NAME = r"Local\KhataTallySyncMutex"
 DEFAULT_SYNC_PATH = "/api/tally/sync"
 LOG_MAX_BYTES = 1_000_000
 TOOLTIP_MAX_LEN = 127
+DEFAULT_FAIL_ALERT_AFTER = 1800.0  # seconds of continuous failure before notifying once
 _ERROR_ALREADY_EXISTS = 183
 
 
@@ -231,6 +233,18 @@ class RotatingLog:
                 f.write(line)
 
 
+def fail_alert_after_seconds(cfg: dict, env: dict | None = None) -> float:
+    env_map = os.environ if env is None else env
+    raw = (env_map.get("SYNC_FAIL_ALERT_AFTER") or cfg.get("sync_fail_alert_after", "")).strip()
+    if not raw:
+        return DEFAULT_FAIL_ALERT_AFTER
+    try:
+        val = float(raw)
+        return val if val >= 0 else DEFAULT_FAIL_ALERT_AFTER
+    except ValueError:
+        return DEFAULT_FAIL_ALERT_AFTER
+
+
 class SyncRunner:
     """Stateful sync controller: enforces approval and failure notification rules."""
 
@@ -240,21 +254,43 @@ class SyncRunner:
         sync_fn=None,
         load_fn=None,
         env: dict | None = None,
+        clock=None,
+        fail_alert_after: float | None = None,
     ) -> None:
         self.config_path = config_path
         self.sync_fn = tally_sync.sync_step if sync_fn is None else sync_fn
         self.load_fn = tally_sync.load_settings if load_fn is None else load_fn
         self.env = env
+        self.clock = time.monotonic if clock is None else clock
+        self._fail_alert_override = fail_alert_after
         self.sent_marker = None
         self.sent_at = 0.0
         self.status = "waiting"
         self.last_sync_str: str | None = None
-        self.was_working = False
+        self.failing_since: float | None = None
+        self.failure_notified = False
 
-    def failed(self, exc: Exception) -> dict:
+    def _alert_threshold(self, cfg: dict | None = None) -> float:
+        if self._fail_alert_override is not None:
+            return self._fail_alert_override
+        return fail_alert_after_seconds(cfg or {}, env=self.env)
+
+    def failed(self, exc: Exception, cfg: dict | None = None) -> dict:
         err = sanitize_log_text(str(exc), tally_sync.SYNC_TOKEN)
-        should_notify = self.was_working
-        self.was_working = False
+        now = self.clock()
+        if self.failing_since is None:
+            self.failing_since = now
+        elapsed = now - self.failing_since
+        threshold = self._alert_threshold(cfg)
+        notify = None
+        if not self.failure_notified and elapsed >= threshold:
+            self.failure_notified = True
+            mins = max(1, round(elapsed / 60))
+            notify = (
+                f"Sync has been failing for {mins} min: {err}"
+                if threshold > 0
+                else f"Sync failed: {err}"
+            )
         self.status = "error"
         return {
             "action": "error",
@@ -262,7 +298,7 @@ class SyncRunner:
             "label": "Last sync failed",
             "last_sync": self.last_sync_str,
             "error": err,
-            "notify": f"Sync failed: {err}" if should_notify else None,
+            "notify": notify,
         }
 
     def run_once(self, force: bool = False) -> dict:
@@ -297,7 +333,8 @@ class SyncRunner:
             if pushed or self.last_sync_str is None:
                 self.last_sync_str = now_str
             self.status = "synced"
-            self.was_working = True
+            self.failing_since = None
+            self.failure_notified = False
             return {
                 "action": "pushed" if pushed else "unchanged",
                 "status": "synced",
@@ -307,7 +344,7 @@ class SyncRunner:
                 "notify": None,
             }
         except Exception as exc:  # noqa: BLE001
-            return self.failed(exc)
+            return self.failed(exc, cfg=cfg)
 
 
 def autostart_command(exe_path: str) -> str:
