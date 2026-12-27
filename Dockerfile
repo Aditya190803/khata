@@ -12,6 +12,7 @@ ENV NODE_ENV=production DATA_DIR=/data PORT=3000
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/.next ./.next
+COPY --from=build /app/public ./public
 COPY --from=build /app/data/sample.json ./data/sample.json
 RUN mkdir /data && chown node:node /data /app/.next
 USER node

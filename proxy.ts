@@ -1,30 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { COOKIE, hasLogin, isSession } from "@/lib/session";
 
-// Login for the dashboard: DASHBOARD_PASSWORD, and DASHBOARD_USER (default "agency").
+// Everything needs a sign-in except the landing page, the sign-in page and the public files
+// left out below. The sync endpoint is left out too, because it checks its own bearer token.
 // A production server that takes real books (SYNC_TOKEN is set) refuses to show them
-// without one. The sync endpoint is not matched below; it checks its own bearer token.
+// without a password.
+
+const PUBLIC = new Set(["/", "/login"]);
 
 export function proxy(req: NextRequest) {
-  const password = process.env.DASHBOARD_PASSWORD;
-  if (!password) {
+  const { pathname, search } = req.nextUrl;
+  if (PUBLIC.has(pathname)) return NextResponse.next();
+  if (!hasLogin()) {
     if (process.env.NODE_ENV === "production" && process.env.SYNC_TOKEN) {
       return new NextResponse("Set DASHBOARD_PASSWORD on the server to open the dashboard.", { status: 503 });
     }
     return NextResponse.next();
   }
+  if (isSession(req.cookies.get(COOKIE)?.value)) return NextResponse.next();
+  if (req.method !== "GET" && req.method !== "HEAD") return new NextResponse("Sign in first.", { status: 401 });
 
-  const user = process.env.DASHBOARD_USER ?? "agency";
-  const header = req.headers.get("authorization") ?? "";
-  if (header.startsWith("Basic ")) {
-    const [u, ...rest] = atob(header.slice(6)).split(":");
-    if (u === user && rest.join(":") === password) return NextResponse.next();
-  }
-  return new NextResponse("Sign in to see the dashboard.", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Khata", charset="UTF-8"' },
-  });
+  const login = req.nextUrl.clone();
+  login.pathname = "/login";
+  login.search = pathname === "/overview" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
+  return NextResponse.redirect(login);
 }
 
 export const config = {
-  matcher: ["/((?!api/tally/sync$|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api/tally/sync$|_next/static|_next/image|icon\\.svg$|shots/).*)"],
 };

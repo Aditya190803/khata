@@ -8,7 +8,7 @@ import { House } from "runeicons-react/icons/House";
 import { Clapperboard } from "runeicons-react/icons/Clapperboard";
 
 const links = [
-  { href: "/", label: "Overview", Icon: House },
+  { href: "/overview", label: "Overview", Icon: House },
   { href: "/clients", label: "Clients", Icon: Contact },
   { href: "/influencers", label: "Influencers", Icon: Clapperboard },
   { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine },
@@ -19,7 +19,7 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Sections">
       {links.map(({ href, label, Icon }) => {
-        const active = href === "/" ? path === "/" : path.startsWith(href);
+        const active = path.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}>
             <Icon size={17} />

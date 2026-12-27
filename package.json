@@ -9,7 +9,7 @@
     "start": "next start",
     "sample": "node scripts/make-sample.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/analytics.test.mjs && python tests/test_agent.py && python tests/test_tray.py"
+    "test": "node --test tests/analytics.test.mjs tests/session.test.mjs && python tests/test_agent.py && python tests/test_tray.py"
   },
   "dependencies": {
     "@vercel/blob": "3.0.1",
