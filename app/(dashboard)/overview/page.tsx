@@ -1,18 +1,34 @@
 import Link from "next/link";
 import { CashFlowChart } from "@/components/CashFlowChart";
 import { DueTimeline } from "@/components/DueTimeline";
+import { PeriodPicker } from "@/components/PeriodPicker";
 import { DueStatus } from "@/components/Status";
-import { buildReport } from "@/lib/analytics";
+import { buildReport, fyStartFor } from "@/lib/analytics";
 import { compact, dayMonth, rupees, shortDate, slug } from "@/lib/format";
+import { resolvePeriod, type RawPeriodParams } from "@/lib/period";
 import { loadBooks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
-export default async function Overview() {
-  const r = buildReport(await loadBooks());
+function yoyNote(priorAmount: number, changePct: number | null): string {
+  const pct = changePct === null ? "" : ` (${changePct >= 0 ? "+" : ""}${changePct}%)`;
+  return `vs ${compact(priorAmount)} same period last year${pct}`;
+}
+
+export default async function Overview({
+  searchParams,
+}: {
+  searchParams: Promise<RawPeriodParams>;
+}) {
+  const books = await loadBooks();
+  const asOf = books.synced_at.slice(0, 10);
+  const period = resolvePeriod(await searchParams, asOf, fyStartFor(asOf));
+  const r = buildReport(books, period);
   const t = r.totals;
+  const pt = r.periodTotals;
+  const cmp = r.comparison;
   const owing = r.clients.filter((c) => c.outstanding > 0.5).slice(0, 6);
   const payNext = r.openPayables.slice(0, 6);
   const lateClients = r.clients.filter((c) => c.overdue > 0).length;
@@ -24,7 +40,8 @@ export default async function Overview() {
         <div>
           <h1>{r.company}</h1>
           <p className="sub">
-            {r.fyLabel}, as of {shortDate(r.asOf)}
+            {r.period.label} ({shortDate(r.period.from)} to {shortDate(r.period.to)}). Balances and open bills are as of{" "}
+            {shortDate(r.asOf)}.
           </p>
         </div>
         {r.isSample && (
@@ -33,6 +50,8 @@ export default async function Overview() {
           </p>
         )}
       </header>
+
+      <PeriodPicker period={r.period} />
 
       {r.mismatched.length > 0 && (
         <p className="notice" role="status">
@@ -45,7 +64,7 @@ export default async function Overview() {
 
       <dl className="figures">
         <div>
-          <dt>To receive from clients</dt>
+          <dt>To receive from clients (as of now)</dt>
           <dd>{rupees(t.toReceive)}</dd>
           <dd className="note">
             {t.overdueReceive > 0 ? (
@@ -60,7 +79,7 @@ export default async function Overview() {
           {t.advancesFromClients > 0.5 && <dd className="note">{rupees(t.advancesFromClients)} held in advance</dd>}
         </div>
         <div>
-          <dt>To pay influencers</dt>
+          <dt>To pay influencers (as of now)</dt>
           <dd>{rupees(t.toPay)}</dd>
           <dd className="note">
             {t.overduePay > 0 ? <span className="late">{rupees(t.overduePay)} late</span> : "Nothing late"}
@@ -68,25 +87,28 @@ export default async function Overview() {
           {t.advancesToInfluencers > 0.5 && <dd className="note">{rupees(t.advancesToInfluencers)} paid in advance</dd>}
         </div>
         <div>
-          <dt>Received this year</dt>
-          <dd>{rupees(t.receivedFY)}</dd>
+          <dt>Received ({r.period.label})</dt>
+          <dd>{rupees(pt.received)}</dd>
           <dd className="note">
-            {percent(t.receivedFY, t.invoicedFY)}% of {compact(t.invoicedFY)} invoiced
+            {percent(pt.received, pt.invoiced)}% of {compact(pt.invoiced)} invoiced
           </dd>
+          {cmp && <dd className="note">{yoyNote(cmp.received, cmp.receivedChangePct)}</dd>}
         </div>
         <div>
-          <dt>{t.hasBank ? "In the bank" : "Paid to influencers this year"}</dt>
-          <dd>{rupees(t.hasBank ? t.bank : t.paidInfluencersFY)}</dd>
+          <dt>{t.hasBank ? "In the bank (as of now)" : `Paid (${r.period.label})`}</dt>
+          <dd>{rupees(t.hasBank ? t.bank : pt.paid)}</dd>
           <dd className="note">
-            {compact(t.receivedThisMonth)} in, {compact(t.paidThisMonth)} to influencers this month
+            {compact(pt.invoiced)} invoiced, {compact(pt.paid)} paid in period
           </dd>
+          {cmp && <dd className="note">Paid {yoyNote(cmp.paid, cmp.paidChangePct)}</dd>}
         </div>
       </dl>
 
       <section className="block">
-        <h2>When money is due</h2>
+        <h2>When money is due (as of now)</h2>
         <p className="sub">
-          Over the next 7 days, {rupees(week.receive)} is due from clients and {rupees(week.pay)} to influencers.
+          Open bills as of {shortDate(r.asOf)}. Over the next 7 days, {rupees(week.receive)} is due from clients and{" "}
+          {rupees(week.pay)} to influencers.
         </p>
         <DueTimeline slots={r.timeline} />
       </section>
@@ -94,7 +116,7 @@ export default async function Overview() {
       <div className="split even">
         <section className="block">
           <div className="block-head">
-            <h2>Clients who owe the most</h2>
+            <h2>Clients who owe the most (as of now)</h2>
             <Link href="/clients">All clients</Link>
           </div>
           <table className="data">
@@ -134,7 +156,7 @@ export default async function Overview() {
 
         <section className="block">
           <div className="block-head">
-            <h2>Influencers to pay next</h2>
+            <h2>Influencers to pay next (as of now)</h2>
             <Link href="/influencers">All influencers</Link>
           </div>
           <table className="data">
@@ -171,11 +193,18 @@ export default async function Overview() {
 
       <div className="split wide">
         <section className="block">
-          <h2>Money in and out by month</h2>
-          <CashFlowChart months={r.months} year={r.fyLabel} />
+          <h2>Money in and out by month ({r.period.label})</h2>
+          <CashFlowChart months={r.periodMonths} year={r.period.label} />
           <p className="sub after">
-            After paying influencers, {rupees(t.receivedFY - t.paidInfluencersFY)} is left from this year&apos;s receipts.
-            Influencer bills come to {percent(t.influencerBilledFY, t.invoicedFY)}% of what you invoiced.
+            After paying influencers, {rupees(pt.received - pt.paid)} is left from this period&apos;s receipts.
+            Influencer bills come to {percent(pt.billedOut, pt.invoiced)}% of what you invoiced.
+            {cmp && (
+              <>
+                {" "}
+                Same period last year: {rupees(cmp.invoiced)} invoiced, {rupees(cmp.received)} received,{" "}
+                {rupees(cmp.paid)} paid.
+              </>
+            )}
           </p>
         </section>
 

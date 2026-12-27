@@ -192,6 +192,46 @@ class Agent(unittest.TestCase):
             agent.push(payload)
         self.assertEqual(len(auth_attempts), 1)
 
+    def test_prior_year_vouchers_are_optional_and_never_break_sync(self):
+        self.assertEqual(agent.prior_year_range(date(2026, 4, 1)), (date(2025, 4, 1), date(2026, 3, 31)))
+        self.assertEqual(agent.prior_year_range(date(2024, 2, 29)), (date(2023, 2, 28), date(2024, 2, 28)))
+
+        current_v = [{"guid": "c1", "date": "2026-05-01", "entries": [{"ledger": "A", "amount": -100}]}]
+        prior_v = [{"guid": "p1", "date": "2025-05-01", "entries": [{"ledger": "A", "amount": -80}]}]
+
+        def fake_fetch_vouchers(s, e):
+            return prior_v if s.year < 2026 else current_v
+
+        with (
+            mock.patch.object(agent, "COMPANY", "Demo"),
+            mock.patch.object(agent, "SYNC_FROM", "2026-04-01"),
+            mock.patch.object(agent, "SYNC_PRIOR_YEAR", True),
+            mock.patch.object(agent, "fetch_ledgers", return_value=[{"name": "A", "groups": ["Sundry Debtors"], "opening_balance": 0, "closing_balance": -100}]),
+            mock.patch.object(agent, "fetch_vouchers", side_effect=fake_fetch_vouchers),
+            mock.patch.object(agent, "fetch_bills", return_value=[]),
+        ):
+            books = agent.read_books()
+        self.assertEqual(books["vouchers"], current_v)
+        self.assertEqual(books["prior_vouchers"], prior_v)
+
+        # If reading prior-year vouchers fails, read_books still succeeds without prior_vouchers.
+        def failing_prior(s, e):
+            if s.year < 2026:
+                raise RuntimeError("No prior year in Tally")
+            return current_v
+
+        with (
+            mock.patch.object(agent, "COMPANY", "Demo"),
+            mock.patch.object(agent, "SYNC_FROM", "2026-04-01"),
+            mock.patch.object(agent, "SYNC_PRIOR_YEAR", True),
+            mock.patch.object(agent, "fetch_ledgers", return_value=[{"name": "A", "groups": ["Sundry Debtors"], "opening_balance": 0, "closing_balance": -100}]),
+            mock.patch.object(agent, "fetch_vouchers", side_effect=failing_prior),
+            mock.patch.object(agent, "fetch_bills", return_value=[]),
+        ):
+            books_fallback = agent.read_books()
+        self.assertEqual(books_fallback["vouchers"], current_v)
+        self.assertNotIn("prior_vouchers", books_fallback)
+
 
 if __name__ == "__main__":
     unittest.main()

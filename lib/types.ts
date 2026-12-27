@@ -38,6 +38,8 @@ export type SyncPayload = {
   period: { from: string; to: string };
   ledgers: Ledger[];
   vouchers: Voucher[];
+  /** Optional previous-year vouchers for year-on-year comparisons. Kept separate from vouchers. */
+  prior_vouchers?: Voucher[];
   /** Open bills from Tally's Bills Receivable / Bills Payable, or null if they couldn't be read. */
   bills: Bill[] | null;
 };

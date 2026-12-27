@@ -1,4 +1,5 @@
 import { config } from "./config.ts";
+import { percentChange, resolvePeriod, type PeriodSelection } from "./period.ts";
 import type { Bill, Books, Ledger, Voucher } from "./types.ts";
 
 export type PartyKind = "client" | "influencer";
@@ -35,6 +36,21 @@ export type DueSlot = {
 };
 
 export type MonthPoint = { key: string; received: number; paid: number; invoiced: number };
+
+export type PeriodTotals = {
+  invoiced: number;
+  received: number;
+  paid: number;
+  billedOut: number;
+};
+
+export type PeriodComparison = PeriodTotals & {
+  from: string;
+  to: string;
+  invoicedChangePct: number | null;
+  receivedChangePct: number | null;
+  paidChangePct: number | null;
+};
 
 export type ActivityItem = {
   date: string;
@@ -144,12 +160,82 @@ function deriveBills(postings: Posting[], party: string, kind: PartyKind, openin
 
 const sumMovement = (postings: Posting[]) => postings.reduce((s, p) => s + p.movement, 0);
 
+function combineUniqueVouchers(primary: Voucher[], secondary?: Voucher[]): Voucher[] {
+  if (!secondary || secondary.length === 0) return primary;
+  const seen = new Set<string>();
+  const out: Voucher[] = [];
+  for (const v of primary) {
+    if (v.guid) seen.add(v.guid);
+    out.push(v);
+  }
+  for (const v of secondary) {
+    if (v.guid && seen.has(v.guid)) continue;
+    out.push(v);
+  }
+  return out;
+}
+
+function monthBuckets(from: string, to: string): MonthPoint[] {
+  const out: MonthPoint[] = [];
+  if (from > to) return out;
+  let d = `${from.slice(0, 7)}-01`;
+  const endMonth = `${to.slice(0, 7)}-01`;
+  while (d <= endMonth) {
+    out.push({ key: d.slice(0, 7), received: 0, paid: 0, invoiced: 0 });
+    const [y, m] = d.split("-").map(Number);
+    d = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, "0")}-01`;
+  }
+  return out;
+}
+
+function summarizeRange(
+  vouchers: Voucher[],
+  kinds: Map<string, PartyKind>,
+  from: string,
+  to: string,
+): { totals: PeriodTotals; months: MonthPoint[]; hasAnyVoucher: boolean } {
+  const months = monthBuckets(from, to);
+  const monthIndex = new Map(months.map((m, i) => [m.key, i]));
+  const totals: PeriodTotals = { invoiced: 0, received: 0, paid: 0, billedOut: 0 };
+  let hasAnyVoucher = false;
+
+  for (const v of vouchers) {
+    if (v.date < from || v.date > to) continue;
+    hasAnyVoucher = true;
+    const mi = monthIndex.get(v.date.slice(0, 7));
+    for (const e of v.entries) {
+      const kind = kinds.get(e.ledger);
+      if (!kind || !e.amount) continue;
+      const movement = owed(e.amount, kind);
+      const cat = categorise(v, kind, movement);
+      if (kind === "client") {
+        if (cat === "billed") {
+          totals.invoiced += movement;
+          if (mi !== undefined) months[mi].invoiced += movement;
+        } else if (cat === "settled") {
+          totals.received -= movement;
+          if (mi !== undefined) months[mi].received -= movement;
+        }
+      } else {
+        if (cat === "billed") {
+          totals.billedOut += movement;
+        } else if (cat === "settled") {
+          totals.paid -= movement;
+          if (mi !== undefined) months[mi].paid -= movement;
+        }
+      }
+    }
+  }
+  return { totals, months, hasAnyVoucher };
+}
+
 export type Report = ReturnType<typeof buildReport>;
 
-export function buildReport(books: Books) {
+export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
   const asOf = books.synced_at.slice(0, 10);
   const fyStart = fyStartFor(asOf);
   const monthStart = `${asOf.slice(0, 7)}-01`;
+  const period = selectedPeriod ?? resolvePeriod(undefined, asOf, fyStart);
 
   const parties = books.ledgers
     .map((l) => ({ ledger: l, kind: kindOf(l) }))
@@ -302,6 +388,22 @@ export function buildReport(books: Books) {
     .filter((l) => Math.abs(l.opening_balance + (moved.get(l.name) ?? 0) - l.closing_balance) > 1)
     .map((l) => l.name);
 
+  // Selected period totals, monthly series, and optional prior-year comparison.
+  // Kept separate from opening/closing balance verification so prior_vouchers never disturbs mismatched.
+  const allVouchers = combineUniqueVouchers(books.vouchers, books.prior_vouchers);
+  const currentRange = summarizeRange(allVouchers, kinds, period.from, period.to);
+  const priorRange = summarizeRange(allVouchers, kinds, period.prevFrom, period.prevTo);
+  const comparison: PeriodComparison | null = priorRange.hasAnyVoucher
+    ? {
+        ...priorRange.totals,
+        from: period.prevFrom,
+        to: period.prevTo,
+        invoicedChangePct: percentChange(currentRange.totals.invoiced, priorRange.totals.invoiced),
+        receivedChangePct: percentChange(currentRange.totals.received, priorRange.totals.received),
+        paidChangePct: percentChange(currentRange.totals.paid, priorRange.totals.paid),
+      }
+    : null;
+
   return {
     company: books.company,
     syncedAt: books.synced_at,
@@ -309,6 +411,10 @@ export function buildReport(books: Books) {
     asOf,
     fyStart,
     fyLabel: fyLabel(fyStart),
+    period,
+    periodTotals: currentRange.totals,
+    periodMonths: currentRange.months,
+    comparison,
     totals: {
       receivedFY: sum(clients, "settledFY"),
       invoicedFY: sum(clients, "billedFY"),

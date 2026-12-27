@@ -36,7 +36,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,11 +63,19 @@ SYNC_URL = ""
 SYNC_TOKEN = ""
 SYNC_EVERY = 300
 SYNC_FROM = ""
+SYNC_PRIOR_YEAR = True
+
+
+def _truthy(value: str, default: bool = True) -> bool:
+    v = (value or "").strip().lower()
+    if not v:
+        return default
+    return v not in ("0", "no", "false", "off")
 
 
 def load_settings(config_path: str | None = None) -> dict:
     """Load or reload settings from khata.ini; environment variables still win."""
-    global CONFIG_FILE, _file, TALLY_URL, COMPANY, SYNC_URL, SYNC_TOKEN, SYNC_EVERY, SYNC_FROM
+    global CONFIG_FILE, _file, TALLY_URL, COMPANY, SYNC_URL, SYNC_TOKEN, SYNC_EVERY, SYNC_FROM, SYNC_PRIOR_YEAR
     if config_path is not None:
         CONFIG_FILE = config_path
     _file = read_config(CONFIG_FILE)
@@ -77,6 +85,7 @@ def load_settings(config_path: str | None = None) -> dict:
     SYNC_TOKEN = setting("SYNC_TOKEN")
     SYNC_EVERY = int(setting("SYNC_EVERY", "300"))
     SYNC_FROM = setting("SYNC_FROM")
+    SYNC_PRIOR_YEAR = _truthy(setting("SYNC_PRIOR_YEAR"), default=True)
     return dict(_file)
 
 
@@ -346,6 +355,15 @@ def period_start(today: date) -> date:
     return date(today.year if today.month >= 4 else today.year - 1, 4, 1)
 
 
+def prior_year_range(start: date) -> tuple[date, date]:
+    """The 12-month period ending the day before `start` (leap-year safe)."""
+    try:
+        prev_start = date(start.year - 1, start.month, start.day)
+    except ValueError:
+        prev_start = date(start.year - 1, start.month, 28)
+    return prev_start, start - timedelta(days=1)
+
+
 def read_books() -> dict:
     today = date.today()
     start = period_start(today)
@@ -358,6 +376,17 @@ def read_books() -> dict:
         "vouchers": fetch_vouchers(start, today),
         "bills": None,
     }
+    # Optional previous-year vouchers for year-on-year comparisons. Kept separate so
+    # opening balances and the current-year totals check are never disturbed, and any
+    # failure here never breaks the main sync.
+    if SYNC_PRIOR_YEAR:
+        try:
+            prev_start, prev_end = prior_year_range(start)
+            prior = fetch_vouchers(prev_start, prev_end)
+            if prior:
+                payload["prior_vouchers"] = prior
+        except Exception as exc:  # noqa: BLE001
+            print(f"Could not read previous-year vouchers, continuing without them: {exc}", file=sys.stderr)
     # Bill-wise outstanding gives the dashboard Tally's own due dates and lateness.
     # Without it the dashboard works bills out from vouchers, and says so.
     try:

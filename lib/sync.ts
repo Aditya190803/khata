@@ -33,6 +33,16 @@ export function isAuthorisedSync(header: string | null, expectedToken = process.
 
 const isNumber = (n: unknown) => typeof n === "number" && Number.isFinite(n);
 
+const isValidVoucher = (v: unknown): boolean => {
+  const x = v as { date?: unknown; entries?: unknown };
+  return (
+    !!x &&
+    typeof x.date === "string" &&
+    Array.isArray(x.entries) &&
+    x.entries.every((e) => e && isNumber((e as { amount?: unknown }).amount))
+  );
+};
+
 export function isValidSyncPayload(p: unknown): p is SyncPayload {
   const x = p as SyncPayload;
   return (
@@ -47,9 +57,8 @@ export function isValidSyncPayload(p: unknown): p is SyncPayload {
     x.ledgers.length > 0 &&
     x.ledgers.every((l) => Array.isArray(l.groups) && isNumber(l.opening_balance) && isNumber(l.closing_balance)) &&
     Array.isArray(x.vouchers) &&
-    x.vouchers.every(
-      (v) => typeof v.date === "string" && Array.isArray(v.entries) && v.entries.every((e) => isNumber(e.amount)),
-    ) &&
+    x.vouchers.every(isValidVoucher) &&
+    (x.prior_vouchers === undefined || (Array.isArray(x.prior_vouchers) && x.prior_vouchers.every(isValidVoucher))) &&
     (x.bills === null || (Array.isArray(x.bills) && x.bills.every((b) => isNumber(b.pending))))
   );
 }
