@@ -1,5 +1,5 @@
 import { resolveBookConfig, type ResolvedBookConfig } from "./config.ts";
-import { percentChange, resolvePeriod, type PeriodSelection } from "./period.ts";
+import { percentChange, resolvePeriod, shiftYears, type PeriodSelection } from "./period.ts";
 import type { Bill, Books, Ledger, Voucher } from "./types.ts";
 import { resolveWords } from "./words.ts";
 
@@ -78,6 +78,8 @@ export function fyLabel(fyStart: string): string {
   return `FY ${y}-${String(y + 1).slice(2)}`;
 }
 
+const hasGroup = (groups: string[], name: string) => groups.some((g) => g.toLowerCase() === name.toLowerCase());
+
 /**
  * Determine whether a ledger is a customer (receivable) or supplier (payable).
  * The nearest matching group wins so subgroups follow their parent.
@@ -91,8 +93,8 @@ function kindOf(
   purchaseTotal: Map<string, number>,
 ): PartyKind | null {
   for (const group of ledger.groups) {
-    const isSup = cfg.supplierGroups.includes(group);
-    const isCust = cfg.customerGroups.includes(group);
+    const isSup = hasGroup(cfg.supplierGroups, group);
+    const isCust = hasGroup(cfg.customerGroups, group);
     if (isSup && !isCust) return "supplier";
     if (isCust && !isSup) return "customer";
     if (isSup && isCust) {
@@ -431,7 +433,7 @@ export function buildReport(
   openPayables.sort((a, b) => (a.due_date ?? "9").localeCompare(b.due_date ?? "9"));
   openReceivables.sort((a, b) => b.overdueDays - a.overdueDays || b.pending - a.pending);
 
-  const bankLedgers = books.ledgers.filter((l) => l.groups.some((g) => cfg.bankGroups.includes(g)));
+  const bankLedgers = books.ledgers.filter((l) => l.groups.some((g) => hasGroup(cfg.bankGroups, g)));
   const bank = bankLedgers.reduce((s, l) => s - l.closing_balance, 0);
 
   // Opening balance plus entries must give Tally's closing balance. If not, entries are missing.
@@ -446,7 +448,9 @@ export function buildReport(
   const allVouchers = combineUniqueVouchers(books.vouchers, books.prior_vouchers);
   const currentRange = summarizeRange(allVouchers, kinds, period.from, period.to);
   const priorRange = summarizeRange(allVouchers, kinds, period.prevFrom, period.prevTo);
-  const comparison: PeriodComparison | null = priorRange.hasAnyVoucher
+  // Earlier days are unknown, not zero, so a comparison that reaches back past them would mislead.
+  const entriesFrom = books.prior_vouchers?.length ? shiftYears(books.period.from, -1) : books.period.from;
+  const comparison: PeriodComparison | null = priorRange.hasAnyVoucher && period.prevFrom >= entriesFrom
     ? {
         ...priorRange.totals,
         from: period.prevFrom,
@@ -469,6 +473,8 @@ export function buildReport(
     periodTotals: currentRange.totals,
     periodMonths: currentRange.months,
     comparison,
+    /** The first day the synced entries cover. */
+    entriesFrom,
     totals: {
       receivedFY: sum(customers, "settledFY"),
       invoicedFY: sum(customers, "billedFY"),

@@ -124,7 +124,7 @@ test("buildCostCentreReport computes profit per cost centre and tracks unallocat
 });
 
 test("sample books include cost centres, unallocated amounts, and reconcile with FY totals", () => {
-  const sample = { ...JSON.parse(readFileSync("data/sample.json", "utf8")), isSample: true };
+  const sample = { ...JSON.parse(readFileSync("tests/fixtures/agency.json", "utf8")), isSample: true };
   assert.equal(hasCostCentres(sample), true);
   const cc = buildCostCentreReport(sample);
   const main = buildReport(sample);
@@ -134,4 +134,42 @@ test("sample books include cost centres, unallocated amounts, and reconcile with
   assert.ok(cc.unallocated.cost > 0);
   assert.ok(Math.abs(cc.totals.revenue - main.totals.invoicedFY) < 1);
   assert.ok(Math.abs(cc.totals.cost - main.totals.supplierBilledFY) < 1);
+});
+
+test("GST and TDS are left out of profit and never look unallocated", () => {
+  const cc = [{ name: "Shops", amount: 1000 }];
+  const books = {
+    format: 2, company: "Shop", synced_at: "2026-12-15T10:00:00+05:30", isSample: false,
+    period: { from: "2026-04-01", to: "2026-12-15" },
+    ledgers: [
+      { name: "Buyer", groups: DEBTORS, opening_balance: 0, closing_balance: -1180 },
+      { name: "Maker", groups: ["Sundry Creditors"], opening_balance: 0, closing_balance: 696 },
+      { name: "Output GST", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 180 },
+      { name: "Input GST", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: -108 },
+      { name: "TDS 194C", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 12 },
+    ],
+    vouchers: [
+      { guid: "1", date: "2026-10-01", type: "Sales", base_type: "Sales", number: "1", entries: [
+        { ledger: "Buyer", amount: -1180 }, { ledger: "Sales", amount: 1000, cost_centres: cc }, { ledger: "Output GST", amount: 180 }] },
+      { guid: "2", date: "2026-10-02", type: "Purchase", base_type: "Purchase", number: "2", entries: [
+        { ledger: "Maker", amount: 696 }, { ledger: "TDS 194C", amount: 12 }, { ledger: "Input GST", amount: -108 },
+        { ledger: "Purchases", amount: -600, cost_centres: [{ name: "Shops", amount: -600 }] }] },
+    ],
+    bills: null,
+  };
+  const r = buildCostCentreReport(books, {});
+  assert.deepEqual(r.rows.map((x) => [x.name, x.revenue, x.cost, x.profit]), [["Shops", 1000, 600, 400]]);
+  assert.deepEqual([r.unallocated.revenue, r.unallocated.cost], [0, 0]);
+});
+
+test("the sample books balance and match their own totals", () => {
+  const sample = { ...JSON.parse(readFileSync("data/sample.json", "utf8")), isSample: true };
+  for (const v of [...sample.vouchers, ...sample.prior_vouchers]) {
+    assert.ok(Math.abs(v.entries.reduce((s, e) => s + e.amount, 0)) < 0.01, v.number);
+  }
+  const r = buildReport(sample, undefined, {});
+  assert.deepEqual(r.mismatched, []);
+  assert.equal(r.estimatedParties, 0);
+  assert.ok(r.comparison);
+  assert.equal(r.words.customers, "customers");
 });

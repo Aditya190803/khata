@@ -1,9 +1,11 @@
 import { buildReport, fyLabel, fyStartFor } from "./analytics.ts";
-import type { Books, CostAllocation, Voucher, VoucherEntry } from "./types.ts";
+import { isDutyLedger } from "./tax.ts";
+import type { Books, CostAllocation, VoucherEntry } from "./types.ts";
 import type { Words } from "./words.ts";
 
 // Profit per cost centre (campaign) based on optional Tally cost centre allocations.
 // Amounts on billing/cost vouchers without a cost centre are shown openly as unallocated.
+// Everything is before GST and TDS: those pass through the business and are not income or cost.
 
 export type CostCentreRow = {
   name: string;
@@ -60,19 +62,6 @@ function margin(revenue: number, profit: number): number | null {
   return Math.round((profit / revenue) * 100);
 }
 
-/**
- * Attribute a voucher's revenue or cost across its Tally cost centres.
- * Looks first at allocations on non-party income/expense lines (Tally's standard
- * placement), then falls back to allocations on the party lines themselves.
- */
-function pickAllocations(voucher: Voucher, partyNames: Set<string>): CostAllocation[] {
-  const nonParty = voucher.entries.filter((e) => !partyNames.has(e.ledger));
-  const fromCounter = collectAllocations(nonParty);
-  if (fromCounter.length > 0) return fromCounter;
-  const partyLines = voucher.entries.filter((e) => partyNames.has(e.ledger));
-  return collectAllocations(partyLines);
-}
-
 export function buildCostCentreReport(
   books: Books,
   env: Record<string, string | undefined> = process.env,
@@ -95,72 +84,43 @@ export function buildCostCentreReport(
     return rec;
   };
 
-  let unallocatedRevenue = 0;
-  let unallocatedCost = 0;
+  const duties = new Set(books.ledgers.filter((l) => isDutyLedger(l)).map((l) => l.name));
+  const unallocated = { revenue: 0, cost: 0 };
 
   for (const v of books.vouchers) {
     if (v.date < fyStart || v.date > asOf) continue;
     const base = v.base_type.toLowerCase();
-    const vid = v.guid || `${v.date}-${v.number}`;
+    if (!["sales", "purchase", "journal", "credit note", "debit note"].includes(base)) continue;
 
-    // Receivable billing: Sales, Credit Note returns, or Debit Note additions.
-    if (base === "sales" || base === "credit note" || base === "debit note") {
-      const billed = v.entries
-        .filter((e) => {
-          if (!customerNames.has(e.ledger)) return false;
-          const m = -e.amount;
-          if (base === "sales") return true;
-          if (base === "credit note") return m < 0;
-          return m > 0;
-        })
-        .reduce((s, e) => s + -e.amount, 0);
-      if (Math.abs(billed) > 0.5) {
-        const allocs = pickAllocations(v, customerNames);
-        if (allocs.length === 0) {
-          unallocatedRevenue += billed;
-        } else {
-          let allocated = 0;
-          for (const a of allocs) {
-            const share = Math.abs(a.amount) * (billed < 0 ? -1 : 1);
-            const rec = ensure(a.name);
-            rec.revenue += share;
-            rec.vouchers.add(vid);
-            allocated += share;
-          }
-          const diff = billed - allocated;
-          if (Math.abs(diff) > 0.5) unallocatedRevenue += diff;
-        }
-      }
-    }
+    const partyLines = v.entries.filter((e) => customerNames.has(e.ledger) || supplierNames.has(e.ledger));
+    const customer = partyLines.filter((e) => customerNames.has(e.ledger)).reduce((sum, e) => sum - e.amount, 0);
+    const supplier = partyLines.filter((e) => supplierNames.has(e.ledger)).reduce((sum, e) => sum + e.amount, 0);
 
-    // Payable cost: Purchase, Debit Note returns, Credit Note additions, or Journal bills.
-    if (base === "purchase" || base === "journal" || base === "debit note" || base === "credit note") {
-      const cost = v.entries
-        .filter((e) => {
-          if (!supplierNames.has(e.ledger)) return false;
-          if (base === "purchase") return true;
-          if (base === "debit note") return e.amount < 0;
-          return e.amount > 0;
-        })
-        .reduce((s, e) => s + e.amount, 0);
-      if (Math.abs(cost) > 0.5) {
-        const allocs = pickAllocations(v, supplierNames);
-        if (allocs.length === 0) {
-          unallocatedCost += cost;
-        } else {
-          let allocated = 0;
-          for (const a of allocs) {
-            const share = Math.abs(a.amount) * (cost < 0 ? -1 : 1);
-            const rec = ensure(a.name);
-            rec.cost += share;
-            rec.vouchers.add(vid);
-            allocated += share;
-          }
-          const diff = cost - allocated;
-          if (Math.abs(diff) > 0.5) unallocatedCost += diff;
-        }
-      }
+    // The same entries the rest of the dashboard counts as billed. A journal on a customer, or one
+    // that lowers what a supplier is owed, is a correction or TDS.
+    let side: "revenue" | "cost" | null = null;
+    if (base === "sales") side = Math.abs(customer) > 0.5 ? "revenue" : null;
+    else if (base === "purchase") side = Math.abs(supplier) > 0.5 ? "cost" : null;
+    else if (base === "journal") side = supplier > 0.5 ? "cost" : null;
+    else if (base === "credit note") side = customer < -0.5 ? "revenue" : supplier > 0.5 ? "cost" : null;
+    else side = customer > 0.5 ? "revenue" : supplier < -0.5 ? "cost" : null;
+    if (!side) continue;
+
+    const lines = v.entries.filter((e) => !partyLines.includes(e) && !duties.has(e.ledger));
+    const sign = side === "revenue" ? 1 : -1;
+    const value = sign * lines.reduce((sum, e) => sum + e.amount, 0);
+    // Tally puts cost centres on the income or expense line, and on the party line only if set up that way.
+    const own = collectAllocations(lines);
+    const allocations = own.length > 0 ? own : collectAllocations(partyLines);
+    let allocated = 0;
+    for (const a of allocations) {
+      const share = Math.abs(a.amount) * (value < 0 ? -1 : 1);
+      const rec = ensure(a.name);
+      rec[side] += share;
+      rec.vouchers.add(v.guid || `${v.date}-${v.number}`);
+      allocated += share;
     }
+    if (Math.abs(value - allocated) > 0.5) unallocated[side] += value - allocated;
   }
 
   const rows: CostCentreRow[] = [...map.entries()]
@@ -177,8 +137,8 @@ export function buildCostCentreReport(
     })
     .sort((a, b) => b.profit - a.profit || b.revenue - a.revenue || a.name.localeCompare(b.name));
 
-  const totalRevenue = rows.reduce((s, r) => s + r.revenue, 0) + unallocatedRevenue;
-  const totalCost = rows.reduce((s, r) => s + r.cost, 0) + unallocatedCost;
+  const totalRevenue = rows.reduce((s, r) => s + r.revenue, 0) + unallocated.revenue;
+  const totalCost = rows.reduce((s, r) => s + r.cost, 0) + unallocated.cost;
   const totalProfit = totalRevenue - totalCost;
 
   return {
@@ -190,9 +150,8 @@ export function buildCostCentreReport(
     hasData,
     rows,
     unallocated: {
-      revenue: unallocatedRevenue,
-      cost: unallocatedCost,
-      profit: unallocatedRevenue - unallocatedCost,
+      ...unallocated,
+      profit: unallocated.revenue - unallocated.cost,
     },
     totals: {
       revenue: totalRevenue,

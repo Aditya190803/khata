@@ -15,7 +15,7 @@ test("classifyDutyLedger matches GST and TDS carefully and leaves unknown duties
   }
 });
 
-test("buildTaxReport summarizes collected, paid, balance, months, unrecognised duties, and party links", () => {
+test("buildTaxReport splits sales, purchases, payments, balance, months, unrecognised duties, and party links", () => {
   const books = {
     format: 2,
     company: "Demo",
@@ -25,7 +25,8 @@ test("buildTaxReport summarizes collected, paid, balance, months, unrecognised d
     ledgers: [
       { name: "Acme Brand", groups: ["Sundry Debtors"], opening_balance: 0, closing_balance: -118000 },
       { name: "Riya", groups: ["Influencers", "Sundry Creditors"], opening_balance: 0, closing_balance: 45000 },
-      { name: "Output CGST 9%", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 4000 },
+      { name: "Output CGST 9%", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 3820 },
+      { name: "Input CGST", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 0 },
       { name: "Output SGST 9%", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 9000 },
       { name: "TDS 194J", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 5000 },
       { name: "Professional Tax", groups: ["Duties & Taxes"], opening_balance: 0, closing_balance: 2500 },
@@ -67,6 +68,29 @@ test("buildTaxReport summarizes collected, paid, balance, months, unrecognised d
         ],
       },
       {
+        guid: "v5",
+        date: "2026-11-25",
+        type: "Purchase",
+        base_type: "Purchase",
+        number: "PUR/1",
+        entries: [
+          { ledger: "Riya", amount: 1180 },
+          { ledger: "Input CGST", amount: -180 },
+        ],
+      },
+      // Setting purchase tax off against sales tax changes no total.
+      {
+        guid: "v6",
+        date: "2026-11-30",
+        type: "Journal",
+        base_type: "Journal",
+        number: "SET/1",
+        entries: [
+          { ledger: "Output CGST 9%", amount: -180 },
+          { ledger: "Input CGST", amount: 180 },
+        ],
+      },
+      {
         guid: "v4",
         date: "2026-12-01",
         type: "Journal",
@@ -80,24 +104,25 @@ test("buildTaxReport summarizes collected, paid, balance, months, unrecognised d
 
   const r = buildTaxReport(books);
   assert.equal(r.hasAnyDutyLedger, true);
-  assert.equal(r.gst.collected, 18000);
-  assert.equal(r.gst.paid, 5000);
-  assert.equal(r.gst.balance, 13000);
+  assert.equal(r.gst.sales, 18000);
+  assert.equal(r.gst.purchases, -180);
+  assert.equal(r.gst.paid, -5000);
+  assert.equal(r.gst.journals, 0);
+  assert.equal(r.gst.balance, 12820);
+  assert.equal(r.gst.opening + r.gst.sales + r.gst.purchases + r.gst.paid + r.gst.journals, r.gst.balance);
 
-  assert.equal(r.tds.collected, 5000);
+  assert.equal(r.tds.journals, 5000);
   assert.equal(r.tds.paid, 0);
   assert.equal(r.tds.balance, 5000);
 
   // Unrecognised duty ledger kept under its own name.
-  assert.equal(r.other.length, 1);
-  assert.equal(r.other[0].name, "Professional Tax");
-  assert.equal(r.other[0].collected, 2500);
+  assert.deepEqual(r.other.map((l) => [l.name, l.journals]), [["Professional Tax", 2500]]);
 
   const nov = r.months.find((m) => m.key === "2026-11");
-  assert.ok(nov);
-  assert.equal(nov.gstCollected, 18000);
-  assert.equal(nov.gstPaid, 5000);
-  assert.equal(nov.tdsCollected, 5000);
+  assert.equal(nov.gst.sales, 18000);
+  assert.equal(nov.gst.purchases, -180);
+  assert.equal(nov.gst.paid, -5000);
+  assert.equal(nov.tds.journals, 5000);
 
   const invEntry = r.entries.find((e) => e.number === "INV/1" && e.ledger === "Output CGST 9%");
   assert.ok(invEntry);

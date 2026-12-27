@@ -6,6 +6,8 @@ import type { SyncPayload } from "./types.ts";
 
 export const HISTORY_PREFIX = "history/";
 export const UNDO_KEY = "history/undo.json";
+/** What each copy holds, so the page need not open up to 30 full sets of books. */
+export const INDEX_KEY = "history/index.json";
 export const MAX_HISTORY_DAYS = 30;
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -64,6 +66,25 @@ export function dayFromSyncedAt(syncedAt: string): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+type HistoryIndex = Record<string, HistoryEntry>;
+
+async function readIndex(store: HistoryStore): Promise<HistoryIndex> {
+  try {
+    return (await store.read<HistoryIndex>(INDEX_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+const describe = (day: string, books: SyncPayload): HistoryEntry => ({
+  day,
+  company: books.company,
+  syncedAt: books.synced_at,
+  ledgers: books.ledgers.length,
+  vouchers: books.vouchers.length,
+  bills: books.bills ? books.bills.length : null,
+});
+
 /**
  * Save one copy per day and prune copies beyond the 30 most recent days.
  * Errors propagate to caller; use recordHistorySafe() when saving during a sync.
@@ -78,6 +99,8 @@ export async function saveDailyHistory(
   await store.write(key, payload);
 
   const keys = await store.list(HISTORY_PREFIX);
+  const index = await readIndex(store);
+  index[day] = describe(day, payload);
   const dated = keys
     .map((k) => {
       const m = KEY_DAY_RE.exec(k);
@@ -88,7 +111,9 @@ export async function saveDailyHistory(
 
   for (const old of dated.slice(maxDays)) {
     await store.del(old.key);
+    delete index[old.day];
   }
+  await store.write(INDEX_KEY, index);
   return day;
 }
 
@@ -115,19 +140,17 @@ export async function listHistory(
     .filter((d): d is string => d !== null)
     .sort((a, b) => b.localeCompare(a));
 
+  const index = await readIndex(store);
   const entries: HistoryEntry[] = [];
   for (const day of days) {
+    if (index[day]) {
+      entries.push(index[day]);
+      continue;
+    }
     try {
       const snap = await store.read<SyncPayload>(historyKeyForDay(day));
       if (snap?.format !== 2) continue;
-      entries.push({
-        day,
-        company: snap.company,
-        syncedAt: snap.synced_at,
-        ledgers: snap.ledgers.length,
-        vouchers: snap.vouchers.length,
-        bills: snap.bills ? snap.bills.length : null,
-      });
+      entries.push(describe(day, snap));
     } catch {
       // Skip unreadable entries rather than breaking the page.
     }
