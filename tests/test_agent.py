@@ -214,6 +214,7 @@ class Agent(unittest.TestCase):
         self.assertEqual(books["vouchers"], current_v)
         self.assertEqual(books["prior_vouchers"], prior_v)
 
+        agent._prior_year.clear()
         # If reading prior-year vouchers fails, read_books still succeeds without prior_vouchers.
         def failing_prior(s, e):
             if s.year < 2026:
@@ -231,6 +232,29 @@ class Agent(unittest.TestCase):
             books_fallback = agent.read_books()
         self.assertEqual(books_fallback["vouchers"], current_v)
         self.assertNotIn("prior_vouchers", books_fallback)
+
+    def test_prior_year_is_read_once_a_day_and_dropped_when_too_large(self):
+        agent._prior_year.clear()
+        with mock.patch.object(agent, "fetch_vouchers", return_value=[{"guid": "p"}]) as fetch:
+            start = agent.date(2026, 4, 1)
+            for today in (agent.date(2026, 12, 1), agent.date(2026, 12, 1), agent.date(2026, 12, 2)):
+                agent.fetch_prior_year(start, today)
+        self.assertEqual(fetch.call_count, 2)
+        agent._prior_year.clear()
+
+        sent = []
+
+        def too_large(req, timeout=0):
+            books = json.loads(gzip.decompress(req.data))
+            sent.append(books)
+            if "prior_vouchers" in books:
+                raise urllib.error.HTTPError(req.full_url, 413, "too large", {}, None)
+            return mock.MagicMock(__enter__=lambda s: mock.MagicMock(status=200))
+
+        with mock.patch.object(agent, "SYNC_URL", "https://x.example/api"), \
+                mock.patch("urllib.request.urlopen", side_effect=too_large):
+            agent.push({"vouchers": [1], "prior_vouchers": [2]})
+        self.assertEqual(sent[-1], {"vouchers": [1]})
 
     def test_fetch_ledgers_reads_optional_contact_fields(self):
         groups = collection('<GROUP NAME="Sundry Debtors"><PARENT>Primary</PARENT></GROUP>')

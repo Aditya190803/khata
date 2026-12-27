@@ -1015,16 +1015,16 @@ class KhataTrayApp:
             pass
 
     def _update_check_worker(self) -> None:
-        if not self._frozen:
-            return
-        cfg = read_config_safe(self.config_path)
-        if not app_update.should_check_now(cfg):
+        """Look once a day. The app stays open for weeks, so looking only at the start isn't enough."""
+        while self._frozen and not self.stop_event.is_set():
+            self._check_for_update_if_due()
+            self.stop_event.wait(timeout=3600)
+
+    def _check_for_update_if_due(self) -> None:
+        if not app_update.should_check_now(read_config_safe(self.config_path)):
             return
         try:
             record_update_check(self.config_path)
-        except OSError:
-            pass
-        try:
             found = app_update.check_for_update()
             if found:
                 self.log.write(f"Update available: {found.tag} ({found.html_url})")

@@ -25,7 +25,7 @@ from dataclasses import dataclass
 
 # Single source of truth for the GitHub repository hosting releases.
 GITHUB_REPO = "Aditya190803/khata"
-APP_VERSION = "v0.2.0-beta.2"
+APP_VERSION = "v0.2.0-beta.3"
 ASSET_NAME = "KhataSync.exe"
 CHECK_INTERVAL_SECONDS = 86400
 MAX_DOWNLOAD_BYTES = 200 * 1024 * 1024
@@ -344,6 +344,12 @@ def cleanup_old_backup(current_exe: str) -> None:
             pass
 
 
+def _start_fresh(cmd: list[str]) -> None:
+    # Without this PyInstaller takes the new exe for a helper of the old one, and it runs from the
+    # old one's temporary folder, which is deleted a moment later.
+    subprocess.Popen(cmd, close_fds=True, env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"})
+
+
 def install_update_and_restart(
     update: ReleaseUpdate,
     *,
@@ -375,7 +381,7 @@ def install_update_and_restart(
     try:
         if before_spawn is not None:
             before_spawn()
-        launcher = spawn_fn or (lambda cmd: subprocess.Popen(cmd, close_fds=True))
+        launcher = spawn_fn or _start_fresh
         launcher([target_exe])
         return backup
     except Exception:
