@@ -347,7 +347,7 @@ h2 {
 
 .due-row {
   display: grid;
-  grid-template-columns: 84px repeat(7, minmax(0, 1fr));
+  grid-template-columns: 148px repeat(7, minmax(0, 1fr));
 }
 
 .due-groups {
@@ -367,32 +367,39 @@ h2 {
 }
 
 .due-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 12px 8px 0;
   color: var(--ink-2);
   font-size: 13px;
 }
 
-.due-in .due-side {
-  align-self: end;
-  padding-bottom: 8px;
+.due-side strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.due-out .due-side {
-  padding-top: 8px;
+.due-side strong + span {
+  display: block;
+}
+
+.due-total {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.due-band {
+  border-bottom: 1px solid var(--ink-3);
 }
 
 .due-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-}
-
-.due-in .due-cell {
   justify-content: flex-end;
-}
-
-.due-in {
-  border-bottom: 1px solid var(--ink-3);
+  gap: 4px;
 }
 
 /* Today: the edge between late and still to come. */
@@ -406,13 +413,15 @@ h2 {
 }
 
 .due-amount.none {
+  padding-bottom: 4px;
   color: var(--ink-3);
   font-weight: 400;
 }
 
 .bar {
   display: block;
-  width: 24px;
+  width: 28px;
+  border-radius: 4px 4px 0 0;
   background: var(--out);
 }
 
@@ -422,14 +431,6 @@ h2 {
 
 .bar.late {
   background: var(--red);
-}
-
-.due-in .bar {
-  border-radius: 4px 4px 0 0;
-}
-
-.due-out .bar {
-  border-radius: 0 0 4px 4px;
 }
 
 /* ---------- monthly chart ---------- */
@@ -1242,14 +1243,21 @@ button.button:disabled {
   .due-groups > :first-child {
     display: none;
   }
-  .due-row .due-side {
+  .due-labels .due-side {
+    display: none;
+  }
+  .due-band {
+    grid-template-rows: auto 1fr;
+  }
+  .due-band .due-side {
     grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 18px 0 10px;
   }
-  .due-in .due-side {
-    align-self: start;
-  }
-  .due-out .due-side {
-    order: 1;
+  .due-side strong + span {
+    display: inline;
   }
   .due-label {
     font-size: 11.5px;

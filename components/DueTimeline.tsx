@@ -4,14 +4,15 @@ import { compact, rupees } from "@/lib/format";
 const bills = (n: number) => `${n} ${n === 1 ? "bill" : "bills"}`;
 
 /**
- * Open bills on one time line: money coming in stands above the line, money going
- * out hangs below it, on the same scale. Every bar carries its amount, so there is no axis.
+ * Open bills by when they fall due. Money coming in and money going out are two separate
+ * rows of bars over the same dates and on the same scale. Every bar carries its amount, so there is no axis.
  */
 export function DueTimeline({ slots }: { slots: DueSlot[] }) {
-  const max = Math.max(...slots.flatMap((s) => [s.receive, s.pay]), 1);
-  const peakIn = Math.max(...slots.map((s) => s.receive)) / max;
-  const peakOut = Math.max(...slots.map((s) => s.pay)) / max;
-  const height = (v: number) => (v > 0 ? `max(2px, calc(var(--unit) * ${v / max}))` : "0px");
+  const rows = [
+    { name: "To receive", who: "from clients", bar: "in", cells: slots.map((s) => ({ amount: s.receive, count: s.receiveCount })) },
+    { name: "To pay", who: "influencers", bar: "out", cells: slots.map((s) => ({ amount: s.pay, count: s.payCount })) },
+  ];
+  const max = Math.max(...rows.flatMap((r) => r.cells.map((c) => c.amount)), 1);
   const lateCount = slots.filter((s) => s.late).length;
 
   return (
@@ -21,7 +22,7 @@ export function DueTimeline({ slots }: { slots: DueSlot[] }) {
         <span style={{ gridColumn: `span ${lateCount}` }}>Late by</span>
         <span style={{ gridColumn: `span ${slots.length - lateCount}` }}>Due within</span>
       </div>
-      <div className="due-row" role="row">
+      <div className="due-row due-labels" role="row">
         <span role="columnheader" className="due-side">
           <span className="sr">Direction</span>
         </span>
@@ -32,28 +33,30 @@ export function DueTimeline({ slots }: { slots: DueSlot[] }) {
           </span>
         ))}
       </div>
-      <div className="due-row due-in" role="row" style={{ minHeight: `calc(var(--unit) * ${peakIn} + 26px)` }}>
-        <span role="rowheader" className="due-side">
-          To receive
-        </span>
-        {slots.map((s) => (
-          <span key={s.key} role="cell" className="due-cell" title={`${rupees(s.receive)}, ${bills(s.receiveCount)}`}>
-            <span className={s.receive ? "due-amount" : "due-amount none"}>{s.receive ? compact(s.receive) : "0"}</span>
-            <i className={s.late ? "bar late" : "bar in"} style={{ height: height(s.receive) }} />
-          </span>
-        ))}
-      </div>
-      <div className="due-row due-out" role="row" style={{ minHeight: `calc(var(--unit) * ${peakOut} + 26px)` }}>
-        <span role="rowheader" className="due-side">
-          To pay
-        </span>
-        {slots.map((s) => (
-          <span key={s.key} role="cell" className="due-cell" title={`${rupees(s.pay)}, ${bills(s.payCount)}`}>
-            <i className={s.late ? "bar late" : "bar out"} style={{ height: height(s.pay) }} />
-            <span className={s.pay ? "due-amount" : "due-amount none"}>{s.pay ? compact(s.pay) : "0"}</span>
-          </span>
-        ))}
-      </div>
+      {rows.map((r) => {
+        const peak = Math.max(...r.cells.map((c) => c.amount)) / max;
+        return (
+          <div key={r.name} className="due-row due-band" role="row" style={{ minHeight: `calc(var(--unit) * ${peak} + 46px)` }}>
+            <span role="rowheader" className="due-side">
+              <span>
+                <strong>{r.name}</strong> <span>{r.who}</span>
+              </span>
+              <span className="due-total">{rupees(r.cells.reduce((sum, c) => sum + c.amount, 0))}</span>
+            </span>
+            {r.cells.map((c, i) => (
+              <span key={slots[i].key} role="cell" className="due-cell" title={`${rupees(c.amount)}, ${bills(c.count)}`}>
+                <span className={c.amount ? "due-amount" : "due-amount none"}>{c.amount ? compact(c.amount) : "0"}</span>
+                {c.amount > 0 && (
+                  <i
+                    className={slots[i].late ? "bar late" : `bar ${r.bar}`}
+                    style={{ height: `max(2px, calc(var(--unit) * ${c.amount / max}))` }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
