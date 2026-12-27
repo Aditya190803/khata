@@ -5,7 +5,8 @@ import { RotateCw } from "runeicons-react/icons/RotateCw";
 import { signOut } from "@/app/login/actions";
 import { Brand } from "@/components/Brand";
 import { Nav } from "@/components/Nav";
-import { ago, isStale, shortDate } from "@/lib/format";
+import { ago, shortDate } from "@/lib/format";
+import { evaluateHealth, staleThresholdLabel } from "@/lib/health";
 import { hasLogin } from "@/lib/session";
 import { loadBooks } from "@/lib/store";
 
@@ -15,7 +16,8 @@ export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const books = await loadBooks();
-  const stale = !books.isSample && isStale(books.synced_at);
+  const health = evaluateHealth(books);
+  const stale = health.stale;
   return (
     <div className="shell">
       <header className="side">
@@ -24,7 +26,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <p className={stale ? "sync late" : "sync"} title={`Last pushed from Tally at ${books.synced_at}`}>
           {stale ? <ClockAlert size={15} /> : <RotateCw size={15} />}
           <span>
-            {books.isSample ? "Sample data" : "Synced from Tally"}
+            {books.isSample ? "Sample data" : stale ? "Books out of date" : "Synced from Tally"}
             <br />
             {books.isSample ? `As of ${shortDate(books.synced_at)}` : ago(books.synced_at)}
           </span>
@@ -40,8 +42,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <main className="page">
         {stale && (
           <p className="notice" role="status">
-            Nothing has arrived from Tally for over a day, so these figures are from {shortDate(books.synced_at)}. Check
-            that Tally and Khata Sync are running on the office PC, or <a href="/download">set it up again</a>.
+            Books are out of date. Nothing has arrived from Tally for over{" "}
+            {staleThresholdLabel(health.staleAfterHours)} (last synced {ago(books.synced_at)},{" "}
+            {shortDate(books.synced_at)}). Check that Tally and Khata Sync are running on the office PC, or{" "}
+            <a href="/download">set it up again</a>.
           </p>
         )}
         {children}

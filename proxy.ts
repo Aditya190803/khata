@@ -6,7 +6,7 @@ import { COOKIE, hasLogin, isSession } from "@/lib/session";
 // A production server that takes real books (SYNC_TOKEN is set) refuses to show them
 // without a password.
 
-const PUBLIC = new Set(["/", "/login"]);
+const PUBLIC = new Set(["/", "/login", "/api/health"]);
 
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
