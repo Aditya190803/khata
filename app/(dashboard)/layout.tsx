@@ -11,6 +11,7 @@ import { ago, shortDate } from "@/lib/format";
 import { evaluateHealth, staleThresholdLabel } from "@/lib/health";
 import { canManage, hasLogin } from "@/lib/session";
 import { loadBooks } from "@/lib/store";
+import { resolveWords } from "@/lib/words";
 
 export const metadata: Metadata = { title: "Khata dashboard", robots: { index: false } };
 
@@ -22,11 +23,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const stale = health.stale;
   const isOwner = canManage(role);
   const showCostCentres = hasCostCentres(books);
+  const words = resolveWords(books);
   return (
     <div className="shell">
       <header className="side">
         <Brand href="/overview" />
-        <Nav isOwner={isOwner} showCostCentres={showCostCentres} />
+        <Nav isOwner={isOwner} showCostCentres={showCostCentres} words={words} />
         <p className={stale ? "sync late" : "sync"} title={`Last pushed from Tally at ${books.synced_at}`}>
           {stale ? <ClockAlert size={15} /> : <RotateCw size={15} />}
           <span>

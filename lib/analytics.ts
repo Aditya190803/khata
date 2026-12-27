@@ -1,15 +1,16 @@
-import { config } from "./config.ts";
+import { resolveBookConfig, type ResolvedBookConfig } from "./config.ts";
 import { percentChange, resolvePeriod, type PeriodSelection } from "./period.ts";
 import type { Bill, Books, Ledger, Voucher } from "./types.ts";
+import { resolveWords } from "./words.ts";
 
-export type PartyKind = "client" | "influencer";
+export type PartyKind = "customer" | "supplier";
 
 export type PartyRow = {
   name: string;
   kind: PartyKind;
-  /** Invoiced to the client, or billed by the influencer, this financial year. */
+  /** Invoiced to the customer, or billed by the supplier, this financial year. */
   billedFY: number;
-  /** Received from the client, or paid to the influencer, this financial year. */
+  /** Received from the customer, or paid to the supplier, this financial year. */
   settledFY: number;
   /** What is still open, from the ledger's closing balance. */
   outstanding: number;
@@ -77,11 +78,28 @@ export function fyLabel(fyStart: string): string {
   return `FY ${y}-${String(y + 1).slice(2)}`;
 }
 
-/** The nearest group that means something to us decides, so subgroups follow their parent. */
-function kindOf(ledger: Ledger): PartyKind | null {
+/**
+ * Determine whether a ledger is a customer (receivable) or supplier (payable).
+ * The nearest matching group wins so subgroups follow their parent.
+ * If a group belongs to both customerGroups and supplierGroups, decide by closing
+ * balance (debit = customer, credit = supplier), falling back to voucher mix at zero.
+ */
+function kindOf(
+  ledger: Ledger,
+  cfg: ResolvedBookConfig,
+  salesTotal: Map<string, number>,
+  purchaseTotal: Map<string, number>,
+): PartyKind | null {
   for (const group of ledger.groups) {
-    if (config.influencerGroups.includes(group)) return "influencer";
-    if (config.clientGroups.includes(group)) return "client";
+    const isSup = cfg.supplierGroups.includes(group);
+    const isCust = cfg.customerGroups.includes(group);
+    if (isSup && !isCust) return "supplier";
+    if (isCust && !isSup) return "customer";
+    if (isSup && isCust) {
+      if (ledger.closing_balance < -0.5) return "customer";
+      if (ledger.closing_balance > 0.5) return "supplier";
+      return (purchaseTotal.get(ledger.name) ?? 0) > (salesTotal.get(ledger.name) ?? 0) ? "supplier" : "customer";
+    }
   }
   return null;
 }
@@ -100,14 +118,24 @@ type Posting = {
 function categorise(v: Voucher, kind: PartyKind, movement: number): Category {
   const type = v.base_type.toLowerCase();
   if (type === "receipt" || type === "payment" || type === "contra") return "settled";
-  if (kind === "client") return type === "sales" ? "billed" : "adjusted";
-  // Influencer bills are often booked as journals. A journal the other way is TDS or a correction.
-  if (type === "purchase" || (type === "journal" && movement > 0)) return "billed";
+  if (kind === "customer") {
+    if (type === "sales") return "billed";
+    // Credit note to a customer (sales return) reduces net invoiced; debit note raises it.
+    if (type === "credit note" && movement < 0) return "billed";
+    if (type === "debit note" && movement > 0) return "billed";
+    return "adjusted";
+  }
+  // Supplier side: purchases, purchase returns (debit notes), extra charges (credit notes),
+  // and supplier bills booked via journal (positive movement). A negative journal is TDS or a correction.
+  if (type === "purchase") return "billed";
+  if (type === "debit note" && movement < 0) return "billed";
+  if (type === "credit note" && movement > 0) return "billed";
+  if (type === "journal" && movement > 0) return "billed";
   return "adjusted";
 }
 
-/** Clients owe a debit (negative in Tally), influencers are owed a credit. */
-const owed = (amount: number, kind: PartyKind) => (kind === "client" ? -amount : amount);
+/** Customers owe a debit (negative in Tally), suppliers are owed a credit. */
+const owed = (amount: number, kind: PartyKind) => (kind === "customer" ? -amount : amount);
 
 function postingsByParty(books: Books, kinds: Map<string, PartyKind>, asOf: string): Map<string, Posting[]> {
   const out = new Map<string, Posting[]>([...kinds.keys()].map((name) => [name, []]));
@@ -128,9 +156,16 @@ function postingsByParty(books: Books, kinds: Map<string, PartyKind>, asOf: stri
  * When Tally has no bill-wise details for a party, match settlements to the oldest
  * bills first. Whatever was open at the start of the period is the oldest of all.
  */
-function deriveBills(postings: Posting[], party: string, kind: PartyKind, opening: number, periodFrom: string): Bill[] {
-  const credit = kind === "client" ? config.defaultClientCreditDays : config.defaultInfluencerCreditDays;
-  const billKind = kind === "client" ? "receivable" : "payable";
+function deriveBills(
+  postings: Posting[],
+  party: string,
+  kind: PartyKind,
+  opening: number,
+  periodFrom: string,
+  cfg: ResolvedBookConfig,
+): Bill[] {
+  const credit = kind === "customer" ? cfg.defaultCustomerCreditDays : cfg.defaultSupplierCreditDays;
+  const billKind = kind === "customer" ? "receivable" : "payable";
   const open: Bill[] = [];
   let pool = Math.max(0, -opening);
   if (opening > 0) {
@@ -208,7 +243,7 @@ function summarizeRange(
       if (!kind || !e.amount) continue;
       const movement = owed(e.amount, kind);
       const cat = categorise(v, kind, movement);
-      if (kind === "client") {
+      if (kind === "customer") {
         if (cat === "billed") {
           totals.invoiced += movement;
           if (mi !== undefined) months[mi].invoiced += movement;
@@ -231,14 +266,32 @@ function summarizeRange(
 
 export type Report = ReturnType<typeof buildReport>;
 
-export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
+export function buildReport(
+  books: Books,
+  selectedPeriod?: PeriodSelection,
+  env: Record<string, string | undefined> = process.env,
+) {
+  const cfg = resolveBookConfig(books, env);
+  const words = resolveWords(books, env);
   const asOf = books.synced_at.slice(0, 10);
   const fyStart = fyStartFor(asOf);
   const monthStart = `${asOf.slice(0, 7)}-01`;
   const period = selectedPeriod ?? resolvePeriod(undefined, asOf, fyStart);
 
+  const salesTotal = new Map<string, number>();
+  const purchaseTotal = new Map<string, number>();
+  for (const v of books.vouchers) {
+    if (v.date > asOf) continue;
+    const t = v.base_type.toLowerCase();
+    if (t === "sales") {
+      for (const e of v.entries) salesTotal.set(e.ledger, (salesTotal.get(e.ledger) ?? 0) + Math.abs(e.amount));
+    } else if (t === "purchase") {
+      for (const e of v.entries) purchaseTotal.set(e.ledger, (purchaseTotal.get(e.ledger) ?? 0) + Math.abs(e.amount));
+    }
+  }
+
   const parties = books.ledgers
-    .map((l) => ({ ledger: l, kind: kindOf(l) }))
+    .map((l) => ({ ledger: l, kind: kindOf(l, cfg, salesTotal, purchaseTotal) }))
     .filter((p): p is { ledger: Ledger; kind: PartyKind } => p.kind !== null);
 
   const kinds = new Map(parties.map((p) => [p.ledger.name, p.kind]));
@@ -248,13 +301,13 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
   const billsByParty = new Map<string, Bill[]>();
   const estimated = new Set<string>();
   for (const { ledger, kind } of parties) {
-    const wanted = kind === "client" ? "receivable" : "payable";
+    const wanted = kind === "customer" ? "receivable" : "payable";
     const outstanding = owed(ledger.closing_balance, kind);
     // Negative bills are advances. They aren't due from anyone, and show up as "not linked".
     let bills = (books.bills ?? []).filter((b) => b.party === ledger.name && b.kind === wanted && b.pending > 0.5);
     if (bills.length === 0 && outstanding > 1) {
       const mine = postings.get(ledger.name)!;
-      bills = deriveBills(mine, ledger.name, kind, outstanding - sumMovement(mine), books.period.from);
+      bills = deriveBills(mine, ledger.name, kind, outstanding - sumMovement(mine), books.period.from, cfg);
       estimated.add(ledger.name);
     }
     billsByParty.set(ledger.name, bills);
@@ -297,8 +350,8 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
     };
   });
 
-  const clients = rows.filter((r) => r.kind === "client").sort((a, b) => b.outstanding - a.outstanding);
-  const influencers = rows.filter((r) => r.kind === "influencer").sort((a, b) => b.outstanding - a.outstanding);
+  const customers = rows.filter((r) => r.kind === "customer").sort((a, b) => b.outstanding - a.outstanding);
+  const suppliers = rows.filter((r) => r.kind === "supplier").sort((a, b) => b.outstanding - a.outstanding);
   const sum = (list: PartyRow[], key: keyof PartyRow) => list.reduce((s, r) => s + (r[key] as number), 0);
 
   // One party's advance doesn't reduce what another owes, so the two are kept apart.
@@ -320,13 +373,13 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
     for (const p of postings.get(ledger.name)!) {
       const i = monthIndex.get(p.date.slice(0, 7));
       if (i !== undefined) {
-        if (kind === "client" && p.category === "settled") months[i].received -= p.movement;
-        if (kind === "client" && p.category === "billed") months[i].invoiced += p.movement;
-        if (kind === "influencer" && p.category === "settled") months[i].paid -= p.movement;
+        if (kind === "customer" && p.category === "settled") months[i].received -= p.movement;
+        if (kind === "customer" && p.category === "billed") months[i].invoiced += p.movement;
+        if (kind === "supplier" && p.category === "settled") months[i].paid -= p.movement;
       }
       if (p.category !== "settled") continue;
       if (p.date >= monthStart) {
-        if (kind === "client") receivedThisMonth -= p.movement;
+        if (kind === "customer") receivedThisMonth -= p.movement;
         else paidThisMonth -= p.movement;
       }
       activity.push({
@@ -334,7 +387,7 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
         party: ledger.name,
         kind,
         // A refund runs the other way.
-        direction: (kind === "client") === p.movement < 0 ? "in" : "out",
+        direction: (kind === "customer") === p.movement < 0 ? "in" : "out",
         amount: Math.abs(p.movement),
         number: p.voucher.number,
         narration: p.voucher.narration ?? "",
@@ -364,7 +417,7 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
       const dueIn = b.due_date ? daysBetween(asOf, b.due_date) : null;
       const at =
         late > 60 ? 0 : late > 30 ? 1 : late > 0 ? 2 : dueIn === null || dueIn > 60 ? 6 : dueIn <= 7 ? 3 : dueIn <= 30 ? 4 : 5;
-      if (kind === "client") {
+      if (kind === "customer") {
         timeline[at].receive += b.pending;
         timeline[at].receiveCount += 1;
         openReceivables.push({ ...b, overdueDays: late, dueIn });
@@ -378,7 +431,7 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
   openPayables.sort((a, b) => (a.due_date ?? "9").localeCompare(b.due_date ?? "9"));
   openReceivables.sort((a, b) => b.overdueDays - a.overdueDays || b.pending - a.pending);
 
-  const bankLedgers = books.ledgers.filter((l) => l.groups.some((g) => config.bankGroups.includes(g)));
+  const bankLedgers = books.ledgers.filter((l) => l.groups.some((g) => cfg.bankGroups.includes(g)));
   const bank = bankLedgers.reduce((s, l) => s - l.closing_balance, 0);
 
   // Opening balance plus entries must give Tally's closing balance. If not, entries are missing.
@@ -411,31 +464,32 @@ export function buildReport(books: Books, selectedPeriod?: PeriodSelection) {
     asOf,
     fyStart,
     fyLabel: fyLabel(fyStart),
+    words,
     period,
     periodTotals: currentRange.totals,
     periodMonths: currentRange.months,
     comparison,
     totals: {
-      receivedFY: sum(clients, "settledFY"),
-      invoicedFY: sum(clients, "billedFY"),
+      receivedFY: sum(customers, "settledFY"),
+      invoicedFY: sum(customers, "billedFY"),
       receivedThisMonth,
-      toReceive: owing(clients),
-      advancesFromClients: advance(clients),
-      overdueReceive: sum(clients, "overdue"),
-      toPay: owing(influencers),
-      advancesToInfluencers: advance(influencers),
-      overduePay: sum(influencers, "overdue"),
+      toReceive: owing(customers),
+      advancesFromCustomers: advance(customers),
+      overdueReceive: sum(customers, "overdue"),
+      toPay: owing(suppliers),
+      advancesToSuppliers: advance(suppliers),
+      overduePay: sum(suppliers, "overdue"),
       dueThisWeekPay: timeline[3].pay,
-      paidInfluencersFY: sum(influencers, "settledFY"),
-      influencerBilledFY: sum(influencers, "billedFY"),
+      paidSuppliersFY: sum(suppliers, "settledFY"),
+      supplierBilledFY: sum(suppliers, "billedFY"),
       paidThisMonth,
       bank,
       hasBank: bankLedgers.length > 0,
     },
     months,
     timeline,
-    clients,
-    influencers,
+    customers,
+    suppliers,
     openReceivables,
     openPayables,
     activity: activity.slice(0, 12),
@@ -455,12 +509,16 @@ export type StatementLine = {
   balance: number;
 };
 
-export function partyDetail(books: Books, name: string) {
-  const report = buildReport(books);
-  const row = [...report.clients, ...report.influencers].find((r) => r.name === name);
+export function partyDetail(
+  books: Books,
+  name: string,
+  env: Record<string, string | undefined> = process.env,
+) {
+  const report = buildReport(books, undefined, env);
+  const row = [...report.customers, ...report.suppliers].find((r) => r.name === name);
   if (!row) return null;
 
-  const bills = (row.kind === "client" ? report.openReceivables : report.openPayables)
+  const bills = (row.kind === "customer" ? report.openReceivables : report.openPayables)
     .filter((b) => b.party === name)
     .sort((a, b) => (a.due_date ?? "").localeCompare(b.due_date ?? ""));
 
@@ -487,5 +545,5 @@ export function partyDetail(books: Books, name: string) {
     email: ledger?.email,
   };
 
-  return { report, row, bills, lines: lines.reverse(), opening, contact };
+  return { report, row, bills, lines: lines.reverse(), opening, contact, words: report.words };
 }

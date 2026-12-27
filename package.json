@@ -2,7 +2,7 @@
   "name": "khata",
   "version": "0.1.0",
   "private": true,
-  "description": "Payments dashboard for an ad agency whose books live in TallyPrime: money received, still to receive from clients, and still to pay influencers.",
+  "description": "Payments dashboard for any business whose books live in TallyPrime: money received, still to receive from customers, and still to pay suppliers.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

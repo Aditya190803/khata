@@ -6,8 +6,9 @@ import { useMemo, useState } from "react";
 import { ArrowDown } from "runeicons-react/icons/ArrowDown";
 import { ArrowUp } from "runeicons-react/icons/ArrowUp";
 import { Search } from "runeicons-react/icons/Search";
-import type { PartyRow } from "@/lib/analytics";
+import type { PartyKind, PartyRow } from "@/lib/analytics";
 import { compact, rupees, shortDate, slug } from "@/lib/format";
+import { defaultGeneralWords, type Words } from "@/lib/words";
 import { DueStatus, Settled } from "./Status";
 
 type Key = "name" | "billedFY" | "settledFY" | "outstanding" | "overdue" | "lastSettled";
@@ -15,16 +16,26 @@ type Filter = "all" | "open" | "late";
 
 const DAY = 86400000;
 
-export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "client" | "influencer"; asOf: string }) {
+export function PartyTable({
+  rows,
+  kind,
+  asOf,
+  words = defaultGeneralWords,
+}: {
+  rows: PartyRow[];
+  kind: PartyKind;
+  asOf: string;
+  words?: Words;
+}) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("open");
   const [sort, setSort] = useState<{ key: Key; dir: "asc" | "desc" }>({ key: "outstanding", dir: "desc" });
 
-  const words =
-    kind === "client"
-      ? { who: "Client", billed: "Invoiced", settled: "Received", open: "Outstanding", last: "Last payment" }
-      : { who: "Influencer", billed: "Billed to you", settled: "Paid", open: "To pay", last: "Last paid" };
+  const labels =
+    kind === "customer"
+      ? { who: words.Customer, search: words.customers, billed: "Invoiced", settled: "Received", open: "Outstanding", last: "Last payment" }
+      : { who: words.Supplier, search: words.suppliers, billed: "Billed to you", settled: "Paid", open: "To pay", last: "Last paid" };
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -68,7 +79,7 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
           <span className="sr">Search by name</span>
           <input
             type="search"
-            placeholder={`Search ${kind === "client" ? "clients" : "influencers"}`}
+            placeholder={`Search ${labels.search}`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -91,13 +102,13 @@ export function PartyTable({ rows, kind, asOf }: { rows: PartyRow[]; kind: "clie
         <table className="data">
           <thead>
             <tr>
-              {head("name", words.who, "")}
-              {head("billedFY", `${words.billed} (FY)`, "r optional")}
-              {head("settledFY", `${words.settled} (FY)`, "r optional")}
-              {head("outstanding", words.open)}
+              {head("name", labels.who, "")}
+              {head("billedFY", `${labels.billed} (FY)`, "r optional")}
+              {head("settledFY", `${labels.settled} (FY)`, "r optional")}
+              {head("outstanding", labels.open)}
               {head("overdue", "Late", "r optional")}
               <th>Oldest open bill</th>
-              {head("lastSettled", words.last, "r optional")}
+              {head("lastSettled", labels.last, "r optional")}
             </tr>
           </thead>
           <tbody>

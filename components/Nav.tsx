@@ -9,31 +9,33 @@ import { House } from "runeicons-react/icons/House";
 import { Layers2 } from "runeicons-react/icons/Layers2";
 import { Lock } from "runeicons-react/icons/Lock";
 import { Receipt } from "runeicons-react/icons/Receipt";
-import { Clapperboard } from "runeicons-react/icons/Clapperboard";
-
-const links = [
-  { href: "/overview", label: "Overview", Icon: House, ownerOnly: false, costCentreOnly: false },
-  { href: "/clients", label: "Clients", Icon: Contact, ownerOnly: false, costCentreOnly: false },
-  { href: "/influencers", label: "Influencers", Icon: Clapperboard, ownerOnly: false, costCentreOnly: false },
-  { href: "/campaigns", label: "Campaigns", Icon: Layers2, ownerOnly: false, costCentreOnly: true },
-  { href: "/tax", label: "GST & TDS", Icon: Receipt, ownerOnly: false, costCentreOnly: false },
-  { href: "/history", label: "History", Icon: History, ownerOnly: false, costCentreOnly: false },
-  { href: "/sync-token", label: "Sync token", Icon: Lock, ownerOnly: true, costCentreOnly: false },
-  { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine, ownerOnly: false, costCentreOnly: false },
-];
+import { Users } from "runeicons-react/icons/Users";
+import { defaultGeneralWords, type Words } from "@/lib/words";
 
 export function Nav({
   isOwner = true,
   showCostCentres = false,
+  words = defaultGeneralWords,
 }: {
   isOwner?: boolean;
   showCostCentres?: boolean;
+  words?: Words;
 }) {
   const path = usePathname();
+  const links = [
+    { href: "/overview", label: "Overview", Icon: House, show: true },
+    { href: "/customers", label: words.Customers, Icon: Contact, show: true },
+    { href: "/suppliers", label: words.Suppliers, Icon: Users, show: true },
+    { href: "/cost-centres", label: words.CostCentres, Icon: Layers2, show: showCostCentres },
+    { href: "/tax", label: "GST & TDS", Icon: Receipt, show: true },
+    { href: "/history", label: "History", Icon: History, show: true },
+    { href: "/sync-token", label: "Sync token", Icon: Lock, show: isOwner },
+    { href: "/download", label: "Connect Tally", Icon: ArrowDownToLine, show: true },
+  ];
   return (
     <nav className="nav" aria-label="Sections">
       {links
-        .filter((l) => (!l.ownerOnly || isOwner) && (!l.costCentreOnly || showCostCentres))
+        .filter((l) => l.show)
         .map(({ href, label, Icon }) => {
           const active = path.startsWith(href);
           return (

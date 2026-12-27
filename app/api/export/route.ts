@@ -31,26 +31,28 @@ export async function GET(req: Request) {
 
   if (what === "clients" || what === "customers") {
     const report = buildReport(books);
-    const csv = exportPartiesCsv(report.clients, {
-      party: "Client",
+    const w = report.words;
+    const csv = exportPartiesCsv(report.customers, {
+      party: w.Customer,
       billed: "Invoiced",
       settled: "Received",
       outstanding: "Outstanding",
       lastSettled: "Last payment",
     });
-    return csvResponse(csv, `clients-${asOf}`);
+    return csvResponse(csv, `${w.customers}-${asOf}`);
   }
 
   if (what === "influencers" || what === "suppliers") {
     const report = buildReport(books);
-    const csv = exportPartiesCsv(report.influencers, {
-      party: "Influencer",
+    const w = report.words;
+    const csv = exportPartiesCsv(report.suppliers, {
+      party: w.Supplier,
       billed: "Billed to you",
       settled: "Paid",
       outstanding: "To pay",
       lastSettled: "Last paid",
     });
-    return csvResponse(csv, `influencers-${asOf}`);
+    return csvResponse(csv, `${w.suppliers}-${asOf}`);
   }
 
   if (what === "bills") {
@@ -65,11 +67,11 @@ export async function GET(req: Request) {
     if (!detail) {
       return new Response("Party not found.", { status: 404 });
     }
-    const isClient = detail.row.kind === "client";
+    const isCustomer = detail.row.kind === "customer";
     const csv = exportStatementCsv(
       detail.lines,
       detail.opening,
-      isClient ? { raises: "Invoice", settles: "Received" } : { raises: "Bill", settles: "Paid" },
+      isCustomer ? { raises: "Invoice", settles: "Received" } : { raises: "Bill", settles: "Paid" },
     );
     return csvResponse(csv, `statement-${detail.row.name}-${asOf}`);
   }

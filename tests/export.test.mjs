@@ -79,7 +79,7 @@ test("parties, open bills, and statement CSV exports include BOM, headers, and s
   };
 
   const report = buildReport(books);
-  const clientsCsv = exportPartiesCsv(report.clients, {
+  const clientsCsv = exportPartiesCsv(report.customers, {
     party: "Client",
     billed: "Invoiced",
     settled: "Received",

@@ -40,7 +40,7 @@ test("one payment covering two influencers reaches both", () => {
     voucher("2026-10-01", "Purchase", { Kabir: 40000 }),
     voucher("2026-10-10", "Payment", { Riya: -60000, Kabir: -40000, Bank: 100000 }),
   ]));
-  assert.deepEqual(r.influencers.map((i) => [i.name, i.settledFY, i.outstanding, i.overdue]).sort(),
+  assert.deepEqual(r.suppliers.map((i) => [i.name, i.settledFY, i.outstanding, i.overdue]).sort(),
     [["Kabir", 40000, 0, 0], ["Riya", 60000, 0, 0]]);
 });
 
@@ -65,7 +65,7 @@ test("missing or empty bill-wise data falls back and says so", () => {
   for (const bills of [null, []]) {
     const r = buildReport(books({ A: [DEBTORS] }, [voucher("2026-09-16", "Sales", { A: -100000 })], bills));
     assert.equal(r.totals.overdueReceive, 100000);
-    assert.equal(r.clients[0].oldestOverdueDays, 60);
+    assert.equal(r.customers[0].oldestOverdueDays, 60);
     assert.equal(r.estimatedParties, 1);
   }
 });
@@ -82,7 +82,7 @@ test("one client's advance does not hide another's debt", () => {
     voucher("2026-12-01", "Sales", { A: -100000 }), voucher("2026-12-01", "Receipt", { B: 40000 }),
   ]));
   assert.equal(r.totals.toReceive, 100000);
-  assert.equal(r.totals.advancesFromClients, 40000);
+  assert.equal(r.totals.advancesFromCustomers, 40000);
 });
 
 test("lateness never exceeds the balance, and an advance is not a debt", () => {

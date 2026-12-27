@@ -15,9 +15,9 @@ export default async function Party({ params }: { params: Promise<{ name: string
   const { name } = await params;
   const detail = partyDetail(await loadBooks(), decodeURIComponent(name));
   if (!detail) notFound();
-  const { row, bills, lines, opening, report, contact } = detail;
-  const isClient = row.kind === "client";
-  const lateBills = isClient ? bills.filter((b) => b.overdueDays > 0) : [];
+  const { row, bills, lines, opening, report, contact, words } = detail;
+  const isCustomer = row.kind === "customer";
+  const lateBills = isCustomer ? bills.filter((b) => b.overdueDays > 0) : [];
   const reminder =
     lateBills.length > 0
       ? buildReminder({
@@ -27,9 +27,9 @@ export default async function Party({ params }: { params: Promise<{ name: string
           totalOverdue: row.overdue,
         })
       : null;
-  const w = isClient
-    ? { back: "/clients", backLabel: "Clients", open: "Still to receive", billed: "Invoiced", settled: "Received", up: "Invoice", down: "Received" }
-    : { back: "/influencers", backLabel: "Influencers", open: "Still to pay", billed: "Billed to you", settled: "Paid", up: "Bill", down: "Paid" };
+  const w = isCustomer
+    ? { back: "/customers", backLabel: words.Customers, open: "Still to receive", billed: "Invoiced", settled: "Received", up: "Invoice", down: "Received" }
+    : { back: "/suppliers", backLabel: words.Suppliers, open: "Still to pay", billed: "Billed to you", settled: "Paid", up: "Bill", down: "Paid" };
 
   return (
     <>
@@ -40,7 +40,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
         <div>
           <h1>{row.name}</h1>
           <p className="sub">
-            {isClient ? "Client" : "Influencer"}, {report.fyLabel}
+            {isCustomer ? words.Customer : words.Supplier}, {report.fyLabel}
           </p>
         </div>
         <div className="no-print" style={{ display: "inline-flex", gap: "12px", alignItems: "center" }}>
@@ -87,7 +87,7 @@ export default async function Party({ params }: { params: Promise<{ name: string
 
       <section className="block">
         <h2>Open bills</h2>
-        <p className="sub">{isClient ? "Invoices not yet fully paid" : "Bills not yet fully paid"}</p>
+        <p className="sub">{isCustomer ? "Invoices not yet fully paid" : "Bills not yet fully paid"}</p>
         <div className="table-scroll">
           <table className="data">
             <thead>

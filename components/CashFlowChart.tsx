@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MonthPoint } from "@/lib/analytics";
 import { compact, monthLabel, rupees } from "@/lib/format";
+import { defaultGeneralWords, type Words } from "@/lib/words";
 
 const HEIGHT = 270;
 const PAD = { top: 12, right: 8, bottom: 26, left: 52 };
@@ -23,7 +24,15 @@ function column(x: number, y: number, w: number, h: number) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: string }) {
+export function CashFlowChart({
+  months,
+  year,
+  words = defaultGeneralWords,
+}: {
+  months: MonthPoint[];
+  year: string;
+  words?: Words;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
   const [hover, setHover] = useState<number | null>(null);
@@ -49,10 +58,10 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
     <div>
       <div className="legend">
         <span>
-          <i className="swatch" style={{ background: "var(--in)" }} /> Received from clients
+          <i className="swatch" style={{ background: "var(--in)" }} /> Received from {words.customers}
         </span>
         <span>
-          <i className="swatch" style={{ background: "var(--out)" }} /> Paid to influencers
+          <i className="swatch" style={{ background: "var(--out)" }} /> Paid to {words.suppliers}
         </span>
       </div>
       <div className="chart" ref={ref} onMouseLeave={() => setHover(null)}>
@@ -61,7 +70,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
           height={HEIGHT}
           viewBox={`0 0 ${width} ${HEIGHT}`}
           role="img"
-          aria-label={`Money received from clients and paid to influencers each month, ${year}`}
+          aria-label={`Money received from ${words.customers} and paid to ${words.suppliers} each month, ${year}`}
         >
           {ticks.map((t) => (
             <g key={t}>
@@ -99,7 +108,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
                   onFocus={() => setHover(i)}
                   onBlur={() => setHover(null)}
                   tabIndex={0}
-                  aria-label={`${monthLabel(m.key)}: received ${rupees(m.received)}, paid to influencers ${rupees(m.paid)}`}
+                  aria-label={`${monthLabel(m.key)}: received ${rupees(m.received)}, paid to ${words.suppliers} ${rupees(m.paid)}`}
                 />
               </g>
             );
@@ -126,12 +135,12 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
             <div className="tooltip-row">
               <span>
                 <i className="swatch" style={{ background: "var(--out)", marginRight: 6 }} />
-                Paid to influencers
+                Paid to {words.suppliers}
               </span>
               <strong>{rupees(active.paid)}</strong>
             </div>
             <div className="tooltip-row" style={{ marginTop: 6, paddingTop: 6, borderTop: "1px solid var(--line)" }}>
-              <span>Invoiced to clients</span>
+              <span>Invoiced to {words.customers}</span>
               <strong>{rupees(active.invoiced)}</strong>
             </div>
           </div>
@@ -146,7 +155,7 @@ export function CashFlowChart({ months, year }: { months: MonthPoint[]; year: st
                 <th>Month</th>
                 <th className="r">Invoiced</th>
                 <th className="r">Received</th>
-                <th className="r">Paid to influencers</th>
+                <th className="r">Paid to {words.suppliers}</th>
               </tr>
             </thead>
             <tbody>
