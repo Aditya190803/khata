@@ -127,7 +127,7 @@ These are environment variables on the machine that runs the dashboard.
 
 | Variable | What it does | Default |
 |---|---|---|
-| `SYNC_TOKEN` | Bearer token the sync agent must send. Sync is off when unset. | unset |
+| `SYNC_TOKEN` | Bearer token the sync agent must send. Stays valid until the owner creates a replacement token on `/sync-token` (stored only as a hash). | unset |
 | `DASHBOARD_PASSWORD` | Password for the sign-in page (the sync endpoint is exempt). `/` is a public page that never shows your books. Changing the password signs everyone out. In production the dashboard stays shut without it once `SYNC_TOKEN` is set. | unset |
 | `DASHBOARD_USER` | Username for that password. | `agency` |
 | `ACCOUNTANT_PASSWORD` | Optional second password for a read-only accountant login (can view and export, cannot restore history or change the sync token). | unset |
