@@ -78,7 +78,8 @@ def ledgers_xml(start: str, end: str) -> str:
 
 def vouchers_xml(start: str, end: str) -> str:
     rows = []
-    for v in BOOKS["vouchers"]:
+    all_vouchers = list(BOOKS["vouchers"]) + list(BOOKS.get("prior_vouchers", []))
+    for v in all_vouchers:
         d = v["date"].replace("-", "")
         if start <= d <= end:
             lines = "".join(
