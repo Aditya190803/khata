@@ -6,6 +6,7 @@ next-env.d.ts
 *.env
 data/books.json
 data/*.tmp
+data/rate-limit/
 agent/khata.ini
 agent/khata.log*
 __pycache__/
